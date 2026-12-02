@@ -30,7 +30,7 @@
   esc  1    2    3    4    5    6    7     8     9     0       -     =     bspc  del
   tab  q    w     e     r     t    @y_ch @u_ch @i_ch @o_ch @p_ch   [     ]     \
   @cec a    @s_ch @d_ch @f_ch @g_ch @h_ch @j_ch @k_ch @l_ch @sc_ch  '     ret
-  lsft @z_c @nm_xa @nm_cg v   @b_ch @n_ch @m_ch @co_ch @dt_ch @sl_s  rsft  up
+  lsft @z_c @x_a @c_g v   @b_ch @n_ch @m_ch @co_ch @dt_ch @sl_s  rsft  up
   lctl lmet @al2           @sp1            @ar2  @rck          left  down  rght
 )
 
@@ -70,15 +70,6 @@
   _    _    _              _              _    _         _    _    _
 )
 
-;; Layer 5 - Native mods (all keys at real positions; bottom row has mod-taps; g+h or b+n exits back to base)
-(deflayer native_mods
-  esc  1    2    3    4    5    6    7    8    9    0    -    =    bspc  del
-  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
-  @cec a    s    d    f    @g_nm @h_nm j   k    l    ;    '    ret
-  lsft @z_c @nm_xa @nm_cg v      @pb_ch @pn_ch @m_g @co_a @dt_c @sl_s rsft  up
-  lctl lmet @al2           @sp1            @ar2  @rck          left  down  rght
-)
-
 (deflayer off
   _    _    _    _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _    _
@@ -103,12 +94,6 @@
 
   rck (tap-hold-press 200 200 (layer-switch off) lalt)
 
-  ;; Bottom row mod-taps - left hand (matching Corne: SHFT/Z, CTRL/X, ALT/C, GUI/V)
-  z_s (tap-hold 200 200 z lsft)
-  x_c (tap-hold 200 200 x lctl)
-  c_a (tap-hold 200 200 c lalt)
-  v_g (tap-hold 200 200 v lmet)
-
   ;; Bottom row mod-taps - right hand (matching Corne: GUI/M, ALT/,, CTRL/., SHFT//)
   m_g (tap-hold 200 200 m lmet)
   co_a (tap-hold 200 200 , lalt)
@@ -130,12 +115,8 @@
 
   ;; native_mods layer: z, x, c with mod-taps at their real key positions
   z_c (tap-hold 200 200 z lctl)
-  nm_xa (tap-hold 200 200 x lalt)
-  nm_cg (tap-hold 200 200 c lmet)
-
-  ;; native_mods layer: g+h exits back to base
-  g_nm (chord gh_exit_chords g)
-  h_nm (chord gh_exit_chords h)
+  x_a (tap-hold 200 200 x lalt)
+  c_g (tap-hold 200 200 c lmet)
 
   ;; Chord participants - top row right (y, u, i, o, p)
   y_ch (chord yuiop_chords y)
@@ -210,7 +191,6 @@
 )
 
 ;; Home row chords: s, d, f, g (left) and h, j, k, l, ; (right)
-;; Merged into one group so g+h can trigger the native_mods layer
 (defchords home_row_chords 50
   (s)      s          ;; s alone
   (d)      d          ;; d alone
@@ -229,7 +209,6 @@
   (k l)    bspc       ;; k+l → backspace
   (l semi) @apo       ;; l+; → single quote
   (j l)    ret        ;; j+l → enter
-  (g h)    (layer-switch native_mods)  ;; g+h → native_mods layer
 )
 
 ;; Top row right chords: y, u, i, o, p
@@ -265,13 +244,6 @@
   (s)   s
   (d)   d
   (s d) tab
-)
-
-;; native_mods layer: g+h exits back to base
-(defchords gh_exit_chords 50
-  (g)   g
-  (h)   h
-  (g h) (layer-switch base)
 )
 
 ;; Plain layer: b+n switches back to base (only customization in plain mode)
