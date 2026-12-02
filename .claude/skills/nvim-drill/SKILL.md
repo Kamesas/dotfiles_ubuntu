@@ -57,7 +57,7 @@ When the session ends (about 6 tasks, or he says stop), edit `drill.md`:
 - He says he uses a key often → move it to "I know".
 - New key came up that is not on the list → add it to "To learn" at the right place.
 
-Then tell him in one or two lines what moved. Don't commit. He commits himself.
+Then tell him in one or two lines what moved. Then commit and push the notes.
 
 ## Style
 
