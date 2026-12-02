@@ -119,7 +119,11 @@ return {
           flags = { allow_incremental_sync = false },
         },
         html = {},
-        cssls = {},
+        cssls = {
+          settings = {
+            css = { lint = { unknownAtRules = "ignore" } },
+          },
+        },
         emmet_ls = {
           filetypes = { "html", "typescriptreact", "javascriptreact", "css" },
         },
