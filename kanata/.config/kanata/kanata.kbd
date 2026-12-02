@@ -113,7 +113,7 @@
   f_ch (chord home_row_chords f)
   g_ch (chord home_row_chords g)
 
-  ;; native_mods layer: z, x, c with mod-taps at their real key positions
+  ;; Bottom row mod-taps - left hand: Ctrl/Z, Alt/X, GUI/C
   z_c (tap-hold 200 200 z lctl)
   x_a (tap-hold 200 200 x lalt)
   c_g (tap-hold 200 200 c lmet)
