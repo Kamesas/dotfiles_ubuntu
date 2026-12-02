@@ -427,7 +427,10 @@ alex says otherwise. Moving a window between desktops is a Task View job
 
 ## Kanata
 
-`winget install jtroo.kanata_gui` — 1.12.0. The package ships eight builds; the
+`winget install jtroo.kanata_gui --version 1.11.0`, then
+`winget pin add --id jtroo.kanata_gui`. Not 1.12.0, see below.
+
+The package ships eight builds; the
 one used is **`kanata_windows_gui_winIOv2_x64.exe`**. `gui` means no console
 window. `winIOv2` means it uses a normal Windows keyboard hook. No driver needed.
 
@@ -449,6 +452,24 @@ output readable. Use it for `--check`, and the `gui` build to actually run.
 blocks kanata at login and shows nothing. Turn it off: Windows Security → App &
 browser control → Smart App Control settings → Off. Since the April 2026 update
 it can be turned back on there, with no reinstall.
+
+### Why 1.11.0, not 1.12.0
+
+1.12.0 breaks a held Alt+W. Only the first W toggles the terminal. You must
+release Alt before the next W works. It also shows an error popup that comes
+back as soon as you close it:
+`Unexpected keycode is pressed in kanata but not in Windows. Clearing kanata states: W`.
+
+The reason: AHK swallows the W of its `Alt+W` hotkey, so Windows never sees W
+pressed. 1.12.0 always compares its key state with Windows. It sees the
+difference, clears W, and then never sends the W release. The next W presses
+go nowhere until Alt is released. Seen in a `--debug` log on 2026-11-28.
+
+1.11.0 does the same check only with `windows-sync-keystates yes`, and that is
+off by default. 1.12.0 has no option to turn it off.
+
+The pin stops `winget upgrade --all` from installing 1.12.0 again. Before
+unpinning for a newer version, test a held Alt+W W W.
 
 ### Where the modifiers moved
 
@@ -597,8 +618,10 @@ It assumes the WSL user name matches the Windows one. Set `WIN_HOME` if not.
 ### Rebuilding this on a new machine
 
 1. Install the pieces:
-   `winget install AutoHotkey.AutoHotkey Git.Git Microsoft.PowerToys sxyazi.yazi wez.wezterm jtroo.kanata_gui`
+   `winget install AutoHotkey.AutoHotkey Git.Git Microsoft.PowerToys sxyazi.yazi wez.wezterm`
    Git is wanted only for the Unix `file.exe` that yazi needs.
+   Kanata needs a fixed version (see "Why 1.11.0, not 1.12.0"):
+   `winget install jtroo.kanata_gui --version 1.11.0` and `winget pin add --id jtroo.kanata_gui`.
 2. Install WSL Ubuntu, clone this repo into it, run `./install.sh`. (WSL only)
 3. From WSL: `sync-windows push` — puts every config file in place.
    No WSL? Clone the repo on Windows and run the same script under Git Bash.
