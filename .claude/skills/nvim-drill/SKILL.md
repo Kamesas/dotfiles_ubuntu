@@ -28,6 +28,8 @@ Files:
 - Take new keys from the top of "To learn".
 - Mix in keys from "I know" too. About half of each task is review.
 - Use the files in the practice folder. Build on what he did before.
+- "Plain nvim" keys: about one task per session. Tell him to open the file with `nvim --clean`.
+  Skip the scp item unless he has a server to try it on.
 
 ### No hints
 
