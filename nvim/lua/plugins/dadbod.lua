@@ -24,7 +24,17 @@ return {
       -- https://github.com/kristijanhusak/vim-dadbod-ui#table-helpers
       vim.g.db_ui_table_helpers = {
         postgresql = {
-          Columns = "SELECT column_name, data_type, column_default, is_nullable FROM information_schema.columns WHERE table_name = '{table}' AND table_schema = '{schema}' ORDER BY ordinal_position",
+          Columns = [[
+SELECT c.column_name, c.data_type, c.column_default, c.is_nullable,
+  string_agg(pg_get_constraintdef(con.oid), ', ') AS rules
+FROM information_schema.columns c
+LEFT JOIN pg_constraint con
+  ON con.conrelid = '"{schema}"."{table}"'::regclass
+  AND con.contype <> 'n'
+  AND c.ordinal_position = ANY(con.conkey)
+WHERE c.table_name = '{table}' AND c.table_schema = '{schema}'
+GROUP BY c.column_name, c.data_type, c.column_default, c.is_nullable, c.ordinal_position
+ORDER BY c.ordinal_position]],
         },
       }
     end,
