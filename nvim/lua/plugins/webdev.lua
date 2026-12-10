@@ -152,6 +152,7 @@ return {
         -- Auto-import uses the path alias (@/...). Projects without one get relative paths.
         tsserver_file_preferences = {
           importModuleSpecifierPreference = "non-relative",
+          providePrefixAndSuffixTextForRename = false,
         },
       },
     },
