@@ -15,13 +15,13 @@ These packages are not installed by `install.sh` — install them manually on a 
 sudo pacman -S xclip copyq wmctrl xdotool flameshot
 ```
 
-| Package | Why |
-|---------|-----|
-| `xclip` | Claude Code needs it to read images from clipboard (Ctrl+V image paste) |
-| `copyq` | Clipboard manager — keeps clipboard alive after Flameshot closes |
-| `wmctrl` | Window management used by launcher scripts |
-| `xdotool` | Window/keyboard automation used by dropdown terminal scripts |
-| `flameshot` | Screenshot tool (Print Screen key) |
+| Package     | Why                                                                     |
+| ----------- | ----------------------------------------------------------------------- |
+| `xclip`     | Claude Code needs it to read images from clipboard (Ctrl+V image paste) |
+| `copyq`     | Clipboard manager — keeps clipboard alive after Flameshot closes        |
+| `wmctrl`    | Window management used by launcher scripts                              |
+| `xdotool`   | Window/keyboard automation used by dropdown terminal scripts            |
+| `flameshot` | Screenshot tool (Print Screen key)                                      |
 
 ### App launcher (Alt+U): Ulauncher or Rofi
 
@@ -135,6 +135,7 @@ stow -R bash     # re-link it
 ## Manual links (nvim and Claude)
 
 These are linked by hand, not by Stow:
+
 - `~/.config/nvim` → `nvim/` (the whole Neovim folder)
 - `~/.claude/CLAUDE.md` → `.claude/CLAUDE.md` (the Claude Code rules)
 - `~/.claude/skills` → `.claude/skills` (the Claude Code skills)
