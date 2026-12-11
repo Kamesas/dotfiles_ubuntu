@@ -39,6 +39,7 @@ vim.keymap.set("n", "<leader>cx", ":%g/console.log/d<CR>", { desc = "Clear all c
 vim.keymap.set("v", "<leader>cs", fn.copy_for_claude, { desc = "Copy for Claude Code (Send)" })
 vim.keymap.set("n", "<leader>ct", fn.add_todo, { desc = "Add TODO" })
 vim.keymap.set("n", "gcb", fn.comment_block, { desc = "Go Comment Block" })
+Snacks.toggle.zoom():map("<leader>wz")
 
 -- <C-H> is what most terminals send for Ctrl+Backspace
 vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "Delete word backward" })
