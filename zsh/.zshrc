@@ -75,6 +75,7 @@ alias st="speedtest-cli"
 alias g3s="ollama run gemma3:270m"
 # Typing practice
 alias t="ttyper"
+alias quest='python3 ~/Documents/notes/game-dev/terminal-quest/quest.py'
 
 # Color support for grep
 alias grep='grep --color=auto'
