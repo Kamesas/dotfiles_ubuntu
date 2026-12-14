@@ -27,6 +27,13 @@ end, { desc = "Write Session" })
 
 vim.keymap.set("n", "<C-z>", "<nop>", { desc = "Do not suspend nvim" })
 
+vim.keymap.set("n", "<esc>", function()
+  vim.cmd("noh")
+  LazyVim.cmp.actions.snippet_stop()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+  return "<esc>"
+end, { expr = true, desc = "Escape and clear hlsearch and multicursors" })
+
 vim.keymap.set("n", "gV", function()
   vim.cmd("vsplit")
   vim.lsp.buf.definition()
