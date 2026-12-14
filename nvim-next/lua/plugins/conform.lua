@@ -1,3 +1,43 @@
+local eslint_files = {
+  "eslint.config.js",
+  "eslint.config.mjs",
+  "eslint.config.cjs",
+  ".eslintrc.js",
+  ".eslintrc.cjs",
+  ".eslintrc.yaml",
+  ".eslintrc.yml",
+  ".eslintrc.json",
+  ".eslintrc",
+}
+
+-- After a WSL restart, eslint_d hangs on the dead port saved in this file.
+local function remove_stale_eslint_d_file(root)
+  local path = root .. "/node_modules/eslint/.eslint_d"
+  local file = io.open(path)
+  if not file then
+    return
+  end
+  local pid = tonumber(vim.split(file:read("*l") or "", " ")[3])
+  file:close()
+  if pid and not vim.uv.kill(pid, 0) then
+    os.remove(path)
+  end
+end
+
+vim.env.ESLINT_D_PPID = tostring(vim.fn.getpid())
+local warmed_eslint_roots = {}
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+  callback = function(args)
+    local root = vim.fs.root(args.buf, eslint_files)
+    if root and not warmed_eslint_roots[root] then
+      warmed_eslint_roots[root] = true
+      remove_stale_eslint_d_file(root)
+      pcall(vim.system, { "eslint_d", vim.api.nvim_buf_get_name(args.buf) }, { cwd = root })
+    end
+  end,
+})
+
 return {
   "stevearc/conform.nvim",
   opts = function(_, opts)
@@ -13,30 +53,6 @@ return {
       "prettier.config.mjs",
       "prettier.config.cjs",
     }
-    local eslint_files = {
-      "eslint.config.js",
-      "eslint.config.mjs",
-      "eslint.config.cjs",
-      ".eslintrc.js",
-      ".eslintrc.cjs",
-      ".eslintrc.yaml",
-      ".eslintrc.yml",
-      ".eslintrc.json",
-      ".eslintrc",
-    }
-    -- After a WSL restart, eslint_d hangs on the dead port saved in this file.
-    local function remove_stale_eslint_d_file(root)
-      local path = root .. "/node_modules/eslint/.eslint_d"
-      local file = io.open(path)
-      if not file then
-        return
-      end
-      local pid = tonumber(vim.split(file:read("*l") or "", " ")[3])
-      file:close()
-      if pid and not vim.uv.kill(pid, 0) then
-        os.remove(path)
-      end
-    end
 
     local function js_formatters(bufnr)
       local has_prettier = vim.fs.root(bufnr, prettier_files)
