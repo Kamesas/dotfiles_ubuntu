@@ -54,7 +54,7 @@ fi
 alias v='nvim'
 alias db='nvim +DBUI'
 # Minimal/custom Neovim config (for experimentation)
-alias n='NVIM_APPNAME="nvim-custom" command nvim'
+alias n='NVIM_APPNAME="nvim-custom" ~/.local/opt/nvim-0.13/bin/nvim'
 # Fresh LazyVim instance (parallel to main nvim, for debugging freezes)
 alias lv='NVIM_APPNAME="lazyvim" command nvim'
 alias lgn='lazygains'
