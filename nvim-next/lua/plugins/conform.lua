@@ -24,6 +24,8 @@ local function remove_stale_eslint_d_file(root)
   end
 end
 
+-- https://github.com/mantoni/eslint_d.js#environment-variables
+-- Start eslint_d when a JS/TS file opens. Its first lint takes ~7 s, and conform waits only 3 s.
 vim.env.ESLINT_D_PPID = tostring(vim.fn.getpid())
 local warmed_eslint_roots = {}
 vim.api.nvim_create_autocmd("FileType", {
