@@ -8,7 +8,7 @@ vim.pack.add({
 	{ src = "https://github.com/mason-org/mason.nvim" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 	{ src = "https://github.com/christoomey/vim-tmux-navigator" },
-	{ src = "https://github.com/ibhagwan/fzf-lua" },
+	{ src = "https://github.com/folke/snacks.nvim" },
 })
 
 -- Colorscheme
@@ -91,8 +91,17 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
--- fzf-lua
-local ok_fzf, fzf = pcall(require, "fzf-lua")
-if ok_fzf then
-	fzf.setup({})
+-- snacks: explorer and picker
+local ok_snacks, snacks = pcall(require, "snacks")
+if ok_snacks then
+	snacks.setup({
+		explorer = { enabled = true },
+		picker = {
+			enabled = true,
+			sources = {
+				explorer = { hidden = false, ignored = true },
+				grep = { hidden = true, ignored = true },
+			},
+		},
+	})
 end
