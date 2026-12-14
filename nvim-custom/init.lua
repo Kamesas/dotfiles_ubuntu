@@ -1,7 +1,7 @@
--- nvim-custom: minimal Neovim config for experimenting with 0.12 features.
+-- nvim-custom: minimal Neovim config for experimenting with 0.13 features.
 -- Launch with alias `n` (sets NVIM_APPNAME=nvim-custom).
 --
--- Prerequisites on a new machine: nvim 0.12+, git, node, npm.
+-- Prerequisites on a new machine: nvim 0.13+, git, node, npm.
 -- Everything else — LSPs, tree-sitter-cli, parsers — auto-installs on first
 -- launch via Mason. No system packages, no install scripts.
 
