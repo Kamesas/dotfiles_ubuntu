@@ -11,7 +11,8 @@ Claude gives tasks and checks the result.
 Files:
 - Progress: `/home/alex/Documents/notes/tech/nvim/drill.md`. Two lists: "I know" and "To learn (most useful first)".
 - Practice folder: `~/nvim-practice`. All tasks happen there. Never use the notes repo.
-- nvim config: `~/dotfiles/nvim`. Read it when you are not sure what a key does.
+- nvim config: `~/dotfiles/nvim-next` (nvim 0.13, opened with the `lv` alias). Read it when you are not
+  sure what a key does. Built-in keys: `~/.local/opt/nvim-0.13/share/nvim/runtime/doc/`.
 
 ## Start
 
@@ -28,7 +29,8 @@ Files:
 - Take new keys from the top of "To learn".
 - Mix in keys from "I know" too. About half of each task is review.
 - Use the files in the practice folder. Build on what he did before.
-- "Plain nvim" keys: about one task per session. Tell him to open the file with `nvim --clean`.
+- "Plain nvim" keys: about one task per session. Tell him to open the file with `~/.local/opt/nvim-0.13/bin/nvim --clean`
+  (plain `nvim` is the old 0.11).
   Skip the scp item unless he has a server to try it on.
 
 ### No hints
