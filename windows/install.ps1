@@ -69,6 +69,13 @@ if (-not $kanataExe) {
     Write-Output "kanata startup   -> $(Split-Path $startup)\kanata.lnk"
 }
 
+# --- power on battery: lid closed -> sleep, hibernate after 3 h of sleep ---
+
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 1
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_SLEEP HIBERNATEIDLE 10800
+powercfg /setactive SCHEME_CURRENT
+Write-Output "battery power    -> lid sleeps, hibernate after 3 h"
+
 # --- left for you to decide ---------------------------------------------
 
 Write-Output ""
