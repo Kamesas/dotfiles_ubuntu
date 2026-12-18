@@ -15,3 +15,26 @@ vim.o.langmap = "ЙЦУКЕНГШЩЗФІВАПРОЛДЯЧСМИТЬ;QWERTYUIOP
 
 -- Write in place. Otherwise the file is gone for a moment on save, and Metro crashes with ENOENT.
 vim.o.backupcopy = "yes"
+
+if vim.fn.has("wsl") == 1 then
+  local osc52 = require("vim.ui.clipboard.osc52")
+
+  local function copy(register, selection)
+    return function(lines, regtype)
+      osc52.copy(register)(lines, regtype)
+      vim.system(
+        { "xclip", "-quiet", "-i", "-selection", selection },
+        { stdin = table.concat(lines, "\n"), detach = true }
+      )
+    end
+  end
+
+  vim.g.clipboard = {
+    name = "xclip + OSC 52",
+    copy = { ["+"] = copy("+", "clipboard"), ["*"] = copy("*", "primary") },
+    paste = {
+      ["+"] = { "xclip", "-o", "-selection", "clipboard" },
+      ["*"] = { "xclip", "-o", "-selection", "primary" },
+    },
+  }
+end
