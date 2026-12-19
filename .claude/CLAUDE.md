@@ -13,6 +13,7 @@ Alex writes to me in English all day. Log his mistakes quietly, so he can study 
 - When his message has a clear grammar or word-choice mistake, add one line to
   `~/Documents/notes/english/chat-mistakes.md`: date · what he wrote → correct form · pattern.
   For the pattern, use a card name from `english/REVIEW.md` when one fits.
+- Do it in one shell command: pull, check for a repeat, add the line, commit, push. It saves tokens.
 - Skip typos and spelling. He types fast.
 - When the same mistake is already in `chat-mistakes.md` (he made it before), add one line at
   the end of my answer: `English: X → Y`. Seeing it right away builds the habit. Max two lines.
