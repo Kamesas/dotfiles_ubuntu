@@ -5,7 +5,8 @@
     ],
     "defaultMode": "default"
   },
-  "model": "opus",
+  "model": "sonnet",
+  "disableClaudeAiConnectors": true,
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -34,11 +35,11 @@
     }
   },
   "tui": "fullscreen",
-  "theme": "dark",
-  "agentPushNotifEnabled": true,
-  "voiceEnabled": true,
   "voice": {
     "enabled": true,
     "mode": "hold"
-  }
+  },
+  "theme": "dark",
+  "agentPushNotifEnabled": true,
+  "voiceEnabled": true
 }
