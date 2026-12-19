@@ -12,7 +12,8 @@ Files:
 - Progress: `/home/alex/Documents/notes/tech/linux/drill.md`. Parts:
   - "Skip in the drill": what nvim does better. Never give tasks on it.
   - "I know" has two lists: "Used for real" and "Drill only".
-  - "To learn (most useful first)" has two parts: Terminal, Windows files in WSL.
+  - "To learn (most useful first)" has three parts: Terminal, Windows files in WSL,
+    Google Drive (rclone).
   nvim has its own drill: `/nvim-drill`.
 - Practice folder: `~/terminal-practice`. All tasks happen there. Never use the notes repo.
   Tasks may copy files in from the Windows Downloads, but never change or delete files there.
@@ -20,6 +21,12 @@ Files:
 ## Which machine
 
 Run `hostname`. The "Windows files in WSL" part works only on the HP (`hp-15s-eq1002ua`).
+
+## Google Drive
+
+- If `rclone` is not installed or has no `gdrive` remote, the first Drive task is the setup.
+- Check with read-only commands: `rclone lsf`, `rclone ls`.
+- Never give a task that deletes files on Drive.
 On other machines, skip that part.
 
 ## Start
