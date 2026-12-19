@@ -19,6 +19,7 @@ Work on any photo/video folder. This workflow came from cleaning `/mnt/d/PhotoVi
 
 - On the WSL HP, `~/photo_video` points to `/mnt/d/PhotoVideo`. Its Windows path is `D:\PhotoVideo`.
 - Alex is the bald man. His wife has shoulder-length blonde hair and often wears a pink shirt or a white `FLORIDA` shirt. His daughter is the younger girl with braids or a black tank top. Never label his daughter as his wife.
+- Alex's two brothers appear at the start of `70mai-oldest` ride-02: two men near the blue car and silver SUV, one in a dark blue shirt and one in a light shirt.
 - Phone files often look like `20260815_151640.jpg`, `Screenshot_...`, `Drawing_assist_...`.
 
 ## Workflow
