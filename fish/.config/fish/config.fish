@@ -3,7 +3,6 @@ if status is-interactive
 end
 bind \t accept-autosuggestion
 nvm use default
-set -x GOOGLE_CLOUD_PROJECT "gemini-cli-471506"
 
 
 # Added by Antigravity CLI installer

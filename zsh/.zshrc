@@ -95,7 +95,6 @@ unset node_bin
 # ============================================================================
 # API KEYS & CLOUD CONFIGURATION
 # ============================================================================
-# export GOOGLE_CLOUD_PROJECT="gemini-cli-471506"
 # Load secrets from ~/.secrets.zsh (not tracked in git)
 [ -f ~/.secrets.zsh ] && source ~/.secrets.zsh
 
