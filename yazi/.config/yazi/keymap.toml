@@ -28,6 +28,11 @@ on = [ "g", "d" ]
 run = "cd /mnt/d"
 desc = "Go to D drive"
 
+[[mgr.prepend_keymap]]
+on   = [ "g", "p" ]
+run  = "cd ~/photo_video"
+desc = "Cd to ~/photo_video"
+
 
 [[mgr.prepend_keymap]]
 on   = [ "z" ]

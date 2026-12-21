@@ -1,0 +1,9 @@
+[[mgr.prepend_keymap]]
+on   = [ "g", "d" ]
+run  = "cd 'D:\\'"
+desc = "Go to D drive"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "p" ]
+run  = "cd 'D:\\PhotoVideo'"
+desc = "Go to D:\\PhotoVideo"
