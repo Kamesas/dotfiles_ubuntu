@@ -25,8 +25,8 @@ desc = "Cd to ~/code"
 
 [[mgr.prepend_keymap]]
 on = [ "g", "d" ]
-run = "cd /mnt/data"
-desc = "Go to data partition"
+run = "cd /mnt/d"
+desc = "Go to D drive"
 
 
 [[mgr.prepend_keymap]]
