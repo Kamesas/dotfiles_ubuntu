@@ -149,8 +149,9 @@ The flow lasts until the task is done or he says to stop.
 ## "Plan and check" flow
 When Alex says "plan and check", I write a plan. Alex or an AI model does the work, me
 included. Then I review it.
-- The plan goes in `notes/todo.md`, or the file he names. Checkbox steps, in order. Each step
-  names what to do, the file and the API. Check that the APIs exist in the installed versions.
+- The plan goes in `notes/plan.md`, only the current plan. `notes/todo.md` gets one line that
+  links to it. Checkbox steps, in order. Each step names what to do, the file and the API.
+  Check that the APIs exist in the installed versions.
 - At the top: the start commit, the work mode (navigate me, show me, let me try) and the rules:
   test on the phone before ticking a box, no commits.
 - The last box: "Opus review".
@@ -158,6 +159,8 @@ included. Then I review it.
   prettier, and test on the phone if it is UI. Then list each problem: what is wrong, why,
   and the fix. Add better solutions if I see them.
 - I don't fix the problems myself unless he says "you do it".
+- When the review is done: move what is not finished back to `notes/todo.md`, remove the link
+  line, and delete `notes/plan.md`.
 The flow lasts until the review is done.
 
 ## 1 — No AI footprint in repos
