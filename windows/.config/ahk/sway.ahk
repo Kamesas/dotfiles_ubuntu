@@ -47,7 +47,7 @@ WIN_CONF   := EnvGet("USERPROFILE") "\.wezterm-win.lua"
 ; powershell inside Ubuntu.
 WSL_CLASS := "org.wezfurlong.wezterm"
 WIN_CLASS := "org.wezfurlong.wezterm.winshell"
-WIN_PROG  := "powershell.exe -NoLogo"
+WIN_PROG  := '"C:\Program Files\Git\bin\bash.exe" -l'
 
 ; Share of the monitor's work area a dropdown covers. 100 = maximized.
 HEIGHT_PCT := 100

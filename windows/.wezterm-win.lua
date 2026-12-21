@@ -17,7 +17,7 @@ local config = dofile(wezterm.home_dir .. "/.wezterm.lua")
 -- so editing it still refreshes this window.
 wezterm.add_to_config_reload_watch_list(wezterm.home_dir .. "/.wezterm.lua")
 
-config.default_prog = { "powershell.exe", "-NoLogo" }
+config.default_prog = { "C:\\Program Files\\Git\\bin\\bash.exe", "-l" }
 
 -- Start in the Windows home folder (the same idea as ~ in WSL).
 config.default_cwd = wezterm.home_dir
