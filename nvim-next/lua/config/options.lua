@@ -33,8 +33,8 @@ if vim.fn.has("wsl") == 1 then
     name = "xclip + OSC 52",
     copy = { ["+"] = copy("+", "clipboard"), ["*"] = copy("*", "primary") },
     paste = {
-      ["+"] = { "xclip", "-o", "-selection", "clipboard" },
-      ["*"] = { "xclip", "-o", "-selection", "primary" },
+      ["+"] = { "timeout", "1", "xclip", "-o", "-selection", "clipboard" },
+      ["*"] = { "timeout", "1", "xclip", "-o", "-selection", "primary" },
     },
   }
 end
