@@ -15,7 +15,7 @@ desc = "Cd to ~/Documents/notes"
 
 [[mgr.prepend_keymap]]
 on   = [ "g", "c" ]
-run  = "cd ~/donfiles"
+run  = "cd ~/dotfiles"
 desc = "Cd to ~/dotfiles/"
 
 [[mgr.prepend_keymap]]
@@ -29,7 +29,7 @@ run = "cd /mnt/data"
 desc = "Go to data partition"
 
 
-[[manager.prepend_keymap]]
+[[mgr.prepend_keymap]]
 on   = [ "z" ]
 run  = "shell --block --confirm 'result=$(zoxide query -i) && ya pub dds-cd --str \"$result\"'"
 desc = "Jump to directory with zoxide"
