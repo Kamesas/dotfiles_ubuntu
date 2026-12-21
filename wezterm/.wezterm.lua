@@ -63,7 +63,7 @@ config.window_decorations = is_windows and "RESIZE" or "NONE"
 -- exist stops WezTerm opening at all, and not every machine has WSL.
 if is_windows then
 	for _, domain in ipairs(wezterm.default_wsl_domains()) do
-		if domain.name == "WSL:Ubuntu" then
+		if domain.name:lower() == "wsl:ubuntu" then
 			config.default_domain = domain.name
 			break
 		end
@@ -89,6 +89,7 @@ wezterm.on("gui-startup", function(cmd)
 	if cmd then
 		return
 	end
+	-- No cwd: WSL opens in its home folder.
 	local tab, pane, window = wezterm.mux.spawn_window({})
 	window:gui_window():maximize()
 end)
@@ -187,9 +188,24 @@ config.keys = {
 -- Overriding just one form leaves the others still wired to the built-in
 -- zoom, which is how a single Ctrl+0 press fell through to the default
 -- ResetFontSize. Cover every form so none of them can fall through.
-local increase_keys = { { key = "=", mods = "CTRL" }, { key = "=", mods = "CTRL|SHIFT" }, { key = "+", mods = "CTRL" }, { key = "+", mods = "CTRL|SHIFT" } }
-local decrease_keys = { { key = "-", mods = "CTRL" }, { key = "-", mods = "CTRL|SHIFT" }, { key = "_", mods = "CTRL" }, { key = "_", mods = "CTRL|SHIFT" } }
-local reset_keys = { { key = "0", mods = "CTRL" }, { key = "0", mods = "CTRL|SHIFT" }, { key = ")", mods = "CTRL" }, { key = ")", mods = "CTRL|SHIFT" } }
+local increase_keys = {
+	{ key = "=", mods = "CTRL" },
+	{ key = "=", mods = "CTRL|SHIFT" },
+	{ key = "+", mods = "CTRL" },
+	{ key = "+", mods = "CTRL|SHIFT" },
+}
+local decrease_keys = {
+	{ key = "-", mods = "CTRL" },
+	{ key = "-", mods = "CTRL|SHIFT" },
+	{ key = "_", mods = "CTRL" },
+	{ key = "_", mods = "CTRL|SHIFT" },
+}
+local reset_keys = {
+	{ key = "0", mods = "CTRL" },
+	{ key = "0", mods = "CTRL|SHIFT" },
+	{ key = ")", mods = "CTRL" },
+	{ key = ")", mods = "CTRL|SHIFT" },
+}
 
 for _, k in ipairs(increase_keys) do
 	table.insert(config.keys, {
