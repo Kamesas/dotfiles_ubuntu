@@ -42,9 +42,8 @@ WIN_CONF   := EnvGet("USERPROFILE") "\.wezterm-win.lua"
 ; owns, so without `--always-new-process` the new window would join the running
 ; WezTerm and inherit its class, leaving the two indistinguishable here.
 ;
-; `--domain local` is what picks PowerShell over WSL -- the config's
-; default_domain is WSL:Ubuntu, so a bare `-- powershell.exe` would try to run
-; powershell inside Ubuntu.
+; `--domain local` runs WIN_PROG on Windows. The config's default_domain is
+; WSL:Ubuntu, so without it bash.exe would try to run inside Ubuntu.
 WSL_CLASS := "org.wezfurlong.wezterm"
 WIN_CLASS := "org.wezfurlong.wezterm.winshell"
 WIN_PROG  := '"C:\Program Files\Git\bin\bash.exe" -l'

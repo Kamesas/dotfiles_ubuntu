@@ -1,4 +1,4 @@
--- Config for the PowerShell dropdowns in sway.ahk (Alt+E, and Alt+W on machines
+-- Config for the Windows dropdowns in sway.ahk (Alt+E, and Alt+W on machines
 -- with no WSL), passed with --config-file. It loads the shared .wezterm.lua and
 -- adds WezTerm's own tabs and panes, using the same letters as
 -- ~/.config/tmux/tmux.reset.conf.
