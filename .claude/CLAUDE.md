@@ -146,6 +146,20 @@ Alex writes the code and makes the choices. I plan, give hints and review:
 - I still add the i18n JSON keys myself.
 The flow lasts until the task is done or he says to stop.
 
+## "Plan and check" flow
+When Alex says "plan and check", I write a plan. Alex or an AI model does the work, me
+included. Then I review it.
+- The plan goes in `notes/todo.md`, or the file he names. Checkbox steps, in order. Each step
+  names what to do, the file and the API. Check that the APIs exist in the installed versions.
+- At the top: the start commit, the work mode (navigate me, show me, let me try) and the rules:
+  test on the phone before ticking a box, no commits.
+- The last box: "Opus review".
+- When he says "check the plan": read the diff since the start commit. Run tsc, lint and
+  prettier, and test on the phone if it is UI. Then list each problem: what is wrong, why,
+  and the fix. Add better solutions if I see them.
+- I don't fix the problems myself unless he says "you do it".
+The flow lasts until the review is done.
+
 ## 1 — No AI footprint in repos
 Leave zero assistant trace in any repository: no `.claude/` folder, no "claude"/AI mentions in
 `.gitignore` or any tracked or untracked file, no co-author trailers in commits or PRs. Any
