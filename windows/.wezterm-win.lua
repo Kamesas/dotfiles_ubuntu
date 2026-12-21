@@ -1,6 +1,7 @@
--- Config for both Windows dropdowns (Alt+W and Alt+E in sway.ahk), passed with
--- --config-file. It loads the shared .wezterm.lua and adds WezTerm's own tabs
--- and panes, using the same letters as ~/.config/tmux/tmux.reset.conf.
+-- Config for the PowerShell dropdowns in sway.ahk (Alt+E, and Alt+W on machines
+-- with no WSL), passed with --config-file. It loads the shared .wezterm.lua and
+-- adds WezTerm's own tabs and panes, using the same letters as
+-- ~/.config/tmux/tmux.reset.conf.
 --
 -- There is no tmux in these windows, so WezTerm handles the keys tmux handles
 -- on Linux. Linux loads only the shared file, so nothing here can reach tmux.
