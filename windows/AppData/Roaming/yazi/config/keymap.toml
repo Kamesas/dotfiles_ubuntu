@@ -7,8 +7,3 @@ desc = "Go to D drive"
 on   = [ "g", "p" ]
 run  = "cd 'D:\\PhotoVideo'"
 desc = "Go to D:\\PhotoVideo"
-
-[[mgr.prepend_keymap]]
-on   = [ "g", "c" ]
-run  = "cd '\\\\wsl.localhost\\Ubuntu\\home\\alex\\dotfiles'"
-desc = "Go to WSL ~/dotfiles"
