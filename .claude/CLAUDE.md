@@ -8,6 +8,14 @@
 At the start of work in any project, if `notes/CONTEXT.md` exists, read it first and treat it as
 that project's local instructions — the footprint-free alternative to a committed `CLAUDE.md`.
 
+The `notes/` folder has the same structure in every project:
+- `CONTEXT.md` — project rules and current state.
+- `todo.md` — the general todo list.
+- `plan.md` — the current "plan and check" plan. It exists only while a plan is open.
+- `run.md` — how to run and build the project.
+- `docs/` — everything else: setup guides, design notes, test users, lessons.
+If a project's notes do not follow this, suggest moving them. Ask first.
+
 ## Track Alex's English mistakes
 Alex writes to me in English all day. Log his mistakes quietly, so he can study them later.
 - When his message has a clear grammar or word-choice mistake, add one line to
