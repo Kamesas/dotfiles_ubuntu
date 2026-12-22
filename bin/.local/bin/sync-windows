@@ -39,6 +39,7 @@ files=(
   "windows/.config/ahk/disable-winl.reg|.config/ahk/disable-winl.reg"
   "windows/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1|Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1"
   "windows/.bashrc|.bashrc"
+  "windows/scripts/screen-off.ps1|scripts/screen-off.ps1"
   "windows/AppData/Roaming/yazi/config/keymap.toml|AppData/Roaming/yazi/config/keymap.toml"
   # WSL reads this at start, so a push needs 'wsl --shutdown' to take effect.
   "windows/.wslconfig|.wslconfig"
