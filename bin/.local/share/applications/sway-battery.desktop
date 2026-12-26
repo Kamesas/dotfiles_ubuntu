@@ -2,6 +2,6 @@
 Type=Application
 Name=Battery
 Keywords=power;charge;
-Icon=battery
+Icon=preferences-system-power
 Exec=sh -c "~/.local/bin/battery-menu"
 OnlyShowIn=sway;

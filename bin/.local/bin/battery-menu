@@ -20,6 +20,11 @@ conf=/etc/tlp.d/01-charge-profile.conf
 charge_helper=/usr/local/bin/battery-charge-profile
 power_helper=/usr/local/bin/power-mode
 
+if ! command -v tlp >/dev/null || [ ! -x "$charge_helper" ] || [ ! -x "$power_helper" ]; then
+    notify-send "Battery menu" "Needs TLP, $charge_helper and $power_helper"
+    exit 0
+fi
+
 # Which charge profile is active, read from the drop-in (default: longevity).
 start=$(awk -F= '/^START_CHARGE_THRESH_BAT0/{print $2}' "$conf" 2>/dev/null)
 stop=$(awk -F= '/^STOP_CHARGE_THRESH_BAT0/{print $2}' "$conf" 2>/dev/null)
@@ -64,9 +69,9 @@ choice=${id[${chosen:2}]}
 [ -z "$choice" ] && exit 0
 
 case "$choice" in
-    charge:*) sudo "$charge_helper" "${choice#charge:}"
+    charge:*) sudo "$charge_helper" "${choice#charge:}" || exit 1
               note="Charge profile set: ${choice#charge:}" ;;
-    power:*)  sudo "$power_helper" "${choice#power:}"
+    power:*)  sudo "$power_helper" "${choice#power:}" || exit 1
               note="Power mode set: ${choice#power:}" ;;
 esac
 

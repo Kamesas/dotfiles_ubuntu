@@ -2,6 +2,6 @@
 Type=Application
 Name=Do not disturb
 Keywords=dnd;notifications;mute;
-Icon=notification-disabled
+Icon=notifications-disabled-symbolic
 Exec=sh -c "makoctl mode -t do-not-disturb && pkill -SIGRTMIN+8 waybar"
 OnlyShowIn=sway;

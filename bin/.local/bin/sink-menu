@@ -15,8 +15,8 @@
 # devices, always listed when present. For a Bluetooth sink it forces the
 # A2DP (stereo music) profile, not the HSP/HFP headset mono profile.
 
-BUILTIN_CARD="alsa_card.pci-0000_00_1f.3"
-BUILTIN_SINK_PREFIX="alsa_output.pci-0000_00_1f.3."
+BUILTIN_CARD=$(pactl list cards | awk -v RS="" '/output:analog-stereo/ && match($0, /Name: alsa_card\.pci-[^\n]+/) { print substr($0, RSTART+6, RLENGTH-6); exit }')
+BUILTIN_SINK_PREFIX="${BUILTIN_CARD/alsa_card/alsa_output}."
 
 current_sink=$(pactl get-default-sink)
 
@@ -127,7 +127,7 @@ if [[ "$sink" =~ ^bluez_output\.([^.]+)\. ]]; then
     fi
 fi
 
-pactl set-default-sink "$sink"
+pactl set-default-sink "$sink" || exit 1
 pactl set-sink-mute "$sink" 0
 for i in $(pactl list short sink-inputs | awk '{print $1}'); do
     pactl move-sink-input "$i" "$sink" 2>/dev/null
