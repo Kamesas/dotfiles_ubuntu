@@ -49,6 +49,9 @@ and type `wallpaper`.
 The images are not in this repo. The current ones are from
 `github.com/zhichaoh/catppuccin-wallpapers` (MIT license, `landscapes/` folder).
 
+Themes: open Rofi (Alt+u) and type `theme`. The colors are in `theme-menu`. A wallpaper
+named after the theme (`gruvbox.jpg`) is set together with it.
+
 ---
 
 ## Differences from the Arch setup

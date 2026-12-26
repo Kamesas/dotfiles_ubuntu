@@ -11,3 +11,4 @@ configuration {
 }
 
 @theme "/usr/share/rofi/themes/material.rasi"
+?import "~/.local/state/theme/rofi.rasi"

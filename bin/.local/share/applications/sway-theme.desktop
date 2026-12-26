@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Theme
+Keywords=themes;colors;
+Icon=preferences-desktop-theme
+Exec=sh -c "~/.local/bin/theme-menu"
+OnlyShowIn=sway;

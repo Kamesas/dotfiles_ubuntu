@@ -13,6 +13,7 @@
 @define-color peach  #fab387;
 @define-color red    #f38ba8;
 @define-color teal   #94e2d5;
+@import url("../../.local/state/theme/waybar.css");
 
 * {
     font-family: "FiraCode Nerd Font", monospace;
@@ -23,7 +24,7 @@
 }
 
 window#waybar {
-    background-color: rgba(24, 24, 37, 0.55);
+    background-color: alpha(@mantle, 0.55);
     color: @text;
 }
 

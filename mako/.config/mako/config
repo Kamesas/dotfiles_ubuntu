@@ -3,6 +3,7 @@
 # (Slack, Telegram, etc. usually do), ignore-timeout overrides that.
 default-timeout=0
 ignore-timeout=1
+include=~/.local/state/theme/mako
 
 # Waybar's notification-indicator module polls every 5s on its own, but this
 # makes a new notification show up on the bell instantly instead of waiting

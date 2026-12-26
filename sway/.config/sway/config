@@ -26,6 +26,7 @@ client.focused          $blue_dim $base       $text   $blue_dim  $blue_dim
 client.unfocused        $surface1 $base       $text   $surface1  $surface1
 client.focused_inactive $surface1 $base       $text   $surface1  $surface1
 client.urgent           $red      $base       $text   $red       $red
+include `~/.local/bin/theme-menu --sway-config`
 
 default_border pixel 2
 default_floating_border pixel 2

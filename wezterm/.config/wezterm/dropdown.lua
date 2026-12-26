@@ -25,6 +25,13 @@ config.colors = {
 	},
 }
 
+local theme_file = wezterm.home_dir .. "/.local/state/theme/wezterm.lua"
+wezterm.add_to_config_reload_watch_list(theme_file)
+local has_theme, theme_colors = pcall(dofile, theme_file)
+if has_theme then
+	config.colors = theme_colors
+end
+
 config.window_background_opacity = 0.95
 config.enable_tab_bar = false
 config.window_decorations = "NONE"

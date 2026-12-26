@@ -1,0 +1,144 @@
+#!/bin/bash
+
+state="$HOME/.local/state/theme"
+wallpapers="$HOME/Pictures/Wallpapers"
+
+declare -A themes=(
+    [catppuccin]="1e1e2e 181825 cdd6f4 a6adc8 313244 45475a 89b4fa cba6f7 a6e3a1 f9e2af fab387 f38ba8 94e2d5"
+    [everforest]="2d353b 232a2e d3c6aa 9da9a0 343f44 475258 7fbbb3 d699b6 a7c080 dbbc7f e69875 e67e80 83c092"
+    [gruvbox]="282828 1d2021 ebdbb2 a89984 3c3836 504945 83a598 d3869b b8bb26 fabd2f fe8019 fb4934 8ec07c"
+    [nord]="2e3440 272c36 eceff4 d8dee9 3b4252 4c566a 81a1c1 b48ead a3be8c ebcb8b d08770 bf616a 8fbcbb"
+    [rose-pine]="191724 1f1d2e e0def4 908caa 26233a 403d52 9ccfd8 c4a7e7 31748f f6c177 ebbcba eb6f92 9ccfd8"
+    [tokyo-night]="1a1b26 16161e c0caf5 a9b1d6 292e42 414868 7aa2f7 bb9af7 9ece6a e0af68 ff9e64 f7768e 7dcfff"
+)
+
+current=$(cat "$state/name" 2>/dev/null)
+theme=$1
+if [ "$1" = "--sway-config" ]; then
+    if [ -n "$current" ]; then
+        echo "$state/sway.conf"
+        exit 0
+    fi
+    theme=catppuccin
+elif [ -z "$theme" ]; then
+    names=$(printf '%s\n' "${!themes[@]}" | sort)
+    row=$(grep -nx "$current" <<< "$names" | cut -d: -f1)
+    theme=$(rofi -dmenu -i -p "Theme" -selected-row "$((${row:-1} - 1))" <<< "$names")
+fi
+[ -n "$theme" ] && [ -n "${themes[$theme]}" ] || exit 0
+
+read -r base mantle text subtext surface0 surface1 blue mauve green yellow peach red teal <<< "${themes[$theme]}"
+mkdir -p "$state"
+
+cat > "$state/sway.conf" <<END
+client.focused #$blue #$base #$text #$blue #$blue
+client.unfocused #$surface1 #$base #$text #$surface1 #$surface1
+client.focused_inactive #$surface1 #$base #$text #$surface1 #$surface1
+client.urgent #$red #$base #$text #$red #$red
+END
+
+cat > "$state/waybar.css" <<END
+@define-color base #$base;
+@define-color mantle #$mantle;
+@define-color crust #$mantle;
+@define-color text #$text;
+@define-color subtext0 #$subtext;
+@define-color surface0 #$surface0;
+@define-color surface1 #$surface1;
+@define-color blue #$blue;
+@define-color mauve #$mauve;
+@define-color green #$green;
+@define-color yellow #$yellow;
+@define-color peach #$peach;
+@define-color red #$red;
+@define-color teal #$teal;
+END
+
+cat > "$state/rofi.rasi" <<END
+* {
+    base00: #$base;
+    base01: #$surface0;
+    base02: #$surface0;
+    base03: #$surface1;
+    base04: #$subtext;
+    base05: #$text;
+    base06: #$text;
+    base07: #$text;
+    base08: #$red;
+    base09: #$peach;
+    base0A: #$yellow;
+    base0B: #$green;
+    base0C: #$teal;
+    base0D: #$blue;
+    base0E: #$mauve;
+    base0F: #$red;
+}
+window {
+    background-color: #${base}F2;
+}
+element selected normal, element selected active, button selected {
+    text-color: #$base;
+}
+END
+
+cat > "$state/mako" <<END
+background-color=#$base
+text-color=#$text
+border-color=#$blue
+progress-color=over #$surface1
+END
+
+cat > "$state/kitty.conf" <<END
+foreground #$text
+background #$base
+cursor #$text
+selection_foreground #$base
+selection_background #$blue
+color0 #$surface1
+color1 #$red
+color2 #$green
+color3 #$yellow
+color4 #$blue
+color5 #$mauve
+color6 #$teal
+color7 #$subtext
+color8 #$subtext
+color9 #$red
+color10 #$green
+color11 #$yellow
+color12 #$blue
+color13 #$mauve
+color14 #$teal
+color15 #$text
+END
+
+cat > "$state/wezterm.lua" <<END
+return {
+	foreground = "#$text",
+	background = "#$base",
+	cursor_bg = "#$text",
+	cursor_fg = "#$base",
+	selection_bg = "#$blue",
+	selection_fg = "#$base",
+	ansi = { "#$surface1", "#$red", "#$green", "#$yellow", "#$blue", "#$mauve", "#$teal", "#$subtext" },
+	brights = { "#$subtext", "#$red", "#$green", "#$yellow", "#$blue", "#$mauve", "#$teal", "#$text" },
+}
+END
+
+echo "$theme" > "$state/name"
+
+if [ "$1" = "--sway-config" ]; then
+    echo "$state/sway.conf"
+    exit 0
+fi
+
+while read -r line; do swaymsg -q "$line"; done < "$state/sway.conf"
+pkill -SIGUSR2 -x waybar
+pkill -SIGUSR1 -x kitty
+makoctl reload
+
+picture=$(find "$wallpapers" -maxdepth 1 -type f -name "$theme.*" 2>/dev/null | head -1)
+if [ -n "$picture" ]; then
+    ln -sf "$picture" "$HOME/.local/state/wallpaper"
+    swaymsg -q output '*' bg "$picture" fill
+fi
