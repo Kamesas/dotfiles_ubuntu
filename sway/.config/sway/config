@@ -72,12 +72,19 @@ bindsym Print exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/scre
 bindsym --to-code Ctrl+q exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
 
 ### Keybindings — windows
+# Right-hand keys, because the left hand holds Super. Only keys with no hold
+# action on the Corne (m , . / p are a modifier or layer when held):
+#   y  close: a stretch, so it is hard to hit by mistake
+#   n  next window
+#   o  orientation: side by side or one above the other
+#   u  full screen
+#   i  resize, then h/j/k/l
 bindsym --to-code $mod+Return exec $term
-bindsym --to-code $mod+c kill
+bindsym --to-code $mod+y kill
 bindsym --whole-window $mod+button2 kill
 bindsym --to-code $mod+n focus next
-bindsym --to-code $mod+s layout toggle split
-bindsym --to-code $mod+f fullscreen
+bindsym --to-code $mod+o layout toggle split
+bindsym --to-code $mod+u fullscreen
 bindsym --to-code $mod+Shift+space floating toggle
 floating_modifier $mod normal
 
@@ -89,7 +96,7 @@ mode "resize" {
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
-bindsym --to-code $mod+r mode "resize"
+bindsym --to-code $mod+i mode "resize"
 
 ### Keybindings — workspaces (vim-style: h = prev, l = next)
 # ws-relative steps by number and creates the next workspace on demand, so "next"
