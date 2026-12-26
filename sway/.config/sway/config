@@ -137,7 +137,7 @@ for_window [class=".*"] border pixel 2
 no_focus [app_id="at.yrlf.wl_mirror"]
 
 ### Dropdown terminals — float, fill the workspace area (Waybar stays visible),
-# and park in the scratchpad so Alt+t / Alt+w show/hide them from any workspace.
+# and park in the scratchpad so Alt+e / Alt+w show/hide them from any workspace.
 # They always cover the full screen alone, so drop the border like a single tiled window.
 # No "scratchpad show" here: a new window starts small and would be visible while
 # it grows to full size. Park it hidden; the dropdown script reveals it only after
