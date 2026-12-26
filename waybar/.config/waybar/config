@@ -5,9 +5,15 @@
     "spacing": 4,
     "ipc": true,
 
-    "modules-left": ["sway/workspaces", "custom/wezterm-dropdown", "custom/kitty-dropdown", "sway/window"],
+    "modules-left": ["custom/launcher", "sway/workspaces", "custom/wezterm-dropdown", "custom/kitty-dropdown", "sway/window"],
     "modules-center": ["clock"],
     "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "sway/language", "battery", "custom/notifications", "tray", "custom/power"],
+
+    "custom/launcher": {
+        "format": "",
+        "tooltip-format": "Open an app or a menu (Alt+u)",
+        "on-click": "rofi -show drun"
+    },
 
     "sway/workspaces": {
         "disable-scroll": true,
@@ -41,6 +47,7 @@
         "states": { "warning": 30, "critical": 15 },
         "format": "{icon} {capacity}%",
         "format-charging": " {capacity}%",
+        "on-click": "~/.local/bin/battery-menu",
         "format-icons": ["", "", "", "", ""]
     },
 
@@ -48,7 +55,8 @@
         "format-wifi": " {essid}",
         "format-ethernet": " {ipaddr}",
         "format-disconnected": "󰤭 off",
-        "tooltip-format": "{ifname}: {ipaddr}\n{essid} ({signalStrength}%)"
+        "tooltip-format": "{ifname}: {ipaddr}\n{essid} ({signalStrength}%)",
+        "on-click": "~/.local/bin/wifi-menu"
     },
 
     "sway/language": {
@@ -60,7 +68,8 @@
         "format": "{icon} {volume}%",
         "format-muted": "󰝟 muted",
         "format-icons": { "default": ["", "", ""] },
-        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "~/.local/bin/sink-menu"
     },
 
     "custom/mic": {

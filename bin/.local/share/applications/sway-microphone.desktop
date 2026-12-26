@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Microphone
+Keywords=mic;input;audio;
+Icon=audio-input-microphone
+Exec=sh -c "~/.local/bin/mic-menu"
+OnlyShowIn=sway;

@@ -89,14 +89,7 @@ bindsym --to-code Alt+t exec ~/.local/bin/kitty-dropdown
 bindsym --to-code Alt+w exec ~/.local/bin/wezterm-dropdown
 bindsym --to-code Alt+u exec rofi -show drun
 bindsym --to-code Alt+f exec ~/.local/bin/window-switch
-bindsym --to-code Alt+n exec ~/.local/bin/wifi-menu
-bindsym --to-code Alt+m exec ~/.local/bin/mic-menu
-bindsym --to-code Alt+a exec ~/.local/bin/sink-menu
-bindsym --to-code Alt+s exec ~/.local/bin/display-menu
-bindsym --to-code Alt+d exec makoctl mode -t do-not-disturb && pkill -SIGRTMIN+8 waybar
 bindsym --to-code Alt+p exec ~/.local/bin/clipboard-menu
-bindsym --to-code Alt+o exec ~/.local/bin/wallpaper-menu
-bindsym --to-code Alt+y exec ~/.local/bin/waybar-toggle
 bindsym Print exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
 bindsym --to-code Ctrl+q exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
 
@@ -123,6 +116,8 @@ bindsym --to-code $mod+Shift+Right move right
 # past the last one opens a fresh one instead of wrapping (like GNOME).
 bindsym --to-code $mod+h exec ~/.local/bin/ws-relative prev
 bindsym --to-code $mod+l exec ~/.local/bin/ws-relative next
+bindgesture swipe:3:right exec ~/.local/bin/ws-relative prev
+bindgesture swipe:3:left exec ~/.local/bin/ws-relative next
 
 ### Keybindings — move window to adjacent workspace and follow
 bindsym --to-code $mod+j exec ~/.local/bin/ws-relative next move

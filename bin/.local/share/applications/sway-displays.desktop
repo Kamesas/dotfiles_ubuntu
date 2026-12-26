@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Displays
+Keywords=monitor;screen;projector;
+Icon=video-display
+Exec=sh -c "~/.local/bin/display-menu"
+OnlyShowIn=sway;

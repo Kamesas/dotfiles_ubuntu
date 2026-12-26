@@ -104,6 +104,7 @@ window#waybar {
     color: @subtext0;
 }
 
+#custom-launcher,
 #custom-wezterm-dropdown,
 #custom-kitty-dropdown {
     color: @blue;
@@ -114,6 +115,7 @@ window#waybar {
     margin-right: 6px;
 }
 
+#custom-launcher:hover,
 #custom-wezterm-dropdown:hover,
 #custom-kitty-dropdown:hover {
     color: @text;

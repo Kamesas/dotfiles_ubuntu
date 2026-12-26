@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Sound output
+Keywords=speaker;headphones;audio;volume;
+Icon=audio-speakers
+Exec=sh -c "~/.local/bin/sink-menu"
+OnlyShowIn=sway;

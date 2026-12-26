@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Wi-Fi
+Keywords=wifi;network;internet;
+Icon=network-wireless
+Exec=sh -c "~/.local/bin/wifi-menu"
+OnlyShowIn=sway;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Top bar: show or hide
+Keywords=waybar;panel;
+Icon=view-fullscreen
+Exec=sh -c "~/.local/bin/waybar-toggle"
+OnlyShowIn=sway;

@@ -6,6 +6,8 @@ configuration {
     // Default includes "exec", which made typing "steam" match game shortcuts
     // whose command is "steam steam://rungameid/...".
     drun-match-fields: "name,generic,keywords";
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
 }
 
 @theme "/usr/share/rofi/themes/material.rasi"

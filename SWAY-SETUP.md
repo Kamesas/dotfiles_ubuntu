@@ -18,7 +18,7 @@ sudo apt install sway swaybg swayidle swaylock waybar mako-notifier rofi wlogout
 
 - WezTerm is not in Ubuntu's repo. Add its apt repo (`apt.fury.io/wez`, steps on
   wezterm.org), then `sudo apt install wezterm`.
-- `wl-mirror` is left out. Only the projector "mirror" option in Alt+s needs it.
+- `wl-mirror` is left out. Only the projector "mirror" option in the Displays menu needs it.
 
 Then link the configs:
 
@@ -44,7 +44,8 @@ printf '[Login]\nHandleLidSwitchExternalPower=ignore\n' \
 
 Takes effect after a reboot.
 
-Wallpapers: put images in `~/Pictures/Wallpapers`, then pick one with Alt+o.
+Wallpapers: put images in `~/Pictures/Wallpapers`, then open Rofi (Alt+u)
+and type `wallpaper`.
 The images are not in this repo. The current ones are from
 `github.com/zhichaoh/catppuccin-wallpapers` (MIT license, `landscapes/` folder).
 

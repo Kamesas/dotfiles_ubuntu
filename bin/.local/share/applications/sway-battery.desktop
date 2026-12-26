@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Battery
+Keywords=power;charge;
+Icon=battery
+Exec=sh -c "~/.local/bin/battery-menu"
+OnlyShowIn=sway;

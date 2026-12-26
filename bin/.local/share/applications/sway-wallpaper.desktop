@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpaper
+Keywords=wallpapers;background;
+Icon=preferences-desktop-wallpaper
+Exec=sh -c "~/.local/bin/wallpaper-menu"
+OnlyShowIn=sway;
