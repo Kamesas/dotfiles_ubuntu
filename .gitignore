@@ -67,9 +67,6 @@ nvim/.config/nvim/.netrwhist
 # tmux plugins (managed by tpm)
 tmux/.config/tmux/plugins/
 
-# Fish shell
-fish/.config/fish/fish_variables
-
 # Application-specific caches
 **/.config/*/Cache/
 **/.config/*/cache/

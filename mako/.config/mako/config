@@ -9,7 +9,7 @@ ignore-timeout=1
 # on that timer.
 on-notify=exec pkill -SIGRTMIN+8 waybar
 
-# Do-not-disturb — toggled with Alt+d (screen sharing, etc). Notifications
+# Do-not-disturb — for screen sharing, etc. Notifications
 # stay queued (still counted by the Waybar bell) but no popup shows on
 # screen, so nothing leaks to whoever's watching.
 [mode=do-not-disturb]

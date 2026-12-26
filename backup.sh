@@ -34,10 +34,8 @@ DOTFILES_TO_BACKUP=(
     # Config directories
     ".config/nvim"
     ".config/tmux"
-    ".config/fish"
     ".config/btop"
     ".config/flameshot"
-    ".config/guake"
     ".config/kanata"
     ".config/copyq"
     ".config/autostart"

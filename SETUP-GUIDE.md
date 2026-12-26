@@ -23,22 +23,13 @@ sudo pacman -S xclip copyq wmctrl xdotool flameshot
 | `xdotool`   | Window/keyboard automation used by dropdown terminal scripts            |
 | `flameshot` | Screenshot tool (Print Screen key)                                      |
 
-### App launcher (Alt+U): Ulauncher or Rofi
+### App launcher (Alt+U): Rofi
 
-Pick one, depending on the machine:
+`sudo apt install rofi` (Arch: `sudo pacman -S rofi`).
 
-- **Ulauncher** (`sudo pacman -S ulauncher`) — full launcher with extensions (translate,
-  clipboard, etc). Used on Ubuntu/HP.
-- **Rofi** (`sudo pacman -S rofi`) — no extensions, but starts fresh each time instead of
-  staying resident in the background. Used on the Arch/T480 GNOME-on-Wayland setup:
-  Ulauncher's clipboard-watching extension leaked thousands of X11 windows there, and
-  Rofi avoids the whole problem by not running as a background process. Two more things
-  the keybinding below works around: Rofi's native Wayland mode crashes under GNOME
-  (Mutter doesn't support wlr-layer-shell), so it forces XWayland with
-  `WAYLAND_DISPLAY= DISPLAY=:0`; and apps launched from Rofi inherit that same forced
-  environment, which makes Chrome (and likely other apps that read `XDG_SESSION_TYPE` to
-  pick their display backend) crash instead of falling back to X11 — also forcing
-  `XDG_SESSION_TYPE=x11` keeps the whole environment consistent so they start normally.
+On GNOME, Rofi must run under XWayland: its Wayland mode crashes there, because GNOME has no
+wlr-layer-shell. The keybinding below also sets `XDG_SESSION_TYPE=x11`, or Chrome crashes when
+it is started from Rofi.
 
 ### Brightness keys (Sway)
 
@@ -77,12 +68,8 @@ gsettings set $base.custom-keybinding:$path/custom2/ name    'Flameshot'
 gsettings set $base.custom-keybinding:$path/custom2/ command 'flameshot gui'
 gsettings set $base.custom-keybinding:$path/custom2/ binding 'Print'
 
-# Pick the command matching the launcher you installed above:
-gsettings set $base.custom-keybinding:$path/custom3/ name    'Ulauncher toggle'
-gsettings set $base.custom-keybinding:$path/custom3/ command '/home/alex/.local/bin/ulauncher-toggle'
-# or, for Rofi:
-# gsettings set $base.custom-keybinding:$path/custom3/ name    'Rofi launcher'
-# gsettings set $base.custom-keybinding:$path/custom3/ command 'env WAYLAND_DISPLAY= DISPLAY=:0 XDG_SESSION_TYPE=x11 rofi -show drun -steal-focus'
+gsettings set $base.custom-keybinding:$path/custom3/ name    'Rofi launcher'
+gsettings set $base.custom-keybinding:$path/custom3/ command 'env WAYLAND_DISPLAY= DISPLAY=:0 XDG_SESSION_TYPE=x11 rofi -show drun -steal-focus'
 gsettings set $base.custom-keybinding:$path/custom3/ binding '<Alt>u'
 
 gsettings set $base custom-keybindings "['$path/custom0/', '$path/custom1/', '$path/custom2/', '$path/custom3/']"

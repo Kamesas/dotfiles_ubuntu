@@ -1,7 +1,7 @@
 #!/bin/bash
 # Rofi menu to list and connect to WiFi networks (nmcli + rofi).
 # nm-applet has no tray icon under Sway (no SNI/Wayland support), so this
-# is the click-to-switch replacement, bound to a key in sway/config.
+# is the click-to-switch replacement.
 
 IFACE=$(nmcli -t -f DEVICE,TYPE device | awk -F: '$2=="wifi"{print $1; exit}')
 

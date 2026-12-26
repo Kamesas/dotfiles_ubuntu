@@ -58,7 +58,7 @@ input type:keyboard {
 output "Lenovo Group Limited R27qe UP3359FZ" position 0 0
 output eDP-1 position 320 1440
 
-# Wallpaper: a link to the last pick from wallpaper-menu (Alt+o).
+# Wallpaper: a link to the last pick from wallpaper-menu.
 output * bg ~/.local/state/wallpaper fill
 
 ### Autostart

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rofi picker for wallpapers (swaybg), Alt+o in Sway. Lists images from
+# Rofi picker for wallpapers (swaybg). Lists images from
 # ~/Pictures/Wallpapers with thumbnail previews, sets the pick on all screens.
 
 dir="$HOME/Pictures/Wallpapers"

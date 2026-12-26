@@ -1,6 +1,6 @@
 #!/bin/bash
 # Waybar module: shows a bell icon when mako has any active notifications,
-# or a muted-bell icon whenever do-not-disturb is on (Alt+d) -- so it's
+# or a muted-bell icon whenever do-not-disturb is on -- so it's
 # never silently forgotten on during a call. Click to dismiss everything
 # and clear it.
 

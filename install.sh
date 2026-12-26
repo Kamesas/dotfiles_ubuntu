@@ -21,7 +21,7 @@ NC='\033[0m'
 
 # Available packages (managed by Stow)
 CORE_PACKAGES=("bash" "git")
-OPTIONAL_PACKAGES=("tmux" "wezterm" "kitty" "bin" "misc" "fish" "btop" "flameshot" "kanata" "keyb" "rofi" "fastfetch" "claude")
+OPTIONAL_PACKAGES=("zsh" "tmux" "wezterm" "kitty" "bin" "misc" "btop" "flameshot" "kanata" "keyb" "rofi" "fastfetch" "claude" "yazi" "lazygit" "lazydocker" "clangd" "sway" "swaylock" "swappy" "waybar" "mako" "wlogout")
 
 # Manual links — configs Stow can't manage:
 #  - nvim: a whole-folder link (the package is not laid out for Stow)
@@ -203,6 +203,8 @@ install_all() {
     local installed=0
     local failed=0
     
+    mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
+
     # Install core packages
     echo ""
     echo -e "${GREEN}Installing core packages...${NC}"

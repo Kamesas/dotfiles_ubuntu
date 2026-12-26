@@ -2,7 +2,7 @@
 # Safety net for undocking. If an output change leaves no active screen — e.g.
 # you undock while in a monitor-only layout, so the external is gone and the
 # laptop panel is off — turn the laptop panel back on. Without this you get a
-# black laptop, and Rofi has nowhere to show, so Alt+s can't rescue you.
+# black laptop, and Rofi has nowhere to show, so display-menu can't rescue you.
 #
 # Also keeps a picked mirror layout alive: on every output change AND every
 # workspace change it runs `display-menu --restore-mirror`, which restarts

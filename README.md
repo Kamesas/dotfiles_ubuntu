@@ -17,7 +17,10 @@ works everywhere.
 | `tmux` | tmux config |
 | `wezterm` | WezTerm terminal |
 | `misc` | small dotfiles (`.dircolors`) |
-| `fish`, `btop`, `flameshot`, `kanata` | optional tools |
+| `zsh` | shell config (`.zshrc`, `.zshenv`) |
+| `sway`, `swaylock`, `waybar`, `mako`, `rofi`, `wlogout`, `swappy` | Sway desktop, see [SWAY-SETUP.md](SWAY-SETUP.md) |
+| `bin` | scripts in `~/.local/bin` and the Rofi menu entries |
+| `yazi`, `lazygit`, `lazydocker`, `btop`, `flameshot`, `kanata`, `clangd` | optional tools |
 | `claude` | Claude Code keybindings (`.claude/keybindings.json`) |
 
 **Manual links** (Stow can't manage these — see below):
