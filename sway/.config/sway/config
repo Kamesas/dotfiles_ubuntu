@@ -105,8 +105,8 @@ bindsym --to-code $mod+Alt+h focus left
 bindsym --to-code $mod+Alt+j focus down
 bindsym --to-code $mod+Alt+k focus up
 bindsym --to-code $mod+Alt+l focus right
-bindsym --to-code $mod+Tab focus next
-bindsym --to-code $mod+Shift+Tab focus prev
+bindsym --to-code $mod+n focus next
+bindsym --to-code $mod+Shift+n focus prev
 
 ### Keybindings — move window within workspace
 bindsym --to-code $mod+Shift+Left move left
