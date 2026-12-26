@@ -63,7 +63,7 @@ exec ~/.local/bin/ws-compact
 
 ### Keybindings — custom (matches GNOME setup)
 # --to-code binds the physical key, so bindings work in any keyboard layout.
-bindsym --to-code Alt+t exec ~/.local/bin/kitty-dropdown
+bindsym --to-code Alt+e exec ~/.local/bin/kitty-dropdown
 bindsym --to-code Alt+w exec ~/.local/bin/wezterm-dropdown
 bindsym --to-code Alt+u exec rofi -show drun
 bindsym --to-code Alt+f exec ~/.local/bin/window-switch

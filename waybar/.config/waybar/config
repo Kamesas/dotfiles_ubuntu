@@ -87,7 +87,7 @@
     "custom/kitty-dropdown": {
         "format": "",
         "tooltip": true,
-        "tooltip-format": "Kitty dropdown terminal (Alt+t)",
+        "tooltip-format": "Kitty dropdown terminal (Alt+e)",
         "on-click": "~/.local/bin/kitty-dropdown"
     },
 
