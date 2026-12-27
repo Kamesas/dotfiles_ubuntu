@@ -26,7 +26,16 @@ return {
     on_open = function(term)
       vim.cmd("startinsert!")
       vim.keymap.set("t", "<C-BS>", "<C-w>", { buffer = term.bufnr, desc = "Delete word backward" })
-      vim.keymap.set("t", "<C-H>", "<C-w>", { buffer = term.bufnr, desc = "Delete word backward" })
+      if vim.env.TMUX then
+        vim.keymap.set({ "n", "t" }, "<C-h>", function()
+          vim.system({ "tmux", "select-pane", "-L" })
+        end, { buffer = term.bufnr, desc = "Go to Left Pane" })
+        vim.keymap.set({ "n", "t" }, "<C-l>", function()
+          vim.system({ "tmux", "select-pane", "-R" })
+        end, { buffer = term.bufnr, desc = "Go to Right Pane" })
+      else
+        vim.keymap.set("t", "<C-H>", "<C-w>", { buffer = term.bufnr, desc = "Delete word backward" })
+      end
       vim.keymap.set("t", "<C-;>", [[<C-\><C-n>]], { buffer = term.bufnr, desc = "Exit terminal mode" })
     end,
     scrollback = 1500,

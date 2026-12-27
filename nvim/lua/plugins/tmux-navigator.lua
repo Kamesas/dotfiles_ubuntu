@@ -16,17 +16,56 @@ local function navigate(wincmd_key, tmux_cmd, wezterm_direction)
   end
 end
 
+local go_left = navigate("h", "TmuxNavigateLeft", "Left")
+local go_right = navigate("l", "TmuxNavigateRight", "Right")
+
+local function leave_terminal(key, go)
+  return function(terminal)
+    if terminal:is_floating() then
+      return key
+    end
+    vim.schedule(go)
+  end
+end
+
 return {
-  "christoomey/vim-tmux-navigator",
-  lazy = false,
-  -- The plugin's own Ctrl+hjkl keys would replace the ones below.
-  init = function()
-    vim.g.tmux_navigator_no_mappings = 1
-  end,
-  keys = {
-    { "<C-h>", navigate("h", "TmuxNavigateLeft", "Left"), desc = "Go to Left Window/Pane" },
-    { "<C-j>", navigate("j", "TmuxNavigateDown", "Down"), desc = "Go to Lower Window/Pane" },
-    { "<C-k>", navigate("k", "TmuxNavigateUp", "Up"), desc = "Go to Upper Window/Pane" },
-    { "<C-l>", navigate("l", "TmuxNavigateRight", "Right"), desc = "Go to Right Window/Pane" },
+  {
+    "christoomey/vim-tmux-navigator",
+    lazy = false,
+    -- The plugin's own Ctrl+hjkl keys would replace the ones below.
+    init = function()
+      vim.g.tmux_navigator_no_mappings = 1
+    end,
+    keys = {
+      { "<C-h>", go_left, desc = "Go to Left Window/Pane" },
+      { "<C-j>", navigate("j", "TmuxNavigateDown", "Down"), desc = "Go to Lower Window/Pane" },
+      { "<C-k>", navigate("k", "TmuxNavigateUp", "Up"), desc = "Go to Upper Window/Pane" },
+      { "<C-l>", go_right, desc = "Go to Right Window/Pane" },
+    },
+  },
+  {
+    "folke/snacks.nvim",
+    opts = {
+      terminal = {
+        win = {
+          keys = {
+            nav_h = {
+              "<C-h>",
+              leave_terminal("<C-h>", go_left),
+              desc = "Go to Left Window/Pane",
+              expr = true,
+              mode = "t",
+            },
+            nav_l = {
+              "<C-l>",
+              leave_terminal("<C-l>", go_right),
+              desc = "Go to Right Window/Pane",
+              expr = true,
+              mode = "t",
+            },
+          },
+        },
+      },
+    },
   },
 }
