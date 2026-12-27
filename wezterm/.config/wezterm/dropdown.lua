@@ -3,6 +3,7 @@ local config = wezterm.config_builder()
 
 config.font = wezterm.font("FiraCode Nerd Font", { weight = "Medium" })
 config.font_size = 14
+config.warn_about_missing_glyphs = false
 config.default_cursor_style = "BlinkingBlock"
 config.cursor_blink_rate = 800
 config.audible_bell = "Disabled"

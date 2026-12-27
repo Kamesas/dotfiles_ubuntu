@@ -41,8 +41,7 @@ build_menu() {
     done
 }
 
-# Grid of large tiles (thumbnail above filename) instead of rofi's default
-# small inline app-icon style, which is too tiny for judging a wallpaper.
+# Large pictures: rofi's default icons are too small to judge a wallpaper.
 old_picture=$(readlink "$current")
 row=$(printf '%s\n' "${files[@]}" | grep -nxF "${old_picture##*/}" | cut -d: -f1)
 chosen=$(build_menu | rofi -dmenu -show-icons -p "wallpaper" -selected-row "$((${row:-1} - 1))" \
