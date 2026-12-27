@@ -161,3 +161,4 @@ for_window [app_id="kitty-dropdown"] floating enable, border pixel 0, resize set
 # up as an X11 "class" rather than a native Wayland "app_id".
 for_window [class="wezterm-dropdown"] floating enable, border pixel 0, resize set width 100 ppt height 100 ppt, move position 0 ppt 0 ppt, move scratchpad
 for_window [app_id="kitty-claude"] floating enable, move scratchpad
+for_window [app_id="kitty-btop"] floating enable, resize set width 55 ppt height 65 ppt, move position 45 ppt 0 ppt

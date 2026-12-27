@@ -25,7 +25,7 @@
         "format": "{icon}",
         "icon-size": 16,
         "all-outputs": true,
-        "ignore-list": ["kitty-dropdown", "wezterm-dropdown", "kitty-claude"],
+        "ignore-list": ["kitty-dropdown", "wezterm-dropdown", "kitty-claude", "kitty-btop"],
         "tooltip-format": "{title}",
         "on-click": "activate",
         "on-click-right": "close"
@@ -47,19 +47,23 @@
 
     "clock": {
         "format": "{:%a %d %b  %H:%M}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><span size=\"200%\">{calendar}</span></tt>"
+        "tooltip": false,
+        "on-click": "pkill -x rofi || swaymsg -q exec ~/.local/bin/calendar-menu"
     },
 
     "cpu": {
         "format": " {usage}%",
-        "interval": 2
+        "interval": 2,
+        "tooltip": false,
+        "on-click": "swaymsg -q '[app_id=kitty-btop] kill' || swaymsg -q exec 'kitty --class kitty-btop -o confirm_os_window_close=0 btop'"
     },
 
     "custom/memory": {
         "exec": "~/.local/bin/mem-status",
         "interval": 5,
         "return-type": "json",
-        "tooltip": true
+        "tooltip": false,
+        "on-click": "swaymsg -q '[app_id=kitty-btop] kill' || swaymsg -q exec 'kitty --class kitty-btop -o confirm_os_window_close=0 btop'"
     },
 
     // No "bat" set: shows all batteries added up (one on the Dell, two on the T480).

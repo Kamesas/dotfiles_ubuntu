@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+import calendar
+import datetime
+import os
+import sys
+
+PREVIOUS_MONTH, NEXT_MONTH = "10", "11"
+THEME = """
+mainbox { children: [row, space-below]; }
+panel { width: 500px; margin: 6px 0 0 0; padding: 20px; spacing: 15px; children: [inputbar, listview]; }
+inputbar { background-color: transparent; padding: 0; border: 0; spacing: 6px; children: [prompt, button-previous, button-next]; }
+prompt { expand: true; horizontal-align: 0.5; vertical-align: 0.5; font: "FiraCode Nerd Font Bold 16"; }
+button-previous, button-next {
+    expand: false;
+    cursor: pointer;
+    padding: 8px 18px;
+    text-color: @base05;
+    background-color: @base01;
+}
+button-previous {
+    content: "<";
+    action: "kb-custom-1";
+}
+button-next {
+    content: ">";
+    action: "kb-custom-2";
+}
+listview { columns: 7; lines: 7; flow: horizontal; scrollbar: false; border: 0; padding: 0; spacing: 4px; }
+element { padding: 10px 0; }
+element-icon { enabled: false; }
+element-text { horizontal-align: 0.5; }
+element normal normal, element alternate normal, element selected normal {
+    background-color: transparent;
+    text-color: @base05;
+}
+element normal active, element alternate active, element selected active {
+    background-color: @base0D;
+    text-color: @base00;
+}
+"""
+
+
+def print_month(year, month):
+    print(f"\0prompt\x1f{calendar.month_name[month]} {year}")
+    print(f"\0data\x1f{year} {month}")
+    print("\0markup-rows\x1ftrue")
+    print("\0use-hot-keys\x1ftrue")
+
+    for name in calendar.day_abbr:
+        print(f"<span alpha='60%'>{name}</span>\0nonselectable\x1ftrue")
+    days = list(calendar.Calendar().itermonthdates(year, month))
+    days += [days[-1] + datetime.timedelta(n) for n in range(1, 43 - len(days))]
+    for day in days:
+        text = str(day.day) if day.month == month else f"<span alpha='30%'>{day.day}</span>"
+        active = "\0active\x1ftrue" if day == datetime.date.today() else ""
+        print(text + active)
+
+
+if "ROFI_RETV" not in os.environ:
+    os.execvp("rofi", ["rofi", "-show", "calendar", "-modi", f"calendar:{sys.argv[0]}", "-theme-str", THEME])
+
+today = datetime.date.today()
+year, month = map(int, os.environ.get("ROFI_DATA", f"{today.year} {today.month}").split())
+step = {PREVIOUS_MONTH: -1, NEXT_MONTH: 1}.get(os.environ["ROFI_RETV"], 0)
+year, month = divmod(year * 12 + month - 1 + step, 12)
+print_month(year, month + 1)

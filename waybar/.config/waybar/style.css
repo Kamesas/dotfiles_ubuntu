@@ -133,7 +133,8 @@ window#waybar {
 
 #custom-wezterm-dropdown.open,
 #custom-kitty-dropdown.open {
-    color: @green;
+    background: @green;
+    color: @base;
 }
 
 #custom-notifications {
