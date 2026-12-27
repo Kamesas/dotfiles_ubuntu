@@ -81,5 +81,6 @@ bin/.local/share/applications/*
 bin/.local/state/
 bin/.local/opt/
 bin/.local/bin/claude
+bin/.local/bin/nvim
 bin/.local/bin/yazi
 bin/.local/bin/ya

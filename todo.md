@@ -25,7 +25,7 @@
 - [ ] Consider to use Pi harness with Haiku for simple task
 - [ ] Laptop keyboard: Z X C V are moved one key left (Z on Shift), like on the Corne. Try it until about 2027-01-03, then keep it or move them back.
 - [x] need to check all Kanata setup according to the new Corne layers
-- [ ] nvim on the other laptops, after `git pull`. nvim-next is now the normal nvim. Close nvim, then:
+- [ ] nvim on the other laptops (the HP is done), after `git pull`. nvim-next is now the normal nvim. Close nvim, then:
   ```bash
   for d in ~/.local/share ~/.local/state ~/.cache; do rm -rf $d/nvim; mv $d/nvim-next $d/nvim; done
   ln -s nvim ~/.local/share/nvim-next   # the installed tools still use the old path
