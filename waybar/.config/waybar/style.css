@@ -24,7 +24,7 @@
 }
 
 window#waybar {
-    background-color: alpha(@mantle, 0.55);
+    background-color: alpha(@mantle, 0.9);
     color: @text;
 }
 
@@ -50,13 +50,11 @@ window#waybar {
 }
 
 #clock {
-    color: @blue;
     font-weight: bold;
     padding: 0 12px;
 }
 
 #battery {
-    color: @green;
     padding: 0 10px;
 }
 
@@ -64,17 +62,14 @@ window#waybar {
 #battery.critical { color: @red; }
 
 #cpu {
-    color: @mauve;
     padding: 0 10px;
 }
 
-#memory {
-    color: @teal;
+#custom-memory {
     padding: 0 10px;
 }
 
 #network {
-    color: @blue;
     padding: 0 10px;
 }
 
@@ -83,12 +78,10 @@ window#waybar {
 }
 
 #language {
-    color: @yellow;
     padding: 0 10px;
 }
 
 #pulseaudio {
-    color: @peach;
     padding: 0 10px;
 }
 
@@ -97,7 +90,6 @@ window#waybar {
 }
 
 #custom-mic {
-    color: @teal;
     padding: 0 10px;
 }
 
@@ -108,7 +100,6 @@ window#waybar {
 #custom-launcher,
 #custom-wezterm-dropdown,
 #custom-kitty-dropdown {
-    color: @blue;
     padding: 0 10px;
 }
 
@@ -137,7 +128,6 @@ window#waybar {
 }
 
 #custom-power {
-    color: @red;
     padding: 0 12px;
 }
 

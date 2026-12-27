@@ -23,7 +23,13 @@ if [ "$1" = "--sway-config" ]; then
 elif [ -z "$theme" ]; then
     names=$(printf '%s\n' "${!themes[@]}" | sort)
     row=$(grep -nx "$current" <<< "$names" | cut -d: -f1)
-    theme=$(rofi -dmenu -i -p "Theme" -selected-row "$((${row:-1} - 1))" <<< "$names")
+    old_picture=$(readlink "$HOME/.local/state/wallpaper")
+    theme=$(rofi -dmenu -i -p "Theme" -selected-row "$((${row:-1} - 1))" \
+        -on-selection-changed "$0 {entry}" <<< "$names")
+    if [ -z "$theme" ]; then
+        theme=$current
+        picture=$old_picture
+    fi
 fi
 [ -n "$theme" ] && [ -n "${themes[$theme]}" ] || exit 0
 
@@ -137,7 +143,7 @@ pkill -SIGUSR2 -x waybar
 pkill -SIGUSR1 -x kitty
 makoctl reload
 
-picture=$(find "$wallpapers" -maxdepth 1 -type f -name "$theme.*" 2>/dev/null | head -1)
+[ -n "$picture" ] || picture=$(find "$wallpapers" -maxdepth 1 -type f -name "$theme.*" 2>/dev/null | head -1)
 if [ -n "$picture" ]; then
     ln -sf "$picture" "$HOME/.local/state/wallpaper"
     swaymsg -q output '*' bg "$picture" fill
