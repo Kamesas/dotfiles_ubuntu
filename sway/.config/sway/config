@@ -24,7 +24,7 @@ smart_borders no_gaps
 input type:touchpad {
     tap enabled
     natural_scroll enabled
-    dwt enabled
+    dwt disabled
     middle_emulation enabled
 }
 
