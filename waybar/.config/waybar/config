@@ -12,7 +12,7 @@
     "custom/launcher": {
         "format": "",
         "tooltip-format": "Open an app or a menu (Alt+u)",
-        "on-click": "rofi -show drun"
+        "on-click": "pkill -x rofi || rofi -show drun"
     },
 
     "sway/workspaces": {
@@ -47,7 +47,7 @@
         "states": { "warning": 30, "critical": 15 },
         "format": "{icon} {capacity}%",
         "format-charging": " {capacity}%",
-        "on-click": "~/.local/bin/battery-menu",
+        "on-click": "pkill -x rofi || ~/.local/bin/battery-menu",
         "format-icons": ["", "", "", "", ""]
     },
 
@@ -56,7 +56,7 @@
         "format-ethernet": " {ipaddr}",
         "format-disconnected": "󰤭 off",
         "tooltip-format": "{ifname}: {ipaddr}\n{essid} ({signalStrength}%)",
-        "on-click": "~/.local/bin/wifi-menu"
+        "on-click": "pkill -x rofi || ~/.local/bin/wifi-menu"
     },
 
     "sway/language": {
@@ -69,7 +69,7 @@
         "format-muted": "󰝟 muted",
         "format-icons": { "default": ["", "", ""] },
         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-        "on-click-right": "~/.local/bin/sink-menu"
+        "on-click-right": "pkill -x rofi || ~/.local/bin/sink-menu"
     },
 
     "custom/mic": {
@@ -78,7 +78,7 @@
         "signal": 9,
         "return-type": "json",
         "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle && pkill -SIGRTMIN+9 waybar",
-        "on-click-right": "~/.local/bin/mic-menu",
+        "on-click-right": "pkill -x rofi || ~/.local/bin/mic-menu",
         "on-scroll-up": "~/.local/bin/mic-volume-osd 5%+",
         "on-scroll-down": "~/.local/bin/mic-volume-osd 5%-",
         "tooltip": true
@@ -103,7 +103,8 @@
         "interval": 5,
         "signal": 8,
         "return-type": "json",
-        "on-click": "~/.local/bin/notification-menu",
+        "on-click": "pkill -x rofi || ~/.local/bin/notification-menu &",
+        "on-click-right": "makoctl mode -t do-not-disturb && pkill -SIGRTMIN+8 waybar",
         "tooltip": true
     },
 
@@ -113,7 +114,7 @@
 
     "custom/power": {
         "format": "",
-        "on-click": "wlogout",
+        "on-click": "pkill -x wlogout || wlogout",
         "tooltip": false
     }
 }

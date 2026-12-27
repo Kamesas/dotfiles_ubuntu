@@ -4,16 +4,30 @@ import json
 import os
 import re
 import subprocess
+import sys
 import textwrap
 
 SEPARATOR = "\x0f"
-POSITION = "window { location: northeast; anchor: northeast; width: 40%; x-offset: -6px; y-offset: 6px; }"
+BUTTON_CLICKED = 10
+THEME = """
+window { location: northeast; anchor: northeast; width: 40%%; x-offset: -6px; y-offset: 6px; }
+inputbar { children: [prompt, textbox-prompt-colon, entry, button-action]; }
+button-action {
+    expand: false;
+    content: "%s";
+    action: "kb-custom-1";
+    cursor: pointer;
+    text-color: @base05;
+    background-color: @base03;
+    padding: 0 10px;
+}
+"""
 
 
-def read_history():
+def read_notifications(method):
     out = subprocess.run(
         ["busctl", "--user", "--json=short", "call", "org.freedesktop.Notifications",
-         "/fr/emersion/Mako", "fr.emersion.Mako", "ListHistory"],
+         "/fr/emersion/Mako", "fr.emersion.Mako", method],
         capture_output=True, text=True).stdout
     items = json.loads(out)["data"][0] if out else []
     items = [{key: value["data"] for key, value in item.items()} for item in items]
@@ -24,35 +38,73 @@ def plain(text):
     return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
 
 
-def show_list(rows, lines_per_row, visible_rows):
-    chosen = subprocess.run(
+def title(item):
+    return f'{item["app-name"]}: {plain(item["summary"])}'
+
+
+def copy(item):
+    subprocess.run(["wl-copy"], input=f'{title(item)}\n{plain(item["body"])}', text=True)
+    subprocess.run(["notify-send", "-a", "OSD", "Copied"])
+
+
+def refresh_bell():
+    subprocess.run(["pkill", "-SIGRTMIN+8", "waybar"])
+
+
+def is_do_not_disturb_on():
+    modes = subprocess.run(["makoctl", "mode"], capture_output=True, text=True).stdout
+    return "do-not-disturb" in modes.split()
+
+
+def show_list(rows, lines_per_row, visible_rows, button):
+    result = subprocess.run(
         ["rofi", "-dmenu", "-i", "-p", "Notifications", "-format", "i", "-no-custom",
-         "-sep", SEPARATOR, "-eh", str(lines_per_row), "-l", str(visible_rows), "-theme-str", POSITION],
-        input=SEPARATOR.join(rows), capture_output=True, text=True).stdout.strip()
-    return int(chosen) if chosen else None
+         "-sep", SEPARATOR, "-eh", str(lines_per_row), "-l", str(visible_rows),
+         "-theme-str", THEME % button],
+        input=SEPARATOR.join(rows), capture_output=True, text=True)
+    return result.returncode, result.stdout.strip()
 
 
-subprocess.run(["makoctl", "dismiss", "--all"])
-items = read_history()
-
-with open(os.path.join(os.environ["XDG_RUNTIME_DIR"], "notification-seen"), "w") as seen:
-    seen.write(str(items[0]["id"] if items else ""))
-subprocess.run(["pkill", "-SIGRTMIN+8", "waybar"])
-
-if not items:
-    show_list(["No notifications"], 1, 1)
-    raise SystemExit
-
-titles = [f'{item["app-name"]}: {plain(item["summary"])}' for item in items]
-bodies = [plain(item["body"]) for item in items]
-rows = [
-    "\n".join([title] + textwrap.wrap(body, 60, max_lines=2, placeholder=" …"))
-    for title, body in zip(titles, bodies)
-]
-
-index = show_list(rows, 3, min(len(rows), 6))
-if index is not None:
-    text = [titles[index]]
-    for line in bodies[index].splitlines():
+def show_notification(item):
+    text = [title(item)]
+    for line in plain(item["body"]).splitlines():
         text += textwrap.wrap(line, 60) or [" "]
-    show_list(text, 1, min(len(text), 20))
+    code, _ = show_list(text, 1, min(len(text), 20), "Copy")
+    if code == BUTTON_CLICKED:
+        copy(item)
+
+
+def show_history():
+    subprocess.run(["makoctl", "dismiss", "--all"])
+    items = read_notifications("ListHistory")
+    with open(os.path.join(os.environ["XDG_RUNTIME_DIR"], "notification-seen"), "w") as seen:
+        seen.write(str(items[0]["id"] if items else ""))
+    refresh_bell()
+
+    rows = [
+        "\n".join([title(item)] + textwrap.wrap(plain(item["body"]), 60, max_lines=2, placeholder=" …"))
+        for item in items
+    ]
+    while True:
+        button = f'Do not disturb: {"ON" if is_do_not_disturb_on() else "off"}'
+        if items:
+            code, chosen = show_list(rows, 3, min(len(rows), 6), button)
+        else:
+            code, chosen = show_list(["No notifications"], 1, 1, button)
+        if code != BUTTON_CLICKED:
+            break
+        subprocess.run(["makoctl", "mode", "-t", "do-not-disturb"], stdout=subprocess.DEVNULL)
+        refresh_bell()
+
+    if items and code == 0 and chosen:
+        show_notification(items[int(chosen)])
+
+
+if sys.argv[1:2] == ["--copy"]:
+    notification_id = int(sys.argv[2])
+    for item in read_notifications("ListNotifications"):
+        if item["id"] == notification_id:
+            copy(item)
+    subprocess.run(["makoctl", "dismiss", "-n", str(notification_id)])
+else:
+    show_history()

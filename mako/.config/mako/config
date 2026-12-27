@@ -1,9 +1,8 @@
-# Notifications stay on screen until dismissed, so nothing sent while away
-# (lunch, etc.) is missed — apps can ask for their own shorter timeout
-# (Slack, Telegram, etc. usually do), ignore-timeout overrides that.
+# Popups close by themselves. Missed ones are in the list behind the Waybar bell.
 default-timeout=6000
 ignore-timeout=1
 max-history=50
+on-button-right=exec ~/.local/bin/notification-menu --copy "$id"
 include=~/.local/state/theme/mako
 
 # Waybar's notification-indicator module polls every 5s on its own, but this
