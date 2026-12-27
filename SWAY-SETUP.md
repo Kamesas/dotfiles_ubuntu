@@ -14,7 +14,7 @@ sudo apt install sway swaybg swayidle swaylock waybar mako-notifier rofi wlogout
     grim slurp swappy wl-clipboard cliphist libnotify-bin \
     blueman udiskie mate-polkit brightnessctl wireplumber pulseaudio-utils \
     imagemagick jq kitty stow \
-    qimgv mpv qtwayland5 qt5-image-formats-plugins wf-recorder fzf zoxide kew python-is-python3
+    qimgv mpv qtwayland5 qt5-image-formats-plugins wf-recorder fzf zoxide kew python-is-python3 wtype
 ```
 
 - All programs, also for the terminal: `~/Documents/notes/tech/sway/sway_cheatsheet.md`, the last part.

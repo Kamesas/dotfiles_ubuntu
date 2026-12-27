@@ -1,0 +1,82 @@
+# The list on Alt+o.
+#   what it does :: command     Enter pastes the command
+#   what it does -> keys        only to read
+
+find text in files :: grep -rni "text" .
+find a file by name :: fdfind name
+find a big folder, sizes here :: du -sh * | sort -h
+free disk space :: df -h
+newest files :: ls -t | head
+read a long file :: less file
+follow a log, new lines :: tail -f file
+count lines in a file :: wc -l file
+compare two files :: diff file1 file2
+replace text in a file :: sed -i 's/old/new/g' file
+copy a folder :: cp -r folder target
+make folders inside folders :: mkdir -p a/b
+make a link :: ln -s ~/full/path name
+make a script run, permission :: chmod +x file
+unpack tar.gz :: tar xzf file.tar.gz
+pack a folder into tar.gz :: tar czf name.tar.gz folder
+unpack zip :: unzip file.zip -d folder
+download a file :: curl -LO URL
+
+jump to a folder :: z name
+choose from visited folders :: zi
+file manager :: yazi
+search in any list :: ls -t | fzf
+
+processes, CPU, memory :: btop
+free memory :: free -h
+find a running program :: pgrep -a name
+stop a program :: pkill name
+stop a frozen program by id :: kill -9 PID
+which program uses a port :: lsof -i :3000
+all open ports :: ss -tlnp
+service status :: systemctl status name
+restart a service :: sudo systemctl restart name
+system errors since start :: journalctl -p err -b
+my IP address :: ip -br -4 a
+
+update all programs :: sudo apt update && sudo apt upgrade
+install a program :: sudo apt install name
+remove a program :: sudo apt remove name
+search for a program to install :: apt search --names-only name
+
+connect to another computer :: ssh user@host
+copy a file to another computer :: scp file user@host:folder/
+
+git: what changed :: git status
+git: see the changes :: git diff
+git: last commits :: git log --oneline -10
+git: new branch :: git switch -c name
+git: put changes away for later :: git stash
+git: get them back :: git stash pop
+git: undo last commit, keep changes :: git reset --soft HEAD~1
+git: window for everything :: lazygit
+
+music for work :: kew focus
+Claude: open the last chat :: claude --continue
+Claude with DeepSeek :: claude-deepseek
+
+tmux: jump to a word -> Ctrl+Space, Space, two letters
+tmux: split, new pane on the right -> Ctrl+Space, v
+tmux: split, new pane below -> Ctrl+Space, s
+tmux: go to another pane -> Ctrl+h / j / k / l
+tmux: close a pane -> Ctrl+Space, c
+tmux: pane on the full screen, zoom -> Ctrl+Space, z
+tmux: make a pane wider or smaller -> Ctrl+Space, . or ,
+tmux: new window -> Ctrl+Space, n
+tmux: rename a window -> Ctrl+Space, r
+tmux: go to window 1-9 -> Alt+1 ... Alt+9
+tmux: previous / next window -> Alt+s / Alt+d
+tmux: find a window -> Ctrl+Space, f
+tmux: choose a session -> Ctrl+Space, S
+tmux: scroll and copy text -> Ctrl+;  then v, y
+tmux: save all windows -> Ctrl+Space, Ctrl+s
+tmux: load the config again -> Ctrl+Space, u
+terminal: search old commands -> Ctrl+R
+terminal: find a file for the command -> Ctrl+T
+terminal: find a folder and go there -> Alt+C
+terminal: delete the whole line -> Ctrl+U
+terminal: start / end of the line -> Ctrl+A / Ctrl+E

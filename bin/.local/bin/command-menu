@@ -1,0 +1,21 @@
+#!/bin/bash
+# Rofi list of commands and keys, Alt+o in Sway. Pastes the chosen command where the cursor is.
+# The list: ~/.config/rofi/commands.txt
+app=$(swaymsg -t get_tree | jq -r '.. | select(.focused? == true) | .app_id // "x11 \(.window_properties.class // "")"')
+
+lines=$(grep -E ' (::|->) ' ~/.config/rofi/commands.txt | grep -v '^#')
+index=$(awk -F ' (::|->) ' '{ printf "%-38s %s\n", $1, substr($0, length($1) + 5) }' <<< "$lines" |
+    rofi -dmenu -i -no-custom -p "command" -format i -theme-str 'panel { width: 60%; }') || exit 0
+line=$(sed -n "$((index + 1))p" <<< "$lines")
+
+[[ $line == *" :: "* ]] || exit 0
+wl-copy -n -- "${line#* :: }"
+sleep 0.1
+
+# wtype sends wrong keys to X11 windows.
+case $app in
+    "x11 wezterm-dropdown") tmux set-buffer -- "${line#* :: }" \; paste-buffer -p -t dropdown ;;
+    "x11 "*) ;;
+    *kitty* | foot) wtype -M ctrl -M shift -k v ;;
+    *) wtype -M ctrl -k v ;;
+esac

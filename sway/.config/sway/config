@@ -68,6 +68,7 @@ bindsym --to-code Alt+e exec ~/.local/bin/wezterm-dropdown
 bindsym --to-code Alt+u exec rofi -show drun
 bindsym --to-code Alt+f exec ~/.local/bin/window-switch
 bindsym --to-code Alt+p exec ~/.local/bin/clipboard-menu
+bindsym --to-code Alt+o exec ~/.local/bin/command-menu
 bindsym Print exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
 bindsym --to-code Ctrl+q exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
 

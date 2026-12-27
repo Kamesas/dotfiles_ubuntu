@@ -13,8 +13,6 @@
 
 ### 2. Medium
 
-- [ ] something like which key fore tmux and terinal command. At least it could be global popup like my alt+t with main command like grep, find etc... it would wokr like the program for clipboard, I meant I could search selet and past it.
-  - One text file with commands and tmux keys, opened in Rofi like the clipboard list (Alt+p). Enter copies the command. No tmux plugin.
 - [ ] would be good to make claude code run in some popup by default with Sonnet medium effort I believe for some simple taks. It shoue work similat to how Wezter work but probablu in the 30% (around that) on the right side or maybe left of the screen. When I run it onece it should be opened that allow me to ask Sonnet (would be good to have a choice ot use deepseeck with open code in casse I ran of Claude tokens, very raery but it happens) to add some some in my notes or tell me something from my todo, fix/check some dotfiles/cofigs, explain grammar rule etc.
   - Same kind of script as the drop-down terminals, 35% wide, on the right. Sonnet, medium effort. OpenCode with DeepSeek: later, only if the tokens really run out.
 - [ ] Themes. Can my tmux, nvim work in sync with Sway themes?
