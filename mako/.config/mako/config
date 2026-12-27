@@ -5,8 +5,8 @@ max-history=50
 on-button-right=exec ~/.local/bin/notification-menu --copy "$id"
 include=~/.local/state/theme/mako
 
-# Update the Waybar bell at once. Without this it updates every 5 s.
-on-notify=exec pkill -SIGRTMIN+8 waybar
+# Save the time for notification-menu (mako does not keep it) and update the bell at once.
+on-notify=exec echo "$id $(date +%s)" >> "$XDG_RUNTIME_DIR/notification-times"; pkill -SIGRTMIN+8 waybar
 
 # "Hide popups", for screen sharing. Notifications still go to the list.
 [mode=do-not-disturb]

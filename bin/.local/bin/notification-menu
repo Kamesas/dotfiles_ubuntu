@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import textwrap
+import time
 
 SEPARATOR = "\x0f"
 FIRST_BUTTON = 10
@@ -40,8 +41,18 @@ def plain(text):
     return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
 
 
+def read_times():
+    try:
+        with open(os.path.join(os.environ["XDG_RUNTIME_DIR"], "notification-times")) as times:
+            return {int(id): int(seconds) for id, seconds in map(str.split, times)}
+    except FileNotFoundError:
+        return {}
+
+
 def title(item):
-    return f'{item["app-name"]}: {plain(item["summary"])}'
+    seconds = TIMES.get(item["id"])
+    date = time.strftime("%d %b %H:%M  ", time.localtime(seconds)) if seconds else ""
+    return f'{date}{item["app-name"]}: {plain(item["summary"])}'
 
 
 def copy(item):
@@ -110,6 +121,8 @@ def show_history():
         else:
             break
 
+
+TIMES = read_times()
 
 if sys.argv[1:2] == ["--copy"]:
     notification_id = int(sys.argv[2])
