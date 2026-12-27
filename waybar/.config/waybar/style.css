@@ -115,8 +115,11 @@ window#waybar {
 }
 
 #custom-notifications {
-    color: @red;
     padding: 0 10px;
+}
+
+#custom-notifications.has-notifications {
+    color: @red;
 }
 
 #custom-notifications.dnd {

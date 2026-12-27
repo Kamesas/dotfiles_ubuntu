@@ -12,24 +12,19 @@ if makoctl mode 2>/dev/null | grep -qx "do-not-disturb"; then
     dnd=1
 fi
 
-# Plain-text list: -j (JSON) is missing in older mako versions.
-makoctl list 2>/dev/null | python3 -c "
-import json, sys
+list_ids() {
+    busctl --user --json=short call org.freedesktop.Notifications \
+        /fr/emersion/Mako fr.emersion.Mako "$1" 2>/dev/null |
+        jq '.data[0][] | select(."app-name".data != "OSD") | .id.data'
+}
 
-dnd = $dnd
-bell = '$BELL'
-bell_slash = '$BELL_SLASH'
+newest=$({ list_ids ListNotifications; list_ids ListHistory; } | sort -n | tail -1)
+seen=$(cat "$XDG_RUNTIME_DIR/notification-seen" 2>/dev/null)
 
-names = [l.split(':', 1)[1].strip() for l in sys.stdin if l.strip().startswith('App name:')]
-apps = sorted(set(n for n in names if n != 'OSD'))
-
-if dnd:
-    tooltip = 'Do not disturb is ON'
-    if apps:
-        tooltip += ' -- missed: ' + ', '.join(apps)
-    print(json.dumps({'text': bell_slash, 'tooltip': tooltip, 'class': 'dnd'}))
-elif apps:
-    print(json.dumps({'text': bell, 'tooltip': 'Missed: ' + ', '.join(apps), 'class': 'has-notifications'}))
-else:
-    print(json.dumps({'text': '', 'tooltip': '', 'class': 'no-notifications'}))
-"
+if [ "$dnd" = 1 ]; then
+    printf '{"text":"%s","tooltip":"Do not disturb is ON","class":"dnd"}\n' "$BELL_SLASH"
+elif [ -n "$newest" ] && [ "$newest" != "$seen" ]; then
+    printf '{"text":"%s","tooltip":"New notifications","class":"has-notifications"}\n' "$BELL"
+else
+    printf '{"text":"%s","tooltip":"No new notifications","class":"no-notifications"}\n' "$BELL"
+fi

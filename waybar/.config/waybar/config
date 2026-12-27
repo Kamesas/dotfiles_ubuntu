@@ -103,7 +103,7 @@
         "interval": 5,
         "signal": 8,
         "return-type": "json",
-        "on-click": "makoctl dismiss --all && pkill -SIGRTMIN+8 waybar",
+        "on-click": "~/.local/bin/notification-menu",
         "tooltip": true
     },
 

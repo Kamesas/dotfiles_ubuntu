@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+import html
+import json
+import os
+import re
+import subprocess
+import textwrap
+
+SEPARATOR = "\x0f"
+POSITION = "window { location: northeast; anchor: northeast; width: 40%; x-offset: -6px; y-offset: 6px; }"
+
+
+def read_history():
+    out = subprocess.run(
+        ["busctl", "--user", "--json=short", "call", "org.freedesktop.Notifications",
+         "/fr/emersion/Mako", "fr.emersion.Mako", "ListHistory"],
+        capture_output=True, text=True).stdout
+    items = json.loads(out)["data"][0] if out else []
+    items = [{key: value["data"] for key, value in item.items()} for item in items]
+    return sorted(items, key=lambda item: item["id"], reverse=True)
+
+
+def plain(text):
+    return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+
+
+def show_list(rows, lines_per_row, visible_rows):
+    chosen = subprocess.run(
+        ["rofi", "-dmenu", "-i", "-p", "Notifications", "-format", "i", "-no-custom",
+         "-sep", SEPARATOR, "-eh", str(lines_per_row), "-l", str(visible_rows), "-theme-str", POSITION],
+        input=SEPARATOR.join(rows), capture_output=True, text=True).stdout.strip()
+    return int(chosen) if chosen else None
+
+
+subprocess.run(["makoctl", "dismiss", "--all"])
+items = read_history()
+
+with open(os.path.join(os.environ["XDG_RUNTIME_DIR"], "notification-seen"), "w") as seen:
+    seen.write(str(items[0]["id"] if items else ""))
+subprocess.run(["pkill", "-SIGRTMIN+8", "waybar"])
+
+if not items:
+    show_list(["No notifications"], 1, 1)
+    raise SystemExit
+
+titles = [f'{item["app-name"]}: {plain(item["summary"])}' for item in items]
+bodies = [plain(item["body"]) for item in items]
+rows = [
+    "\n".join([title] + textwrap.wrap(body, 60, max_lines=2, placeholder=" …"))
+    for title, body in zip(titles, bodies)
+]
+
+index = show_list(rows, 3, min(len(rows), 6))
+if index is not None:
+    text = [titles[index]]
+    for line in bodies[index].splitlines():
+        text += textwrap.wrap(line, 60) or [" "]
+    show_list(text, 1, min(len(text), 20))
