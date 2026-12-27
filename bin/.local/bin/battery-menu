@@ -1,5 +1,6 @@
 #!/bin/bash
 # Rofi menu for the battery charge profile and the power mode (both TLP).
+# Without TLP it shows only the power modes of powerprofilesctl.
 #
 # Charge profile: protect the battery (cycle 40-80) or charge full before
 # unplugging. Power mode: let TLP slow the CPU down on battery (auto) or
@@ -21,8 +22,12 @@ charge_helper=/usr/local/bin/battery-charge-profile
 power_helper=/usr/local/bin/power-mode
 
 if ! command -v tlp >/dev/null || [ ! -x "$charge_helper" ] || [ ! -x "$power_helper" ]; then
-    notify-send "Battery menu" "Needs TLP, $charge_helper and $power_helper"
-    exit 0
+    current=$(powerprofilesctl get) || exit 1
+    menu=$(powerprofilesctl list | sed -nE 's/^[* ] ([a-z-]+):$/\1/p' | sed -E "s/^/  /; s/^  ($current)$/* \1/")
+    chosen=$(rofi -dmenu -p "Battery $(cat /sys/class/power_supply/BAT0/capacity)%" -i <<< "$menu")
+    [ -z "$chosen" ] && exit 0
+    powerprofilesctl set "${chosen:2}" && notify-send "Battery menu" "Power mode set: ${chosen:2}"
+    exit
 fi
 
 # Which charge profile is active, read from the drop-in (default: longevity).
