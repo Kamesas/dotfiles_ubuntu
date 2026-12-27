@@ -1,0 +1,35 @@
+#!/bin/bash
+# Claude Code for small questions, on the right side of the screen.
+# Alt+r in Sway shows it, brings it to the front when it is covered, or hides it.
+window='[app_id="kitty-claude"]'
+
+# Prints: closed, hidden, covered (by another floating window) or in-front.
+window_state() {
+    swaymsg -t get_tree | jq -r '
+        def is_claude: .app_id? == "kitty-claude";
+        if any(..; is_claude) | not then "closed"
+        elif any(..; is_claude and .visible) | not then "hidden"
+        elif any(.. | .floating_nodes? // empty; any(is_claude) and (last | is_claude | not)) then "covered"
+        else "in-front" end'
+}
+
+case $(window_state) in
+    in-front)
+        swaymsg -q "$window move scratchpad"
+        exit
+        ;;
+    closed)
+        # zsh -i loads .zshrc: the editor and the keys are set there.
+        kitty --class kitty-claude --directory ~/notes -o confirm_os_window_close=0 \
+            zsh -ic 'exec claude --model sonnet --effort medium --add-dir ~/dotfiles' &
+        for _ in {1..50}; do
+            [ "$(window_state)" != closed ] && break
+            sleep 0.1
+        done
+        ;;
+esac
+
+read -r x y width height < <(swaymsg -t get_workspaces |
+    jq -r '.[] | select(.focused) | .rect | "\(.x) \(.y) \(.width) \(.height)"')
+side=$((width * 35 / 100))
+swaymsg -q "fullscreen disable; $window move container to output current, resize set $side px $height px, move absolute position $((x + width - side)) px $y px, focus"

@@ -5,6 +5,7 @@
 - Terminal: kitty. It shows images inside markdown files and has the cursor animation, and the WezTerm version here is from February 2024.
 - Menus: one rule for all. A click outside closes them. (done)
 - Voice: Voxtype. It types into any window and works without internet. It may be slow on this CPU, so test it first.
+- for the voice maybe it is worth trying to make the caps lock button as a dedicated button. Fast press turn on/off the mode, if hold then it is speak while hold mode. Don't want to use any cobination for it even in claude code, If am ready to press any combination I just continue typing it
 
 ### 1. Terminal
 
@@ -12,8 +13,6 @@
 
 ### 2. Medium
 
-- [ ] would be good to make claude code run in some popup by default with Sonnet medium effort I believe for some simple taks. It shoue work similat to how Wezter work but probablu in the 30% (around that) on the right side or maybe left of the screen. When I run it onece it should be opened that allow me to ask Sonnet (would be good to have a choice ot use deepseeck with open code in casse I ran of Claude tokens, very raery but it happens) to add some some in my notes or tell me something from my todo, fix/check some dotfiles/cofigs, explain grammar rule etc.
-  - Same kind of script as the drop-down terminals, 35% wide, on the right. Sonnet, medium effort. OpenCode with DeepSeek: later, only if the tokens really run out.
 - [ ] Themes. Can my tmux, nvim work in sync with Sway themes?
   - Yes. `theme-menu` already writes colors for kitty and WezTerm. Add tmux and nvim. nvim needs 2 new themes: nord and everforest.
 - [ ] tmux is transparent now as well claude code. At leat for tokio night it looks good. What about nvim, can it be transparent as well.

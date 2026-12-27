@@ -65,6 +65,7 @@ exec ~/.local/bin/ws-compact
 # --to-code binds the physical key, so bindings work in any keyboard layout.
 bindsym --to-code Alt+w exec ~/.local/bin/kitty-dropdown
 bindsym --to-code Alt+e exec ~/.local/bin/wezterm-dropdown
+bindsym --to-code Alt+r exec ~/.local/bin/claude-side
 bindsym --to-code Alt+u exec rofi -show drun
 bindsym --to-code Alt+f exec ~/.local/bin/window-switch
 bindsym --to-code Alt+p exec ~/.local/bin/clipboard-menu
@@ -159,3 +160,4 @@ for_window [app_id="kitty-dropdown"] floating enable, border pixel 0, resize set
 # WezTerm dropdown runs under XWayland (see wezterm-dropdown script), so it shows
 # up as an X11 "class" rather than a native Wayland "app_id".
 for_window [class="wezterm-dropdown"] floating enable, border pixel 0, resize set width 100 ppt height 100 ppt, move position 0 ppt 0 ppt, move scratchpad
+for_window [app_id="kitty-claude"] floating enable, move scratchpad
