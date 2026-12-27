@@ -1,0 +1,5 @@
+#!/bin/bash
+window="kitty-btop-$1"
+swaymsg -q "[app_id=\"$window\"] kill" && exit
+swaymsg -q "[app_id=\"^kitty-btop-\"] kill"
+exec kitty --class "$window" -o confirm_os_window_close=0 btop --config ~/.config/btop/popup-"$1".conf

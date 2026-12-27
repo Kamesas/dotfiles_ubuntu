@@ -25,7 +25,7 @@
         "format": "{icon}",
         "icon-size": 16,
         "all-outputs": true,
-        "ignore-list": ["kitty-dropdown", "wezterm-dropdown", "kitty-claude", "kitty-btop"],
+        "ignore-list": ["kitty-dropdown", "wezterm-dropdown", "kitty-claude", "kitty-btop-cpu", "kitty-btop-memory"],
         "tooltip-format": "{title}",
         "on-click": "activate",
         "on-click-right": "close"
@@ -55,7 +55,7 @@
         "format": " {usage}%",
         "interval": 2,
         "tooltip": false,
-        "on-click": "swaymsg -q '[app_id=kitty-btop] kill' || swaymsg -q exec 'kitty --class kitty-btop -o confirm_os_window_close=0 btop'"
+        "on-click": "swaymsg -q exec '~/.local/bin/btop-popup cpu'"
     },
 
     "custom/memory": {
@@ -63,7 +63,7 @@
         "interval": 5,
         "return-type": "json",
         "tooltip": false,
-        "on-click": "swaymsg -q '[app_id=kitty-btop] kill' || swaymsg -q exec 'kitty --class kitty-btop -o confirm_os_window_close=0 btop'"
+        "on-click": "swaymsg -q exec '~/.local/bin/btop-popup memory'"
     },
 
     // No "bat" set: shows all batteries added up (one on the Dell, two on the T480).
