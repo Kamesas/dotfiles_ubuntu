@@ -25,7 +25,12 @@ elif [ -z "$theme" ]; then
     row=$(grep -nx "$current" <<< "$names" | cut -d: -f1)
     old_picture=$(readlink "$HOME/.local/state/wallpaper")
     theme=$(rofi -dmenu -i -p "Theme" -selected-row "$((${row:-1} - 1))" \
-        -on-selection-changed "$0 {entry}" <<< "$names")
+        -on-selection-changed "$0 {entry}" -theme-str '
+            mainbox { children: [space-above, panel]; }
+            panel { width: 100%; spacing: 15px; padding: 15px 0; }
+            listview { columns: 6; lines: 1; scrollbar: false; margin: 0 30px; }
+            element-text { horizontal-align: 0.5; }
+        ' <<< "$names")
     if [ -z "$theme" ]; then
         theme=$current
         picture=$old_picture
