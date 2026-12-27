@@ -51,8 +51,6 @@ fi
 # ============================================================================
 # LazyVim is the default nvim config
 alias l='nvim'
-alias v='nvim'
-alias lv='nvim'
 alias db='nvim +DBUI'
 # Minimal/custom Neovim config (for experimentation)
 alias n='NVIM_APPNAME="nvim-custom" ~/.local/opt/nvim-0.13/bin/nvim'
@@ -75,6 +73,17 @@ alias g3s="ollama run gemma3:270m"
 # Typing practice
 alias t="ttyper"
 alias quest='python3 ~/Documents/notes/game-dev/terminal-quest/quest.py'
+
+alias y="yazi"
+
+# Inside tmux, kew can take kitty for WezTerm, and then the album picture is broken.
+kew() {
+    if [[ "$(tmux display -p '#{client_termname}' 2>/dev/null)" == xterm-kitty ]]; then
+        env -u WEZTERM_EXECUTABLE -u WEZTERM_PANE KITTY_PID=1 kew "$@"
+    else
+        command kew "$@"
+    fi
+}
 
 # Color support for grep
 alias grep='grep --color=auto'
