@@ -59,7 +59,7 @@ exec swayidle -w timeout 1200 ~/.local/bin/idle-suspend-on-battery
 exec ~/.local/bin/display-guard
 exec ~/.local/bin/battery-notify
 exec ~/.local/bin/night-light
-exec ~/.local/bin/voxtype daemon
+exec env VK_DRIVER_FILES=/dev/null ~/.local/bin/voxtype daemon
 # Renumber workspaces to close gaps when one empties (1,3 -> 1,2).
 exec ~/.local/bin/ws-compact
 
