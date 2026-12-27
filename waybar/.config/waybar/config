@@ -5,7 +5,7 @@
     "spacing": 4,
     "ipc": true,
 
-    "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "sway/mode", "sway/window"],
+    "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "sway/mode", "custom/recording", "sway/window"],
     "modules-center": ["clock"],
     "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "sway/language", "battery", "custom/notifications", "tray", "custom/power"],
 
@@ -27,6 +27,13 @@
         "on-click": "swaymsg mode default"
     },
 
+    "custom/recording": {
+        "exec": "pgrep -x wf-recorder >/dev/null && echo '● REC'",
+        "interval": "once",
+        "signal": 10,
+        "on-click": "~/.local/bin/record-screen",
+        "tooltip-format": "Click to stop the video (Super+Shift+r)"
+    },
     "sway/window": {
         "format": "{app_id}|{title}",
         "max-length": 60,

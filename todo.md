@@ -38,11 +38,11 @@
 - [ ] A key that copies text from a part of the screen. Good for errors that can't be selected.
 - [ ] Warmer screen colors in the evening.
 - [ ] Consider to use Pi harness with Haiku for simple task
+- [ ] A backup with DeepSeek, for when the tokens run out or the Claude server does not work.
+  - Simplest: Claude Code itself with a DeepSeek key, a second command next to `claude`. Same keys, same skills, nothing new to install. OpenCode or Pi only if this is not good enough.
 - [ ] Consider to add one more layer for Kanata that will shift the left bottom raw as I did before (still can't decide waht is better)
 - [ ] need to check all Kanata setup according to the new Corne layers
-- [ ] video record of my screen, not curtial right now buy I need it
-  - `wf-recorder`: one key starts and stops it, and a red sign in the bar shows that it records.
-- [ ] zoxidy and fuzzy finder - maybe I have to use them and don't suffer with find and grep and writing long cd/path/path ??? Partially question to the /terminal-drill skill
+- [ ] nvim-next (version 13) are already tested so it can be moved to nvim and the old version can be removed
 
 ### Done
 
@@ -56,3 +56,5 @@
 - [x] would be very good to have some keybinding that will toggle tranparency, probably sometime I need it while sharing my screen or recording video. (Super+Shift+o)
 - [x] A convenient viewer for photos and videos (qimgv, Enter in yazi)
 - [x] Claude Code popups when it is done or asks something in a window I don't see
+- [x] video record of my screen (Super+Shift+r)
+- [x] zoxide and fuzzy finder: keys work in the terminal and yazi, tasks are in /terminal-drill

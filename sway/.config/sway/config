@@ -86,6 +86,7 @@ bindsym --to-code $mod+n focus next
 bindsym --to-code $mod+o layout toggle split
 bindsym --to-code $mod+u fullscreen
 bindsym --to-code $mod+Shift+space floating toggle
+bindsym --to-code $mod+Shift+r exec ~/.local/bin/record-screen
 bindsym --to-code $mod+Shift+o exec ~/.local/bin/transparency-toggle
 floating_modifier $mod normal
 

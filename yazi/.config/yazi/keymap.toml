@@ -36,6 +36,11 @@ desc = "Cd to ~/photo_video"
 
 [[mgr.prepend_keymap]]
 on   = [ "z" ]
-run  = "shell --block --confirm 'result=$(zoxide query -i) && ya pub dds-cd --str \"$result\"'"
+run  = "plugin zoxide"
 desc = "Jump to directory with zoxide"
+
+[[mgr.prepend_keymap]]
+on   = [ "Z" ]
+run  = "plugin fzf"
+desc = "Find a file or folder with fzf"
 

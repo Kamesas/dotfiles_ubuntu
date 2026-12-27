@@ -1,6 +1,6 @@
 ---
 name: terminal-drill
-description: Run a short practice session for basic Linux terminal commands. Claude gives one task at a time, Alex runs it in his own terminal, Claude checks the result. Triggers when Alex types /terminal-drill, says "terminal drill", "terminal practice", "let's practice commands", or wants to continue the terminal drill.
+description: Run a short practice session for basic Linux terminal commands, also zoxide, fzf and yazi. Claude gives one task at a time, Alex runs it in his own terminal, Claude checks the result. Triggers when Alex types /terminal-drill, says "terminal drill", "terminal practice", "let's practice commands", or wants to continue the terminal drill.
 ---
 
 # Terminal drill
@@ -12,8 +12,8 @@ Files:
 - Progress: `/home/alex/Documents/notes/tech/linux/drill.md`. Parts:
   - "Skip in the drill": what nvim does better. Never give tasks on it.
   - "I know" has two lists: "Used for real" and "Drill only".
-  - "To learn (most useful first)" has three parts: Terminal, Windows files in WSL,
-    Google Drive (rclone).
+  - "To learn (most useful first)" has four parts: Terminal, Jump and find (zoxide, fzf, yazi),
+    Windows files in WSL, Google Drive (rclone).
   nvim has its own drill: `/nvim-drill`.
 - Practice folder: `~/terminal-practice`. All tasks happen there. Never use the notes repo.
   Tasks may copy files in from the Windows Downloads, but never change or delete files there.
@@ -21,13 +21,24 @@ Files:
 ## Which machine
 
 Run `hostname`. The "Windows files in WSL" part works only on the HP (`hp-15s-eq1002ua`).
+On other machines, skip that part.
 
 ## Google Drive
 
 - If `rclone` is not installed or has no `gdrive` remote, the first Drive task is the setup.
 - Check with read-only commands: `rclone lsf`, `rclone ls`.
 - Never give a task that deletes files on Drive.
-On other machines, skip that part.
+
+## Jump and find (zoxide, fzf, yazi)
+
+- Check once that `zoxide`, `fzf` and `yazi` are installed. If one is missing, skip its tasks.
+- zoxide knows only visited folders. See them with `zoxide query -l` before a "jump" task.
+- Say which program to use, never the key or the command.
+  Bad: "Press `Ctrl+T` after `cp `."
+  Good: "Copy `todo.txt` into `docs`. Don't type its path: find it with fzf."
+- Give tasks where the old way is slow: a deep folder, a long file name, a long old command.
+- yazi tasks change files, so check them with `find`. Only in the practice folder.
+- For a jump or an old command, ask him to paste the last lines of his terminal.
 
 ## Start
 

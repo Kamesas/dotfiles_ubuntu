@@ -44,6 +44,12 @@ window#waybar {
     color: @text;
 }
 
+#custom-recording {
+    color: @red;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
 #mode {
     background: @yellow;
     color: @base;

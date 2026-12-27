@@ -112,6 +112,7 @@ export PATH="/home/alex/.opencode/bin:$PATH"
 eval "$(starship init zsh)"
 # Zoxide (better cd command)
 eval "$(zoxide init zsh)"
+command -v fzf >/dev/null && source <(fzf --zsh 2>/dev/null)
 # Rust environment
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 # System cargo (pacman) has no .cargo/env, so add the install bin dir ourselves.

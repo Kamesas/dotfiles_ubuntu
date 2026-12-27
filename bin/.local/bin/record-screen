@@ -1,0 +1,20 @@
+#!/bin/bash
+# Start or stop a video of the screen. Click = the whole screen, drag = a part of it.
+pkill -INT -x wf-recorder && exit
+pkill -x slurp && exit
+
+area=$(slurp -o) || exit
+file="$HOME/Videos/screen-$(date +%F_%H-%M-%S).mp4"
+mkdir -p "$HOME/Videos"
+
+wf-recorder -g "$area" -x yuv420p -p preset=veryfast -f "$file" >/dev/null 2>&1 &
+sleep 0.3
+pkill -SIGRTMIN+10 -x waybar
+wait
+pkill -SIGRTMIN+10 -x waybar
+
+if [ -s "$file" ]; then
+    notify-send -a "Screen video" "Video saved" "~/Videos/$(basename "$file")"
+else
+    notify-send -a "Screen video" "The video was not saved"
+fi
