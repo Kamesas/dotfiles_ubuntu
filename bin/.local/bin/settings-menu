@@ -20,7 +20,7 @@ chosen=$(printf '%s\0icon\x1f%s\n' \
     "Chrome" google-chrome \
     "All apps" view-app-grid \
     "Volume $(volume_percent @DEFAULT_AUDIO_SINK@)" "<span>🔊</span>" \
-    "Mic $(volume_percent @DEFAULT_AUDIO_SOURCE@)" audio-input-microphone \
+    "Mic $(volume_percent @DEFAULT_AUDIO_SOURCE@)" "<span>🎤</span>" \
     "Brightness $brightness" "<span color='#e0af68'>☀</span>" \
     "Wi-Fi" nm-device-wireless \
     "Wallpaper" preferences-desktop-wallpaper \
