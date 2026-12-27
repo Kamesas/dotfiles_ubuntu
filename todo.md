@@ -1,17 +1,12 @@
 ## Sway, tmux, nvim setup
 
-### 1. Small
+### What I would choose
 
-- [ ] cmdline flash - I see ti evry time in nvim-next when use alt+arrows to move selected text
-  - Probably the `:m` keys in `nvim-next/lua/config/keymaps.lua`: they open the command line for a moment. Make them silent.
-- [ ] nvim left sidebar leader+e need to try to use as popup in the center
-  - One layout setting in `snacks-picker.lua`. Try it for a few days.
-- [ ] popus from waybar wold be good to close when I click somewhere outside them
-  - Done for the notification list. Use one rule for all Rofi menus: a click outside closes them.
-- [ ] I want to have only new wallpapers that were added today for themes. Then I want to add 3 walpaper for each of my Theme. I want them to name like for instance TokioNight-1 that will allow me to understan which one supposed to be used with which theme
-  - First delete the 6 old pictures and rename the new ones: `tokyo-night-1`, same names as the themes. `theme-menu` must find the new names. Then add 2 more pictures per theme.
+- Terminal: kitty, if the image test is good. It has the cursor animation, and the WezTerm version here is from February 2024.
+- Menus: one rule for all. A click outside closes them. (done)
+- Voice: Voxtype. It types into any window and works without internet. It may be slow on this CPU, so test it first.
 
-### 2. Choose the terminal
+### 1. Choose the terminal
 
 - [ ] Check image preview in nvim and yazi, it stopped working on wsl and I hope it will work in ubuntu sway
   - Do this first: the result helps to choose the terminal. Test in kitty and WezTerm, with and without tmux.
@@ -20,7 +15,7 @@
 - [ ] kitty cursor animation
   - One line: `cursor_trail`. Only kitty has it.
 
-### 3. Medium
+### 2. Medium
 
 - [ ] something like which key fore tmux and terinal command. At least it could be global popup like my alt+t with main command like grep, find etc... it would wokr like the program for clipboard, I meant I could search selet and past it.
   - One text file with commands and tmux keys, opened in Rofi like the clipboard list (Alt+p). Enter copies the command. No tmux plugin.
@@ -35,9 +30,21 @@
 - [ ] Similar popup or maybe it should be widgets with calender, cpu, ram, ssd on the right side of the screen then turns on/off by keybinding.
   - No widgets: they need one more program running all the time. The calendar is already there (mouse over the clock). Click on CPU or memory opens btop, which also shows the disk.
 
-### 4. Try, then decide
+### 3. Try, then decide
 
 - [ ] add some key that will work like kyebinding for claude code voice. Need to consider if it is better to use that web version of the voice that can fill in any input on my laptop
   - Alt+k already works in Claude Code. For all other windows try Voxtype: it works without internet. Check the speed on this CPU first.
 - [ ] something that will allow to me use use nvim kyebinding for Telegram and WhatUp
   - Telegram Web and WhatsApp Web in Chrome with the Vimium extension. No terminal app for WhatsApp: WhatsApp can block the account.
+
+### 4. New ideas
+
+- [ ] A key that copies text from a part of the screen. Good for errors that can't be selected.
+- [ ] Warmer screen colors in the evening.
+
+### Done
+
+- [x] cmdline flash - I see ti evry time in nvim-next when use alt+arrows to move selected text
+- [x] nvim left sidebar leader+e need to try to use as popup in the center
+- [x] popus from waybar wold be good to close when I click somewhere outside them
+- [x] I want to have only new wallpapers that were added today for themes. Then I want to add 3 walpaper for each of my Theme. I want them to name like for instance TokioNight-1 that will allow me to understan which one supposed to be used with which theme

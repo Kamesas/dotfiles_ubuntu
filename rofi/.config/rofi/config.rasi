@@ -8,7 +8,57 @@ configuration {
     drun-match-fields: "name,generic,keywords";
     me-select-entry: "";
     me-accept-entry: "MousePrimary";
+    kb-cancel: "Escape,Control+g,Control+bracketleft,MousePrimary";
 }
 
 @theme "/usr/share/rofi/themes/material.rasi"
+
+panel {
+    background-color: @base00;
+}
+
 ?import "~/.local/state/theme/rofi.rasi"
+
+// Rofi on Wayland ignores clicks outside its window. So the window fills the
+// screen, and MousePrimary in kb-cancel closes the menu.
+window {
+    location: south;
+    anchor: south;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+}
+mainbox {
+    orientation: vertical;
+    spacing: 0;
+    padding: 0;
+    border: 0;
+    children: [space-above, row, space-below];
+}
+row {
+    orientation: horizontal;
+    expand: false;
+    children: [space-left, panel, space-right];
+}
+panel {
+    orientation: vertical;
+    expand: false;
+    width: 50%;
+    spacing: 30px;
+    padding: 30px 0;
+    border: 1px;
+    border-color: @base0D;
+    children: [inputbar, message, mode-switcher, listview];
+}
+space-above, space-below, space-left, space-right {
+    expand: true;
+    children: [];
+    background-color: transparent;
+}
+error-message {
+    margin: 40% 25%;
+    padding: 20px;
+    border: 1px;
+    border-color: @base0D;
+    background-color: @base00;
+}

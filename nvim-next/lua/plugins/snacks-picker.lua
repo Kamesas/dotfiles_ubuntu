@@ -33,7 +33,12 @@ return {
           preview = { keys = { ["<a-Tab>"] = "cycle_win" } },
         },
         sources = {
-          explorer = { hidden = false, ignored = true },
+          explorer = {
+            hidden = false,
+            ignored = true,
+            auto_close = true,
+            layout = { preset = "default", preview = true },
+          },
           grep = { hidden = true, ignored = true },
           files = {
             config = function(opts)

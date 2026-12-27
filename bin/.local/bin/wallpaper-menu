@@ -46,7 +46,8 @@ old_picture=$(readlink "$current")
 row=$(printf '%s\n' "${files[@]}" | grep -nxF "${old_picture##*/}" | cut -d: -f1)
 chosen=$(build_menu | rofi -dmenu -show-icons -p "wallpaper" -selected-row "$((${row:-1} - 1))" \
     -on-selection-changed "$0 \"{entry}\"" -theme-str '
-    window { width: 100%; location: south; anchor: south; }
+    mainbox { children: [space-above, panel]; }
+    panel { width: 100%; }
     listview { columns: 6; lines: 1; spacing: 8px; padding: 8px; }
     element { orientation: vertical; padding: 2px; }
     element-icon { size: 200px; }

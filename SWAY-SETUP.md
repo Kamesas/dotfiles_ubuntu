@@ -46,11 +46,13 @@ Takes effect after a reboot.
 
 Wallpapers: put images in `~/Pictures/Wallpapers`, then open Rofi (Alt+u)
 and type `wallpaper`.
-The images are not in this repo. The current ones are from
-`github.com/zhichaoh/catppuccin-wallpapers` (MIT license, `landscapes/` folder).
+The images are not in this repo. Copy the folder from another machine. They are from
+these GitHub repos: `zhichaoh/catppuccin-wallpapers`, `Apeiros-46B/everforest-walls`,
+`AngelJumbo/gruvbox-wallpapers`, `linuxdotexe/nordic-wallpapers`, `rose-pine/wallpapers`,
+`tokyo-night/wallpapers`.
 
-Themes: open Rofi (Alt+u) and type `theme`. The colors are in `theme-menu`. A wallpaper
-named after the theme (`gruvbox.jpg`) is set together with it.
+Themes: open Rofi (Alt+u) and type `theme`. The colors are in `theme-menu`. Each theme has
+3 wallpapers (`gruvbox-1`, `gruvbox-2`, `gruvbox-3`). Number 1 is set together with the theme.
 
 ---
 

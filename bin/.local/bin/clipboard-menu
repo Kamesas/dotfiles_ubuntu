@@ -1,3 +1,4 @@
 #!/bin/bash
 # Rofi picker for clipboard history (cliphist), Alt+p in Sway.
-cliphist list | rofi -dmenu -p "clipboard" | cliphist decode | wl-copy
+chosen=$(cliphist list | rofi -dmenu -p "clipboard") || exit 0
+cliphist decode <<< "$chosen" | wl-copy
