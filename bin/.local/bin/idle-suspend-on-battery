@@ -8,6 +8,6 @@ if pgrep -x 'duckstation-qt|PPSSPPSDL|pcsx2(-qt)?' >/dev/null; then
     exit 0
 fi
 
-if [ "$(cat /sys/class/power_supply/AC/online)" = "0" ]; then
+if [ "$(cat /sys/class/power_supply/A*/online)" = "0" ]; then
     systemctl suspend
 fi

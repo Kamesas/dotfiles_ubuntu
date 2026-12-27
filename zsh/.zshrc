@@ -119,7 +119,7 @@ bindkey '^H' backward-kill-word
 bindkey '^[[3;5~' kill-word
 
 
-# Android builds (Shoty mobile). adb itself runs on Windows: adb.exe
+# Android builds (Shoty mobile)
 export JAVA_HOME="$HOME/.jdks/jdk-17.0.20.1+1"
 export ANDROID_HOME="$HOME/Android/Sdk"
-export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
