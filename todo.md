@@ -25,8 +25,8 @@
 - [ ] Later: a key that copies text from a part of the screen, like a screenshot but you get text. Good for errors and pictures. Needs `tesseract-ocr tesseract-ocr-ukr`; idea for the key: `Super+Shift+t`.
 - [x] Warmer screen colors in the evening (gear menu, Night light: 19:00 to 7:00).
 - [ ] Consider to use Pi harness with Haiku for simple task
-- [ ] Consider to add one more layer for Kanata that will shift the left bottom raw as I did before (still can't decide waht is better)
-- [ ] need to check all Kanata setup according to the new Corne layers
+- [ ] Laptop keyboard: Z X C V are moved one key left (Z on Shift), like on the Corne. Try it until about 2027-01-03, then keep it or move them back.
+- [x] need to check all Kanata setup according to the new Corne layers
 - [ ] nvim on the other laptops, after `git pull`. nvim-next is now the normal nvim. Close nvim, then:
   ```bash
   for d in ~/.local/share ~/.local/state ~/.cache; do rm -rf $d/nvim; mv $d/nvim-next $d/nvim; done

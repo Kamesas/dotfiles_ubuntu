@@ -30,7 +30,7 @@
   esc  1    2    3    4    5    6    7     8     9     0       -     =     bspc  del
   tab  q    w     e     r     t    @y_ch @u_ch @i_ch @o_ch @p_ch   [     ]     \
   @cec a    @s_ch @d_ch @f_ch @g_ch @h_ch @j_ch @k_ch @l_ch @sc_ch  '     ret
-  lsft @z_c @x_a @c_g v   @b_ch @n_ch @m_ch @co_ch @dt_ch @sl_s  rsft  up
+  @z_s @x_c @c_a @v_g b   @b_ch @n_ch @m_ch @co_ch @dt_ch @sl_s  rsft  up
   lctl lmet @al2           @sp1            @ar2  @rck          left  down  rght
 )
 
@@ -73,7 +73,7 @@
 (deflayer off
   _    _    _    _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _    _
-  _    _    _    _    _    _    _    _    _    _    _    _    _
+  @pcec _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _              _              _    (layer-switch base) _    _    _
 )
@@ -95,10 +95,10 @@
   rck (tap-hold-press 200 200 (layer-switch off) lalt)
 
   ;; Bottom row mod-taps - right hand (matching Corne: GUI/M, ALT/,, CTRL/., SHFT//)
-  m_g (tap-hold 200 200 m lmet)
-  co_a (tap-hold 200 200 , lalt)
-  dt_c (tap-hold 200 200 . lctl)
-  sl_s (tap-hold 200 200 / lsft)
+  m_g (tap-hold-release 200 200 m lmet (require-prior-idle 150))
+  co_a (tap-hold-release 200 200 , lalt (require-prior-idle 150))
+  dt_c (tap-hold-release 200 200 . lctl (require-prior-idle 150))
+  sl_s (tap-hold-release 200 200 / lsft (require-prior-idle 150))
 
   ;; Chord participants - right home row (h, j, k, l, ;)
   h_ch (chord home_row_chords h)
@@ -113,10 +113,11 @@
   f_ch (chord home_row_chords f)
   g_ch (chord home_row_chords g)
 
-  ;; Bottom row mod-taps - left hand: Ctrl/Z, Alt/X, GUI/C
-  z_c (tap-hold 200 200 z lctl)
-  x_a (tap-hold 200 200 x lalt)
-  c_g (tap-hold 200 200 c lmet)
+  ;; Bottom row mod-taps - left hand (matching Corne: SHFT/Z, CTRL/X, ALT/C, GUI/V)
+  z_s (tap-hold-release 200 200 z lsft (require-prior-idle 150))
+  x_c (tap-hold-release 200 200 x lctl (require-prior-idle 150))
+  c_a (tap-hold-release 200 200 c lalt (require-prior-idle 150))
+  v_g (tap-hold-release 200 200 v lmet (require-prior-idle 150))
 
   ;; Chord participants - top row right (y, u, i, o, p)
   y_ch (chord yuiop_chords y)
@@ -132,8 +133,8 @@
   co_ch (chord codot_chords comma)
   dt_ch (chord codot_chords dot)
 
-  ;; Plain layer: caps tap=caps, hold=ctrl
-  pcec (tap-hold 200 200 caps lctl)
+  ;; Plain and off layers: caps tap=caps, hold=F13 (voice typing)
+  pcec (tap-hold 200 200 caps f13)
 
   ;; Plain layer: space tap=space, hold=nav layer (hjkl arrows)
   psp (tap-hold 200 200 spc (layer-toggle plain_nav))
