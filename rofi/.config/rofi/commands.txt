@@ -35,14 +35,22 @@ search in any list :: ls -t | fzf
 processes, CPU, memory :: btop
 free memory :: free -h
 find a running program :: pgrep -a name
-stop a program :: pkill name
-stop a frozen program by id :: kill -9 PID
 which program uses a port :: lsof -i :3000
 all open ports :: ss -tlnp
 service status :: systemctl status name
 restart a service :: sudo systemctl restart name
 system errors since start :: journalctl -p err -b
 my IP address :: ip -br -4 a
+
+## Slow or frozen
+what uses the most CPU, live :: top -o %CPU
+what uses the most memory, RAM :: ps -eo pid,%mem,rss,comm --sort=-rss | head
+id of a frozen window, then click it :: sleep 3; swaymsg -t get_tree | jq '.. | select(.focused?).pid'
+waiting for the disk, or paused :: ps -eo pid,stat,etime,comm | awk '$2 ~ /^[DT]/'
+what a program started :: ps -o pid,stat,etime,args --ppid PID
+stop a program :: pkill name
+stop a program by id :: kill PID
+stop a frozen program by id :: kill -9 PID
 
 ## Programs
 update all programs :: sudo apt update && sudo apt upgrade
