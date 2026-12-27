@@ -5,7 +5,7 @@
     "spacing": 4,
     "ipc": true,
 
-    "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "wlr/taskbar", "sway/mode", "custom/recording", "sway/window"],
+    "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "wlr/taskbar", "sway/mode", "custom/recording"],
     "modules-center": ["clock"],
     "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "sway/language", "battery", "custom/notifications", "tray", "custom/settings", "custom/power"],
 
@@ -43,16 +43,6 @@
         "signal": 10,
         "on-click": "~/.local/bin/record-screen",
         "tooltip-format": "Click to stop the video"
-    },
-    "sway/window": {
-        "format": "{app_id}|{title}",
-        "max-length": 60,
-        "rewrite": {
-            "(?!kitty-dropdown|wezterm-dropdown|kitty-claude).*": "",
-            "kitty-dropdown\\|.*": "<b>▼ kitty drop-down</b>",
-            "wezterm-dropdown\\|.*": "<b>▼ WezTerm drop-down</b>",
-            "kitty-claude\\|.*": "<b>▶ Claude</b>"
-        }
     },
 
     "clock": {
@@ -118,6 +108,8 @@
         "format": "",
         "tooltip": true,
         "tooltip-format": "Kitty dropdown terminal (Alt+w)",
+        "exec": "~/.local/bin/dropdown-status kitty-dropdown",
+        "return-type": "json",
         "on-click": "~/.local/bin/kitty-dropdown"
     },
 
@@ -125,6 +117,8 @@
         "format": "",
         "tooltip": true,
         "tooltip-format": "WezTerm dropdown terminal (Alt+e)",
+        "exec": "~/.local/bin/dropdown-status wezterm-dropdown",
+        "return-type": "json",
         "on-click": "~/.local/bin/wezterm-dropdown"
     },
 

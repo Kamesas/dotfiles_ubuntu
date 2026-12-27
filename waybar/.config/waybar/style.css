@@ -66,11 +66,6 @@ window#waybar {
     padding: 0 10px;
 }
 
-#window {
-    color: @subtext0;
-    padding: 0 10px;
-}
-
 #clock {
     font-weight: bold;
     padding: 0 12px;
@@ -134,6 +129,11 @@ window#waybar {
 #custom-kitty-dropdown:hover {
     color: @text;
     background: @surface0;
+}
+
+#custom-wezterm-dropdown.open,
+#custom-kitty-dropdown.open {
+    color: @green;
 }
 
 #custom-notifications {

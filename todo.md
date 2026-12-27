@@ -14,7 +14,6 @@
 ### 2. Medium
 
 - [ ] Make the laptop easy to use with a mouse, also for my daughter. The gear menu in the bar is done: big icons for files, Chrome, all apps, volume, brightness, Wi-Fi, wallpaper, theme, displays, sound output. Ideas for later:
-  - "All apps" shows only normal apps, with big icons. `Alt+u` still shows everything.
   - Remove CPU, memory and the WezTerm button from the bar.
 - [ ] Similar popup or maybe it should be widgets with calender, cpu, ram, ssd on the right side of the screen then turns on/off by keybinding.
   - No widgets: they need one more program running all the time. The calendar is already there (mouse over the clock). Click on CPU or memory opens btop, which also shows the disk.

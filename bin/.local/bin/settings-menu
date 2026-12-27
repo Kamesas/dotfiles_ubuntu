@@ -3,6 +3,13 @@ choose_percent() {
     printf '%s\n' 100% 75% 50% 25% 10% 5% | rofi -dmenu -i -no-custom -p "$1"
 }
 
+big_icons='
+    listview { columns: 5; flow: horizontal; scrollbar: false; }
+    element { orientation: vertical; padding: 15px 5px; spacing: 10px; }
+    element-icon { size: 64px; horizontal-align: 0.5; }
+    element-text { horizontal-align: 0.5; }
+'
+
 brightness=$(brightnessctl -m | cut -d, -f4)
 volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{ printf "%.0f%%", $2 * 100 }')
 
@@ -17,17 +24,16 @@ chosen=$(printf '%s\0icon\x1f%s\n' \
     "Theme" preferences-color \
     "Displays" video-display \
     "Sound output" audio-speakers |
-    rofi -dmenu -i -no-custom -p "Settings" -theme-str '
-        listview { columns: 5; lines: 2; flow: horizontal; scrollbar: false; }
-        element { orientation: vertical; padding: 15px 5px; spacing: 10px; }
-        element-icon { size: 64px; horizontal-align: 0.5; }
-        element-text { horizontal-align: 0.5; }
-    ')
+    rofi -dmenu -i -no-custom -p "Settings" -theme-str "$big_icons" -theme-str 'listview { lines: 2; }')
 
 case $chosen in
     Files) swaymsg -q exec "nautilus --new-window" ;;
     Chrome) swaymsg -q exec google-chrome ;;
-    "All apps") rofi -show drun ;;
+    "All apps")
+        rofi -show drun -modi drun -display-drun Apps -drun-display-format "{name}" -theme-str "$big_icons" \
+            -theme-str 'panel { children: [inputbar, listview]; } listview { lines: 3; }' \
+            -drun-categories FileManager,WebBrowser,InstantMessaging,Viewer,Player,RasterGraphics,Calculator,Clock,Office,Education,Game
+        ;;
     Volume*)
         level=$(choose_percent "$chosen")
         [ -n "$level" ] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && wpctl set-volume @DEFAULT_AUDIO_SINK@ "$level"

@@ -1,0 +1,11 @@
+#!/bin/bash
+print_state() {
+    swaymsg -t get_tree | jq -c --arg id "$1" '
+        any(..; .visible? == true and (.app_id? == $id or .window_properties?.class? == $id))
+        | {text: "dropdown", class: (if . then "open" else "closed" end)}'
+}
+
+print_state "$1"
+swaymsg -t subscribe -m '["window", "workspace"]' |
+    jq --unbuffered -r 'select(.change != "title") | .change' |
+    while read -r _; do print_state "$1"; done
