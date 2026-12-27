@@ -1,0 +1,6 @@
+#!/bin/bash
+# The nvim for work: version 0.13 with the config nvim-next.
+new_nvim="$HOME/.local/opt/nvim-0.13/bin/nvim"
+[ -x "$new_nvim" ] || exec nvim "$@"
+
+NVIM_APPNAME=nvim-next exec "$new_nvim" "$@"

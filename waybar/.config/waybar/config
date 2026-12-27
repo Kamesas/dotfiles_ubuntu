@@ -28,11 +28,11 @@
     },
 
     "custom/recording": {
-        "exec": "pgrep -x wf-recorder >/dev/null && echo '● REC'",
+        "exec": "case $(pgrep -a -x wf-recorder) in '') ;; *--audio*) echo '● REC + voice' ;; *) echo '● REC' ;; esac",
         "interval": "once",
         "signal": 10,
         "on-click": "~/.local/bin/record-screen",
-        "tooltip-format": "Click to stop the video (Super+Shift+r)"
+        "tooltip-format": "Click to stop the video"
     },
     "sway/window": {
         "format": "{app_id}|{title}",

@@ -1,0 +1,18 @@
+#!/bin/bash
+# Claude Code with DeepSeek, for when the tokens run out or the Claude server is down.
+if [ -z "$DEEPSEEK_API_KEY" ]; then
+    echo "No DEEPSEEK_API_KEY. Add it to ~/.secrets.zsh, then open a new terminal."
+    exit 1
+fi
+
+unset ANTHROPIC_API_KEY
+export ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"
+export ANTHROPIC_AUTH_TOKEN="$DEEPSEEK_API_KEY"
+export ANTHROPIC_MODEL="deepseek-flash[1m]"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="deepseek-flash[1m]"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek-flash[1m]"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-flash"
+export CLAUDE_CODE_SUBAGENT_MODEL="deepseek-flash"
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432
+
+exec claude "$@"

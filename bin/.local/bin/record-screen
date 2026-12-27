@@ -1,13 +1,23 @@
 #!/bin/bash
 # Start or stop a video of the screen. Click = the whole screen, drag = a part of it.
+# "record-screen voice" also records the microphone.
 pkill -INT -x wf-recorder && exit
 pkill -x slurp && exit
+
+audio=()
+if [ "$1" = voice ]; then
+    if [ "$(pactl get-source-mute @DEFAULT_SOURCE@)" = "Mute: yes" ]; then
+        notify-send -a "Screen video" "The microphone is off" "Click the microphone in the bar, then try again."
+        exit
+    fi
+    audio=(--audio="$(pactl get-default-source)")
+fi
 
 area=$(slurp -o) || exit
 file="$HOME/Videos/screen-$(date +%F_%H-%M-%S).mp4"
 mkdir -p "$HOME/Videos"
 
-wf-recorder -g "$area" -x yuv420p -p preset=veryfast -f "$file" >/dev/null 2>&1 &
+wf-recorder "${audio[@]}" -g "$area" -x yuv420p -p preset=veryfast -f "$file" >/dev/null 2>&1 &
 sleep 0.3
 pkill -SIGRTMIN+10 -x waybar
 wait

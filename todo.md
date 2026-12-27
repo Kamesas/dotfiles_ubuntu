@@ -34,15 +34,15 @@
 
 ### 4. New ideas
 
-- [ ] Audio player in the terminal that looks cool. Look at `kew` (picture of the album, moving bars) and `rmpc` (needs a music server, `mpd`).
+- [ ] Audio player in the terminal that looks cool.
+  - `kew`: tested, works in kitty and tmux. Picture of the album, colors from the picture, moving bars. It plays only files from `~/Music`. `rmpc` needs a music server (`mpd`), so it is more work.
 - [ ] A key that copies text from a part of the screen. Good for errors that can't be selected.
 - [ ] Warmer screen colors in the evening.
 - [ ] Consider to use Pi harness with Haiku for simple task
-- [ ] A backup with DeepSeek, for when the tokens run out or the Claude server does not work.
-  - Simplest: Claude Code itself with a DeepSeek key, a second command next to `claude`. Same keys, same skills, nothing new to install. OpenCode or Pi only if this is not good enough.
 - [ ] Consider to add one more layer for Kanata that will shift the left bottom raw as I did before (still can't decide waht is better)
 - [ ] need to check all Kanata setup according to the new Corne layers
 - [ ] nvim-next (version 13) are already tested so it can be moved to nvim and the old version can be removed
+- [ ] need to clean zsh config, also zsh would be good to have in the terminal-drill
 
 ### Done
 
@@ -58,3 +58,5 @@
 - [x] Claude Code popups when it is done or asks something in a window I don't see
 - [x] video record of my screen (Super+Shift+r)
 - [x] zoxide and fuzzy finder: keys work in the terminal and yazi, tasks are in /terminal-drill
+- [x] A backup with DeepSeek: `claude-deepseek` (needs `DEEPSEEK_API_KEY` in `~/.secrets.zsh`)
+- [x] Screen recording with voice (Super+Shift+v)

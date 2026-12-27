@@ -6,7 +6,8 @@
       "context": "Chat",
       "bindings": {
         "space": null,
-        "alt+k": "voice:pushToTalk"
+        "alt+k": "voice:pushToTalk",
+        "ctrl+e": "chat:externalEditor"
       }
     }
   ]

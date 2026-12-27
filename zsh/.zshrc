@@ -55,13 +55,11 @@ alias v='nvim'
 alias db='lv +DBUI'
 # Minimal/custom Neovim config (for experimentation)
 alias n='NVIM_APPNAME="nvim-custom" ~/.local/opt/nvim-0.13/bin/nvim'
-# Copy of the LazyVim config on nvim 0.13, with its own plugins
-alias lv='NVIM_APPNAME="nvim-next" ~/.local/opt/nvim-0.13/bin/nvim'
 alias lgn='lazygains'
 
 # Default editor (used by Claude Code Ctrl+G, git, etc.)
-export EDITOR='nvim'
-export VISUAL='nvim'
+export EDITOR='lv'
+export VISUAL='lv'
 export LESS='-FRX'
 
 # ============================================================================
