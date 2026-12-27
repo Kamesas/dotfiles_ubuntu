@@ -1,0 +1,43 @@
+## Sway, tmux, nvim setup
+
+### 1. Small
+
+- [ ] cmdline flash - I see ti evry time in nvim-next when use alt+arrows to move selected text
+  - Probably the `:m` keys in `nvim-next/lua/config/keymaps.lua`: they open the command line for a moment. Make them silent.
+- [ ] nvim left sidebar leader+e need to try to use as popup in the center
+  - One layout setting in `snacks-picker.lua`. Try it for a few days.
+- [ ] popus from waybar wold be good to close when I click somewhere outside them
+  - Done for the notification list. Use one rule for all Rofi menus: a click outside closes them.
+- [ ] I want to have only new wallpapers that were added today for themes. Then I want to add 3 walpaper for each of my Theme. I want them to name like for instance TokioNight-1 that will allow me to understan which one supposed to be used with which theme
+  - First delete the 6 old pictures and rename the new ones: `tokyo-night-1`, same names as the themes. `theme-menu` must find the new names. Then add 2 more pictures per theme.
+
+### 2. Choose the terminal
+
+- [ ] Check image preview in nvim and yazi, it stopped working on wsl and I hope it will work in ubuntu sway
+  - Do this first: the result helps to choose the terminal. Test in kitty and WezTerm, with and without tmux.
+- [ ] Need to decide what to use Wezterm, Kitty or something else
+  - Suggestion: kitty, if the image test is good. Keep the WezTerm config for Windows.
+- [ ] kitty cursor animation
+  - One line: `cursor_trail`. Only kitty has it.
+
+### 3. Medium
+
+- [ ] something like which key fore tmux and terinal command. At least it could be global popup like my alt+t with main command like grep, find etc... it would wokr like the program for clipboard, I meant I could search selet and past it.
+  - One text file with commands and tmux keys, opened in Rofi like the clipboard list (Alt+p). Enter copies the command. No tmux plugin.
+- [ ] would be good to make claude code run in some popup by default with Sonnet medium effort I believe for some simple taks. It shoue work similat to how Wezter work but probablu in the 30% (around that) on the right side or maybe left of the screen. When I run it onece it should be opened that allow me to ask Sonnet (would be good to have a choice ot use deepseeck with open code in casse I ran of Claude tokens, very raery but it happens) to add some some in my notes or tell me something from my todo, fix/check some dotfiles/cofigs, explain grammar rule etc.
+  - Same kind of script as the drop-down terminals, 35% wide, on the right. Sonnet, medium effort. OpenCode with DeepSeek: later, only if the tokens really run out.
+- [ ] Themes. Can my tmux, nvim work in sync with Sway themes?
+  - Yes. `theme-menu` already writes colors for kitty and WezTerm. Add tmux and nvim. nvim needs 2 new themes: nord and everforest.
+- [ ] tmux is transparent now as well claude code. At leat for tokio night it looks good. What about nvim, can it be transparent as well.
+  - Yes. Do it together with the theme sync, because each nvim theme has its own setting for it.
+- [ ] brighness button to waybar... need to think maybe it is better to make waybar more cleaner and add button setting add put some thing not really need inside
+  - One settings button that opens a Rofi menu: brightness, theme, wallpaper, screens, sound. Then remove what is not needed from the bar.
+- [ ] Similar popup or maybe it should be widgets with calender, cpu, ram, ssd on the right side of the screen then turns on/off by keybinding.
+  - No widgets: they need one more program running all the time. The calendar is already there (mouse over the clock). Click on CPU or memory opens btop, which also shows the disk.
+
+### 4. Try, then decide
+
+- [ ] add some key that will work like kyebinding for claude code voice. Need to consider if it is better to use that web version of the voice that can fill in any input on my laptop
+  - Alt+k already works in Claude Code. For all other windows try Voxtype: it works without internet. Check the speed on this CPU first.
+- [ ] something that will allow to me use use nvim kyebinding for Telegram and WhatUp
+  - Telegram Web and WhatsApp Web in Chrome with the Vimium extension. No terminal app for WhatsApp: WhatsApp can block the account.
