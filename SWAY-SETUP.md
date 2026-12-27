@@ -44,7 +44,14 @@ printf '[Login]\nHandleLidSwitchExternalPower=ignore\n' \
     | sudo tee /etc/systemd/logind.conf.d/lid.conf
 ```
 
-Takes effect after a reboot.
+The power button opens the power menu. Without this file it turns the laptop off at once:
+
+```bash
+printf '[Login]\nHandlePowerKey=ignore\n' \
+    | sudo tee /etc/systemd/logind.conf.d/power-button.conf
+```
+
+Both take effect after a reboot.
 
 Wallpapers: put images in `~/Pictures/Wallpapers`, then open Rofi (Alt+u)
 and type `wallpaper`.
