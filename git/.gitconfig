@@ -8,4 +8,4 @@
 [commit]
 	template = /home/alex/.gitmessage
 [core]
-	editor = lv
+	editor = nvim

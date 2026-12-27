@@ -31,7 +31,6 @@ OPTIONAL_PACKAGES=("zsh" "tmux" "wezterm" "kitty" "bin" "misc" "btop" "flameshot
 # Format: "source:destination"
 MANUAL_LINKS=(
     "$DOTFILES_DIR/nvim:$HOME/.config/nvim"
-    "$DOTFILES_DIR/nvim-next:$HOME/.config/nvim-next"
     "$DOTFILES_DIR/nvim-custom:$HOME/.config/nvim-custom"
     "$DOTFILES_DIR/.claude/CLAUDE.md:$HOME/.claude/CLAUDE.md"
     "$DOTFILES_DIR/.claude/skills:$HOME/.claude/skills"

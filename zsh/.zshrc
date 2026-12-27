@@ -41,7 +41,6 @@ fi
 # Set-up icons for files/directories in terminal using lsd
 if command -v lsd &>/dev/null; then
     alias ls='lsd'
-    alias l='ls -l'
     alias la='ls -a'
     alias lla='ls -la'
     alias lt='ls --tree'
@@ -51,15 +50,17 @@ fi
 # NEOVIM CONFIGURATIONS
 # ============================================================================
 # LazyVim is the default nvim config
+alias l='nvim'
 alias v='nvim'
-alias db='lv +DBUI'
+alias lv='nvim'
+alias db='nvim +DBUI'
 # Minimal/custom Neovim config (for experimentation)
 alias n='NVIM_APPNAME="nvim-custom" ~/.local/opt/nvim-0.13/bin/nvim'
 alias lgn='lazygains'
 
 # Default editor (used by Claude Code Ctrl+G, git, etc.)
-export EDITOR='lv'
-export VISUAL='lv'
+export EDITOR='nvim'
+export VISUAL='nvim'
 export LESS='-FRX'
 
 # ============================================================================

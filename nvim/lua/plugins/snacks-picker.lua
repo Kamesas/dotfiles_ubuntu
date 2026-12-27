@@ -33,8 +33,22 @@ return {
           preview = { keys = { ["<a-Tab>"] = "cycle_win" } },
         },
         sources = {
-          explorer = { hidden = false, ignored = true },
+          explorer = {
+            hidden = true,
+            ignored = true,
+            auto_close = true,
+            layout = { preset = "default", preview = true },
+          },
           grep = { hidden = true, ignored = true },
+          files = {
+            config = function(opts)
+              local root = opts.cwd or vim.uv.cwd()
+              local notes_dir = vim.fs.joinpath(root, "notes")
+              if not opts.dirs and vim.fn.isdirectory(notes_dir) == 1 then
+                opts.dirs = { root, notes_dir }
+              end
+            end,
+          },
         },
       },
     },

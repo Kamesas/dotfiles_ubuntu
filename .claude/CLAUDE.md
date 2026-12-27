@@ -118,9 +118,8 @@ writing hard to follow.
 
 ## Editor
 Alex uses LazyVim (Neovim) everywhere, never VS Code. Give editor steps for LazyVim.
-He uses nvim 0.13 with the config `~/dotfiles/nvim-next`, opened with the `lv` alias
-(`NVIM_APPNAME=nvim-next ~/.local/opt/nvim-0.13/bin/nvim`). The old `~/dotfiles/nvim` (plain `nvim`,
-0.11) is not used for work. TypeScript server: typescript-tools.nvim.
+He uses nvim 0.13 (`~/.local/opt/nvim-0.13`) with the config `~/dotfiles/nvim`, opened with the `l`
+alias. TypeScript server: typescript-tools.nvim.
 For edits in many places he prefers the vim-visual-multi plugin (`Ctrl-n`) over the built-in 0.13
 multicursor: fewer keys, and which-key gets stuck after `zq/…` in his config.
 Reload types: `:LspRestart`, or reopen nvim.

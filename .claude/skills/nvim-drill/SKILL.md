@@ -11,7 +11,7 @@ Claude gives tasks and checks the result.
 Files:
 - Progress: `/home/alex/Documents/notes/tech/nvim/drill.md`. Two lists: "I know" and "To learn (most useful first)".
 - Practice folder: `~/nvim-practice`. All tasks happen there. Never use the notes repo.
-- nvim config: `~/dotfiles/nvim-next` (nvim 0.13, opened with the `lv` alias). Read it when you are not
+- nvim config: `~/dotfiles/nvim` (nvim 0.13, opened with the `l` alias). Read it when you are not
   sure what a key does. Built-in keys: `~/.local/opt/nvim-0.13/share/nvim/runtime/doc/`.
 
 ## Start
