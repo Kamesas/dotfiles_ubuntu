@@ -1,0 +1,7 @@
+#!/bin/bash
+{
+    swaymsg -t get_inputs | jq -c '.[]'
+    swaymsg -t subscribe -m '["input"]' | jq --unbuffered -c .input
+} | jq --unbuffered -r '
+    .xkb_active_layout_name // empty
+    | {"English (US)": "🇺🇸 us", "Ukrainian": "🇺🇦 ua"}[.] // .'

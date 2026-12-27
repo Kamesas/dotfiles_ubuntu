@@ -7,7 +7,7 @@
 
     "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "wlr/taskbar", "sway/mode", "custom/recording", "custom/voice"],
     "modules-center": ["clock"],
-    "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "sway/language", "battery", "custom/notifications", "tray", "custom/settings", "custom/power"],
+    "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "custom/language", "battery", "custom/notifications", "tray", "custom/settings", "custom/power"],
 
     "custom/launcher": {
         "format": "",
@@ -91,9 +91,9 @@
         "on-click": "pkill -x rofi || ~/.local/bin/wifi-menu"
     },
 
-    "sway/language": {
-        "format": "{flag} {short}",
-        "tooltip-format": "{long}"
+    "custom/language": {
+        "exec": "~/.local/bin/language-status",
+        "tooltip": false
     },
 
     "pulseaudio": {

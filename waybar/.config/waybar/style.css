@@ -106,7 +106,7 @@ window#waybar {
     color: @red;
 }
 
-#language {
+#custom-language {
     padding: 0 10px;
 }
 
