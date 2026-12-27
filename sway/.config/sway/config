@@ -93,8 +93,6 @@ bindsym --to-code $mod+n focus next
 bindsym --to-code $mod+o layout toggle split
 bindsym --to-code $mod+u fullscreen
 bindsym --to-code $mod+Shift+space floating toggle
-bindsym --to-code $mod+Shift+r exec ~/.local/bin/record-screen
-bindsym --to-code $mod+Shift+v exec ~/.local/bin/record-screen voice
 bindsym --to-code $mod+Shift+o exec ~/.local/bin/transparency-toggle
 floating_modifier $mod normal
 
@@ -129,8 +127,6 @@ bindsym --to-code $mod+5 workspace number 5
 bindsym --to-code $mod+space input "*" xkb_switch_layout next
 
 ### Keybindings — session
-bindsym --to-code $mod+Shift+c reload
-bindsym --to-code $mod+Shift+e exec swaynag -t warning -m 'Exit Sway?' -B 'Yes' 'swaymsg exit'
 bindsym --to-code $mod+Shift+p exec wlogout
 
 ### Media / brightness keys

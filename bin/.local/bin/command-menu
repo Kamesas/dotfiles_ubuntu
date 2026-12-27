@@ -1,14 +1,15 @@
 #!/bin/bash
-# Rofi list of commands and keys, Alt+o in Sway. Pastes the chosen command where the cursor is.
+# Rofi list of commands and keys, Alt+o in Sway. Pastes the chosen command where the cursor is, or runs it (=>).
 # The list: ~/.config/rofi/commands.txt
 app=$(swaymsg -t get_tree | jq -r '.. | select(.focused? == true) | .app_id // "x11 \(.window_properties.class // "")"')
 
-lines=$(grep -E '^## | (::|->) ' ~/.config/rofi/commands.txt | grep -v '^# ')
-index=$(awk -F ' (::|->) ' '/^## / { print; next } { printf "  %-38s %s\n", $1, substr($0, length($1) + 5) }' <<< "$lines" |
+lines=$(grep -E '^## | (::|->|=>) ' ~/.config/rofi/commands.txt | grep -v '^# ')
+index=$(awk -F ' (::|->|=>) ' '/^## / { print; next } { printf "  %-38s %s\n", $1, substr($0, length($1) + 5) }' <<< "$lines" |
     sed 's/^## \(.*\)/ \x00display\x1f\1\x1fnonselectable\x1ftrue\x1factive\x1ftrue/' |
     rofi -dmenu -i -no-custom -p "command" -format i -theme-str 'panel { width: 60%; }') || exit 0
 line=$(sed -n "$((index + 1))p" <<< "$lines")
 
+[[ $line == *" => "* ]] && exec swaymsg -q exec "${line#* => }"
 [[ $line == *" :: "* ]] || exit 0
 wl-copy -n -- "${line#* :: }"
 sleep 0.1

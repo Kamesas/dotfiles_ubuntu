@@ -7,7 +7,7 @@
 
 ### 1. Terminal
 
-- [ ] Go through all key combinations: Sway, tmux, nvim. Look for keys that do two things, and keys I never use.
+- [x] Go through all key combinations: Sway, tmux, nvim. Look for keys that do two things, and keys I never use.
 
 ### 2. Medium
 

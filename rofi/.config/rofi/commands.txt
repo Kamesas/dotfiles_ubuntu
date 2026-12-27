@@ -1,9 +1,16 @@
 # The list on Alt+o.
 #   what it does :: command     Enter pastes the command
+#   what it does => command     Enter runs the command
 #   what it does -> keys        only to read
 #   ## name                     heading
 
 open config :: l ~/.config/rofi/commands.txt
+
+## Sway
+record the screen, again to stop => ~/.local/bin/record-screen
+record the screen with my voice => ~/.local/bin/record-screen voice
+load the Sway config again => swaymsg reload
+leave Sway => swaynag -t warning -m 'Exit Sway?' -B 'Yes' 'swaymsg exit'
 
 ## Files
 find text in files :: grep -rni "text" .
@@ -82,8 +89,8 @@ tmux: jump to a word -> Ctrl+Space, Space, two letters
 tmux: split, new pane on the right -> Ctrl+Space, v
 tmux: split, new pane below -> Ctrl+Space, s
 tmux: go to another pane -> Ctrl+h / j / k / l
-tmux: close a pane -> Ctrl+Space, c
-tmux: pane on the full screen, zoom -> Ctrl+Space, z
+tmux: close a pane, tmux asks first -> Ctrl+Space, y
+tmux: pane on the full screen, maximize -> Ctrl+Space, m
 tmux: make a pane wider or smaller -> Ctrl+Space, . or ,
 tmux: new window -> Ctrl+Space, n
 tmux: rename a window -> Ctrl+Space, r
