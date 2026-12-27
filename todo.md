@@ -41,7 +41,8 @@
 - [ ] need to check all Kanata setup according to the new Corne layers
 - [ ] nvim on the other laptops, after `git pull`. nvim-next is now the normal nvim. Close nvim, then:
   ```bash
-  for d in ~/.local/share ~/.local/state ~/.cache; do mv $d/nvim $d/nvim-0.11-backup; mv $d/nvim-next $d/nvim; ln -s nvim $d/nvim-next; done
+  for d in ~/.local/share ~/.local/state ~/.cache; do rm -rf $d/nvim; mv $d/nvim-next $d/nvim; done
+  ln -s nvim ~/.local/share/nvim-next   # the installed tools still use the old path
   ln -sfn ~/dotfiles/nvim ~/.config/nvim && rm ~/.config/nvim-next
   ln -sfn ~/.local/opt/nvim-0.13/bin/nvim ~/.local/bin/nvim
   ```
