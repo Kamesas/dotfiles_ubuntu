@@ -2,16 +2,14 @@
 
 ### What I would choose
 
-- Terminal: kitty, if the image test is good. It has the cursor animation, and the WezTerm version here is from February 2024.
+- Terminal: kitty. It shows images inside markdown files and has the cursor animation, and the WezTerm version here is from February 2024.
 - Menus: one rule for all. A click outside closes them. (done)
 - Voice: Voxtype. It types into any window and works without internet. It may be slow on this CPU, so test it first.
 
 ### 1. Choose the terminal
 
-- [ ] Check image preview in nvim and yazi, it stopped working on wsl and I hope it will work in ubuntu sway
-  - Do this first: the result helps to choose the terminal. Test in kitty and WezTerm, with and without tmux.
 - [ ] Need to decide what to use Wezterm, Kitty or something else
-  - Suggestion: kitty, if the image test is good. Keep the WezTerm config for Windows.
+  - Suggestion: kitty. Images work in both, but only kitty shows them inside markdown files. Keep the WezTerm config for Windows.
 - [ ] kitty cursor animation
   - One line: `cursor_trail`. Only kitty has it.
 
@@ -48,3 +46,4 @@
 - [x] nvim left sidebar leader+e need to try to use as popup in the center
 - [x] popus from waybar wold be good to close when I click somewhere outside them
 - [x] I want to have only new wallpapers that were added today for themes. Then I want to add 3 walpaper for each of my Theme. I want them to name like for instance TokioNight-1 that will allow me to understan which one supposed to be used with which theme
+- [x] Check image preview in nvim and yazi, it stopped working on wsl and I hope it will work in ubuntu sway
