@@ -20,6 +20,9 @@
 
 ### 4. New ideas
 
+- [ ] Battery menu on the HP. Now a click on the battery shows only "Needs TLP". The HP has no charge limit in Linux, and it has only 2 power modes: `balanced` and `power-saver` (`powerprofilesctl`, already installed, no sudo). To do:
+  - Change `battery-menu`: show the 2 power modes when TLP is missing. Keep the charge part only for a laptop with TLP. Do not install TLP on the HP.
+  - Look in the HP BIOS (F10 at start) for a battery care setting. Some HP laptops can stop charging at 80% there.
 - [ ] Later: a key that copies text from a part of the screen, like a screenshot but you get text. Good for errors and pictures. Needs `tesseract-ocr tesseract-ocr-ukr`; idea for the key: `Super+Shift+t`.
 - [x] Warmer screen colors in the evening (gear menu, Night light: 19:00 to 7:00).
 - [ ] Consider to use Pi harness with Haiku for simple task
