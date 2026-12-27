@@ -127,6 +127,7 @@ bindsym --to-code $mod+5 workspace number 5
 bindsym --to-code $mod+space input "*" xkb_switch_layout next
 
 ### Keybindings — session
+bindsym --to-code $mod+q exec pkill -x wlogout || wlogout
 bindsym --to-code $mod+Shift+p exec wlogout
 
 ### Media / brightness keys
