@@ -44,6 +44,15 @@ window#waybar {
     color: @text;
 }
 
+#taskbar button {
+    padding: 0 8px;
+}
+
+#taskbar button.active,
+#taskbar button:hover {
+    background: @surface0;
+}
+
 #custom-recording {
     color: @red;
     font-weight: bold;

@@ -5,7 +5,7 @@
     "spacing": 4,
     "ipc": true,
 
-    "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "sway/mode", "custom/recording", "sway/window"],
+    "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "wlr/taskbar", "sway/mode", "custom/recording", "sway/window"],
     "modules-center": ["clock"],
     "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "sway/language", "battery", "custom/notifications", "tray", "custom/settings", "custom/power"],
 
@@ -19,6 +19,16 @@
         "disable-scroll": true,
         "all-outputs": true,
         "format": "{name}"
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 16,
+        "all-outputs": true,
+        "ignore-list": ["kitty-dropdown", "wezterm-dropdown", "kitty-claude"],
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-right": "close"
     },
 
     "sway/mode": {
@@ -38,7 +48,7 @@
         "format": "{app_id}|{title}",
         "max-length": 60,
         "rewrite": {
-            "(?!kitty-dropdown|wezterm-dropdown|kitty-claude)[^|]*\\|(.*)": "$1",
+            "(?!kitty-dropdown|wezterm-dropdown|kitty-claude).*": "",
             "kitty-dropdown\\|.*": "<b>▼ kitty drop-down</b>",
             "wezterm-dropdown\\|.*": "<b>▼ WezTerm drop-down</b>",
             "kitty-claude\\|.*": "<b>▶ Claude</b>"

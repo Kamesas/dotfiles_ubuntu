@@ -5,6 +5,9 @@
 
 IFACE=$(nmcli -t -f DEVICE,TYPE device | awk -F: '$2=="wifi"{print $1; exit}')
 
+rofi -e "Searching for Wi-Fi…" &
+loading_window=$!
+
 # Force a fresh scan. Once connected, NetworkManager's background scan
 # interval can stretch to a day, so the cached list can miss a weak-signal
 # AP (e.g. a far 5GHz network) for a long time otherwise.
@@ -39,6 +42,9 @@ for ssid in "${order[@]}"; do
     label_to_ssid["$label"]=$ssid
     menu+="$label"$'\n'
 done
+
+kill "$loading_window" 2>/dev/null || exit 0
+wait "$loading_window"
 
 chosen=$(printf '%s' "$menu" | rofi -dmenu -p "WiFi" -i)
 [ -z "$chosen" ] && exit 0
