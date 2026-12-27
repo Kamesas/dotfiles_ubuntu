@@ -1,7 +1,11 @@
 # The list on Alt+o.
 #   what it does :: command     Enter pastes the command
 #   what it does -> keys        only to read
+#   ## name                     heading
 
+open config :: l ~/.config/rofi/commands.txt
+
+## Files
 find text in files :: grep -rni "text" .
 find a file by name :: fdfind name
 find a big folder, sizes here :: du -sh * | sort -h
@@ -21,11 +25,13 @@ pack a folder into tar.gz :: tar czf name.tar.gz folder
 unpack zip :: unzip file.zip -d folder
 download a file :: curl -LO URL
 
+## Jump and find
 jump to a folder :: z name
 choose from visited folders :: zi
 file manager :: yazi
 search in any list :: ls -t | fzf
 
+## System
 processes, CPU, memory :: btop
 free memory :: free -h
 find a running program :: pgrep -a name
@@ -38,14 +44,17 @@ restart a service :: sudo systemctl restart name
 system errors since start :: journalctl -p err -b
 my IP address :: ip -br -4 a
 
+## Programs
 update all programs :: sudo apt update && sudo apt upgrade
 install a program :: sudo apt install name
 remove a program :: sudo apt remove name
 search for a program to install :: apt search --names-only name
 
+## Other computers
 connect to another computer :: ssh user@host
 copy a file to another computer :: scp file user@host:folder/
 
+## Git
 git: what changed :: git status
 git: see the changes :: git diff
 git: last commits :: git log --oneline -10
@@ -55,10 +64,12 @@ git: get them back :: git stash pop
 git: undo last commit, keep changes :: git reset --soft HEAD~1
 git: window for everything :: lazygit
 
+## Music and Claude
 music for work :: kew focus
 Claude: open the last chat :: claude --continue
 Claude with DeepSeek :: claude-deepseek
 
+## tmux keys
 tmux: jump to a word -> Ctrl+Space, Space, two letters
 tmux: split, new pane on the right -> Ctrl+Space, v
 tmux: split, new pane below -> Ctrl+Space, s
@@ -75,6 +86,8 @@ tmux: choose a session -> Ctrl+Space, S
 tmux: scroll and copy text -> Ctrl+;  then v, y
 tmux: save all windows -> Ctrl+Space, Ctrl+s
 tmux: load the config again -> Ctrl+Space, u
+
+## Terminal keys
 terminal: search old commands -> Ctrl+R
 terminal: find a file for the command -> Ctrl+T
 terminal: find a folder and go there -> Alt+C

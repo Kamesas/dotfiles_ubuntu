@@ -1,6 +1,5 @@
 ## Sway, tmux, nvim setup
 
-
 ### What I would choose
 
 - Terminal: kitty. It shows images inside markdown files and has the cursor animation, and the WezTerm version here is from February 2024.
