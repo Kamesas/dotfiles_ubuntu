@@ -16,7 +16,7 @@
 
 ### 3. Try, then decide
 
-- [ ] Voice typing works on the laptop keyboard: hold Caps Lock (Voxtype). Still to do: a key on the Corne that sends F13 while held, and the same setup on the HP (steps in SWAY-SETUP.md).
+- [ ] Voice typing works on the laptop keyboard: hold Caps Lock (Voxtype). Still to do: flash the Corne (left bottom key = voice, already in `zmk-corne`, branch `main`), and the same setup on the HP (steps in SWAY-SETUP.md).
 - [ ] something that will allow to me use use nvim kyebinding for Telegram and WhatUp
   - Telegram Web and WhatsApp Web in Chrome with the Vimium extension. No terminal app for WhatsApp: WhatsApp can block the account.
 
