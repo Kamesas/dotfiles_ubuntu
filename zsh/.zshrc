@@ -9,7 +9,7 @@ plugins=(
 )
 
 source $ZSH/oh-my-zsh.sh
-export LS_COLORS="$LS_COLORS:ow=38;5;75:tw=38;5;75"
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 # ============================================================================
 # WAYLAND DISPLAY SELF-HEAL
@@ -103,6 +103,7 @@ export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
 eval "$(starship init zsh)"
 # Zoxide (better cd command)
 eval "$(zoxide init zsh)"
+export FZF_DEFAULT_OPTS="--color=base16,bg+:0,gutter:-1"
 command -v fzf >/dev/null && source <(fzf --zsh 2>/dev/null)
 # Rust environment
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
