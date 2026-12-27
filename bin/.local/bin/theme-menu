@@ -136,6 +136,23 @@ return {
 }
 END
 
+cat > "$state/tmux.tmuxtheme" <<END
+thm_bg="#$base"
+thm_fg="#$text"
+thm_cyan="#$teal"
+thm_black="#$mantle"
+thm_gray="#$surface0"
+thm_magenta="#$mauve"
+thm_pink="#$mauve"
+thm_red="#$red"
+thm_green="#$green"
+thm_yellow="#$yellow"
+thm_blue="#$blue"
+thm_orange="#$peach"
+thm_black4="#$surface1"
+END
+
+# nvim watches this file.
 echo "$theme" > "$state/name"
 
 if [ "$1" = "--sway-config" ]; then
@@ -152,4 +169,11 @@ makoctl reload
 if [ -n "$picture" ]; then
     ln -sf "$picture" "$HOME/.local/state/wallpaper"
     swaymsg -q output '*' bg "$picture" fill
+fi
+
+if tmux has-session 2>/dev/null; then
+    # The tmux theme replaces status-right. Keep the part that saves the windows.
+    autosave=$(tmux show -gv status-right | grep -o '#([^)]*continuum_save.sh)')
+    tmux run-shell ~/.config/tmux/plugins/catppuccin-tmux/catppuccin.tmux
+    tmux set -g status-right "$autosave$(tmux show -gv status-right)"
 fi

@@ -13,10 +13,6 @@
 
 ### 2. Medium
 
-- [ ] Themes. Can my tmux, nvim work in sync with Sway themes?
-  - Yes. `theme-menu` already writes colors for kitty and WezTerm. Add tmux and nvim. nvim needs 2 new themes: nord and everforest.
-- [ ] tmux is transparent now as well claude code. At leat for tokio night it looks good. What about nvim, can it be transparent as well.
-  - Yes. Do it together with the theme sync, because each nvim theme has its own setting for it.
 - [ ] brighness button to waybar... need to think maybe it is better to make waybar more cleaner and add button setting add put some thing not really need inside
   - One settings button that opens a Rofi menu: brightness, theme, wallpaper, screens, sound. Then remove what is not needed from the bar.
 - [ ] Similar popup or maybe it should be widgets with calender, cpu, ram, ssd on the right side of the screen then turns on/off by keybinding.
@@ -43,6 +39,7 @@
   ln -sfn ~/dotfiles/nvim ~/.config/nvim && rm ~/.config/nvim-next
   ln -sfn ~/.local/opt/nvim-0.13/bin/nvim ~/.local/bin/nvim
   ```
+- [ ] look at how btop works in general
 - [ ] need to clean zsh config, also zsh would be good to have in the terminal-drill
 
 ### Done
