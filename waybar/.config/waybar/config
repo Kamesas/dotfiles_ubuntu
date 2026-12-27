@@ -156,7 +156,7 @@
 
     "custom/power": {
         "format": "",
-        "on-click": "pkill -x wlogout || wlogout",
+        "on-click": "pkill -x wlogout || wlogout -b 5",
         "tooltip": false
     }
 }

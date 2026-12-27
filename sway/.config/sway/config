@@ -127,9 +127,9 @@ bindsym --to-code $mod+5 workspace number 5
 bindsym --to-code $mod+space input "*" xkb_switch_layout next
 
 ### Keybindings — session
-bindsym --to-code $mod+q exec pkill -x wlogout || wlogout
-bindsym XF86PowerOff exec pkill -x wlogout || wlogout
-bindsym --to-code $mod+Shift+p exec wlogout
+bindsym --to-code $mod+q exec pkill -x wlogout || wlogout -b 5
+bindsym XF86PowerOff exec pkill -x wlogout || wlogout -b 5
+bindsym --to-code $mod+Shift+p exec wlogout -b 5
 
 ### Media / brightness keys
 bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle

@@ -41,10 +41,6 @@ button:focus, button:active, button:hover {
     background-image: image(url("/usr/share/wlogout/icons/suspend.png"));
 }
 
-#hibernate {
-    background-image: image(url("/usr/share/wlogout/icons/hibernate.png"));
-}
-
 #shutdown {
     background-image: image(url("/usr/share/wlogout/icons/shutdown.png"));
 }
