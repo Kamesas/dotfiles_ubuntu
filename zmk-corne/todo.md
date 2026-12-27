@@ -42,3 +42,17 @@ Links:
 
 - https://lkml.iu.edu/2603.1/02883.html (the same chip, the laptop froze)
 - https://lkml.iu.edu/2604.2/05161.html (Linux fix for one HP model)
+
+## Corne: right-half keys come late (2026-12-27)
+
+Letters came in the wrong order (`the` → `teh`). Keys from the right half reached the left half late.
+
+Fixed: turned the battery off and on.
+
+If it comes back often, add this line to `config/corne_handwired.conf` and flash both halves. It makes the radio signal stronger:
+
+```ini
+CONFIG_BT_CTLR_TX_PWR_PLUS_8=y
+```
+
+Docs: https://zmk.dev/docs/troubleshooting/connection-issues
