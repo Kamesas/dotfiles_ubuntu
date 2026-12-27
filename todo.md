@@ -35,9 +35,14 @@
 ### 4. New ideas
 
 - [ ] Audio player in the terminal that looks cool. Look at `kew` (picture of the album, moving bars) and `rmpc` (needs a music server, `mpd`).
-- [ ] A convenient viewer for photos and videos. yazi stays for the quick preview.
 - [ ] A key that copies text from a part of the screen. Good for errors that can't be selected.
 - [ ] Warmer screen colors in the evening.
+- [ ] Consider to use Pi harness with Haiku for simple task
+- [ ] Consider to add one more layer for Kanata that will shift the left bottom raw as I did before (still can't decide waht is better)
+- [ ] need to check all Kanata setup according to the new Corne layers
+- [ ] video record of my screen, not curtial right now buy I need it
+  - `wf-recorder`: one key starts and stops it, and a red sign in the bar shows that it records.
+- [ ] zoxidy and fuzzy finder - maybe I have to use them and don't suffer with find and grep and writing long cd/path/path ??? Partially question to the /terminal-drill skill
 
 ### Done
 
@@ -48,3 +53,6 @@
 - [x] Check image preview in nvim and yazi, it stopped working on wsl and I hope it will work in ubuntu sway
 - [x] Need to decide what to use Wezterm, Kitty or something else (kitty, on Alt+w)
 - [x] kitty cursor animation
+- [x] would be very good to have some keybinding that will toggle tranparency, probably sometime I need it while sharing my screen or recording video. (Super+Shift+o)
+- [x] A convenient viewer for photos and videos (qimgv, Enter in yazi)
+- [x] Claude Code popups when it is done or asks something in a window I don't see

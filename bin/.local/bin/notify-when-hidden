@@ -1,0 +1,29 @@
+#!/bin/bash
+# Show a popup, but only when the terminal that runs this is not the focused window.
+# Usage: notify-when-hidden TITLE < json   (json: cwd, message or last_assistant_message)
+command -v swaymsg >/dev/null && command -v notify-send >/dev/null || exit 0
+
+json=$(cat)
+folder=$(basename "$(jq -r '.cwd // ""' <<< "$json")")
+text=$(jq -r '.message // .last_assistant_message // ""' <<< "$json" | tr -d '*`#' | grep -m1 . | cut -c1-150)
+
+terminal_pids=$$
+if [ -n "$TMUX_PANE" ]; then
+    terminal_pids=""
+    if [ "$(tmux display -p -t "$TMUX_PANE" '#{window_active}')" = 1 ]; then
+        session=$(tmux display -p -t "$TMUX_PANE" '#{session_id}')
+        terminal_pids=$(tmux list-clients -t "$session" -F '#{client_pid}')
+    fi
+fi
+
+focused_pid=$(swaymsg -t get_tree | jq '.. | objects | select(.focused? == true) | .pid // empty')
+for pid in $terminal_pids; do
+    while [ "${pid:-0}" -gt 1 ]; do
+        [ "$pid" = "$focused_pid" ] && exit 0
+        pid=$(ps -o ppid= -p "$pid" | tr -d ' ')
+    done
+done
+
+text=${text//&/"&amp;"}
+text=${text//</"&lt;"}
+notify-send -a "Claude Code" "$1 · $folder" "$text"

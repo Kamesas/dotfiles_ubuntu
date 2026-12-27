@@ -13,7 +13,8 @@ Sway on Ubuntu, next to GNOME. Pick the session on the GDM login screen
 sudo apt install sway swaybg swayidle swaylock waybar mako-notifier rofi wlogout \
     grim slurp swappy wl-clipboard cliphist libnotify-bin \
     blueman udiskie mate-polkit brightnessctl wireplumber pulseaudio-utils \
-    imagemagick jq kitty stow
+    imagemagick jq kitty stow \
+    qimgv mpv qtwayland5 qt5-image-formats-plugins
 ```
 
 - WezTerm is not in Ubuntu's repo. Add its apt repo (`apt.fury.io/wez`, steps on

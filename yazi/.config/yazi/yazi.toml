@@ -1,14 +1,16 @@
 [mgr]
 ratio = [2, 3, 5]
 
-# Open images in imv instead of the browser
 [opener]
-image = [
-	{ run = 'imv "$@"', desc = "imv", orphan = true, for = "unix" },
+media = [
+	{ run = 'qimgv %s', desc = "qimgv", orphan = true, for = "unix" },
 ]
 
 [open]
-rules = [
-	{ mime = "image/*", use = "image" },
+prepend_rules = [
+	# qimgv shows an empty window for these.
+	{ mime = "image/{heic,heif,avif,jxl}", use = "open" },
+	{ mime = "video/{msvideo,x-msvideo}", use = "open" },
+	{ mime = "image/*", use = "media" },
+	{ mime = "video/*", use = "media" },
 ]
-

@@ -33,7 +33,12 @@ if has_theme then
 	config.colors = theme_colors
 end
 
-config.window_background_opacity = 0.95
+-- Written by transparency-toggle.
+local opacity_path = wezterm.home_dir .. "/.local/state/theme/opacity.conf"
+wezterm.add_to_config_reload_watch_list(opacity_path)
+local opacity_file = io.open(opacity_path)
+local saved_opacity = opacity_file and tonumber(opacity_file:read("*a"):match("[%d.]+"))
+config.window_background_opacity = saved_opacity or 0.95
 config.enable_tab_bar = false
 config.window_decorations = "NONE"
 config.window_padding = { left = 0, right = 0, top = 0, bottom = 0 }

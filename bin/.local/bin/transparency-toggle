@@ -1,0 +1,10 @@
+#!/bin/bash
+# Turn the see-through terminal background off or on, for example to share the screen.
+file="$HOME/.local/state/theme/opacity.conf"
+
+if grep -qx "background_opacity 1" "$file" 2>/dev/null; then
+    echo "background_opacity 0.95" > "$file"
+else
+    echo "background_opacity 1" > "$file"
+fi
+pkill -SIGUSR1 -x kitty

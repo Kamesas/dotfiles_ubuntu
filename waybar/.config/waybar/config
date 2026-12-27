@@ -28,7 +28,13 @@
     },
 
     "sway/window": {
-        "max-length": 60
+        "format": "{app_id}|{title}",
+        "max-length": 60,
+        "rewrite": {
+            "(?!kitty-dropdown|wezterm-dropdown)[^|]*\\|(.*)": "$1",
+            "kitty-dropdown\\|.*": "<b>▼ kitty drop-down</b>",
+            "wezterm-dropdown\\|.*": "<b>▼ WezTerm drop-down</b>"
+        }
     },
 
     "clock": {

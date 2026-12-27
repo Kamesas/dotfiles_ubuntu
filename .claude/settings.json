@@ -17,6 +17,29 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.local/bin/notify-when-hidden ] && ~/.local/bin/notify-when-hidden 'Claude is done' || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog|agent_needs_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.local/bin/notify-when-hidden ] && ~/.local/bin/notify-when-hidden 'Claude needs you' || true",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
