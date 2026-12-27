@@ -44,6 +44,13 @@ window#waybar {
     color: @text;
 }
 
+#mode {
+    background: @yellow;
+    color: @base;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
 #window {
     color: @subtext0;
     padding: 0 10px;

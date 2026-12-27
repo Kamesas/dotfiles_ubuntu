@@ -78,7 +78,7 @@ bindsym --to-code Ctrl+q exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -
 #   n  next window
 #   o  orientation: side by side or one above the other
 #   u  full screen
-#   i  resize, then h/j/k/l
+#   i  resize, then h/j/k/l. i again makes the windows equal
 bindsym --to-code $mod+Return exec $term
 bindsym --to-code $mod+y kill
 bindsym --whole-window $mod+button2 kill
@@ -93,6 +93,8 @@ mode "resize" {
     bindsym --to-code j resize grow height 10px
     bindsym --to-code k resize shrink height 10px
     bindsym --to-code l resize grow width 10px
+    bindsym --to-code i exec ~/.local/bin/reset-sizes, mode "default"
+    bindsym --to-code $mod+i exec ~/.local/bin/reset-sizes, mode "default"
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
