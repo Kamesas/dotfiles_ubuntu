@@ -8,7 +8,8 @@ After a reconnect, the Corne often goes silent in the first second. After 4 seco
 
 To do:
 
-- [ ] Flash the left half with sleep mode off. Fewer wake-ups = fewer reconnects. Turn the battery switches off for the night.
+- [x] Flash both halves with sleep mode off. Fewer wake-ups = fewer reconnects. Turn the battery switches off for the night.
+- [ ] Check it: no typing for 20 minutes, then press a key. It should type right away.
 - [ ] Turn the Wi-Fi fix on again, then restart. It was off for a test:
   ```bash
   sudo mv /etc/modprobe.d/rtw88.conf.off /etc/modprobe.d/rtw88.conf
