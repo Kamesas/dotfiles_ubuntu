@@ -11,20 +11,23 @@ big_icons='
 '
 
 brightness=$(brightnessctl -m | cut -d, -f4)
-volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{ printf "%.0f%%", $2 * 100 }')
+volume_percent() {
+    wpctl get-volume "$1" | awk '{ printf "%.0f%%", $2 * 100 }'
+}
 
 chosen=$(printf '%s\0icon\x1f%s\n' \
     "Files" org.gnome.Nautilus \
     "Chrome" google-chrome \
     "All apps" view-app-grid \
-    "Volume $volume" "<span>🔊</span>" \
+    "Volume $(volume_percent @DEFAULT_AUDIO_SINK@)" "<span>🔊</span>" \
+    "Mic $(volume_percent @DEFAULT_AUDIO_SOURCE@)" audio-input-microphone \
     "Brightness $brightness" "<span color='#e0af68'>☀</span>" \
     "Wi-Fi" nm-device-wireless \
     "Wallpaper" preferences-desktop-wallpaper \
     "Theme" preferences-color \
     "Displays" video-display \
     "Sound output" audio-speakers |
-    rofi -dmenu -i -no-custom -p "Settings" -theme-str "$big_icons" -theme-str 'listview { lines: 2; }')
+    rofi -dmenu -i -no-custom -p "Settings" -theme-str "$big_icons" -theme-str 'listview { columns: 6; lines: 2; }')
 
 case $chosen in
     Files) swaymsg -q exec "nautilus --new-window" ;;
@@ -37,6 +40,10 @@ case $chosen in
     Volume*)
         level=$(choose_percent "$chosen")
         [ -n "$level" ] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && wpctl set-volume @DEFAULT_AUDIO_SINK@ "$level"
+        ;;
+    Mic*)
+        level=$(choose_percent "$chosen")
+        [ -n "$level" ] && wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 && ~/.local/bin/mic-volume-osd "$level"
         ;;
     Brightness*)
         level=$(choose_percent "$chosen")

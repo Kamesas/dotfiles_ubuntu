@@ -13,7 +13,7 @@
 
 ### 2. Medium
 
-- [x] Make the laptop easy to use with a mouse, also for my daughter. The gear menu in the bar is done: big icons for files, Chrome, all apps, volume, brightness, Wi-Fi, wallpaper, theme, displays, sound output.
+- [x] Make the laptop easy to use with a mouse, also for my daughter. The gear menu in the bar is done: big icons for files, Chrome, all apps, volume, microphone, brightness, Wi-Fi, wallpaper, theme, displays, sound output.
 - [x] Popups from the bar: click on the clock opens a calendar, click on CPU or memory opens `btop` (also shows the disk)
 
 ### 3. Try, then decide
