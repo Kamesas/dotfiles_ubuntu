@@ -134,8 +134,8 @@
 
     "custom/settings": {
         "format": "",
-        "on-click": "pkill -x rofi || ~/.local/bin/settings-menu",
-        "tooltip-format": "Brightness, theme, wallpaper, displays, sound"
+        "on-click": "pkill -x rofi || swaymsg -q exec ~/.local/bin/settings-menu",
+        "tooltip-format": "Files, apps, settings"
     },
 
     "custom/power": {

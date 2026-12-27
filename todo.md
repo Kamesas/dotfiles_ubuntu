@@ -13,8 +13,7 @@
 
 ### 2. Medium
 
-- [ ] Make the laptop easy to use with a mouse, also for my daughter. The gear menu in the bar is done: files, Chrome, all apps, brightness, theme, wallpaper, displays, sound. Ideas for later:
-  - Big icons in the gear menu, also volume and Wi-Fi.
+- [ ] Make the laptop easy to use with a mouse, also for my daughter. The gear menu in the bar is done: big icons for files, Chrome, all apps, volume, brightness, Wi-Fi, wallpaper, theme, displays, sound output. Ideas for later:
   - Icons of open windows in the bar. Click goes to the window, right click closes it.
   - "All apps" shows only normal apps, with big icons. `Alt+u` still shows everything.
   - Remove CPU, memory and the WezTerm button from the bar.
