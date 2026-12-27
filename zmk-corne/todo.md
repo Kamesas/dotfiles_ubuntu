@@ -19,16 +19,16 @@ The chip has a known problem with deep power saving. Turn it off:
   echo 'options rtw88_core disable_lps_deep=Y' | sudo tee /etc/modprobe.d/rtw88.conf
   ```
   The first try did not work: the copied command was cut, so the file was named `r…`. Linux reads only `.conf` files. Renamed.
-- [ ] Unplug the Corne USB cable and restart the laptop.
-- [ ] After the restart, check that the setting is on. It must show `Y`:
+- [x] Unplug the Corne USB cable and restart the laptop.
+- [x] After the restart, check that the setting is on. It must show `Y`:
   ```bash
   cat /sys/module/rtw88_core/parameters/disable_lps_deep
   ```
-- [ ] Wait a few minutes, then count the errors. It should show `0`:
+- [x] Wait a few minutes, then count the errors. It should show `0`:
   ```bash
   journalctl -k -b --no-pager | grep -c 'rtw88.*failed to'
   ```
-- [ ] Check that the Corne connects by itself after the restart, without the USB cable.
+- [x] Check that the Corne connects by itself after the restart, without the USB cable.
 
 If the errors are still there, turn off ASPM too (it uses more battery), then restart:
 
@@ -39,5 +39,6 @@ echo 'options rtw88_pci disable_aspm=Y' | sudo tee -a /etc/modprobe.d/rtw88.conf
 To undo everything: `sudo rm /etc/modprobe.d/rtw88.conf`, then restart.
 
 Links:
+
 - https://lkml.iu.edu/2603.1/02883.html (the same chip, the laptop froze)
 - https://lkml.iu.edu/2604.2/05161.html (Linux fix for one HP model)
