@@ -7,7 +7,7 @@
 
     "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "sway/mode", "custom/recording", "sway/window"],
     "modules-center": ["clock"],
-    "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "sway/language", "battery", "custom/notifications", "tray", "custom/power"],
+    "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "sway/language", "battery", "custom/notifications", "tray", "custom/settings", "custom/power"],
 
     "custom/launcher": {
         "format": "",
@@ -130,6 +130,12 @@
 
     "tray": {
         "spacing": 8
+    },
+
+    "custom/settings": {
+        "format": "",
+        "on-click": "pkill -x rofi || ~/.local/bin/settings-menu",
+        "tooltip-format": "Brightness, theme, wallpaper, displays, sound"
     },
 
     "custom/power": {

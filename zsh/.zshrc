@@ -51,6 +51,7 @@ fi
 # ============================================================================
 # LazyVim is the default nvim config
 alias l='nvim'
+alias lh='nvim .'
 alias db='nvim +DBUI'
 # Minimal/custom Neovim config (for experimentation)
 alias n='NVIM_APPNAME="nvim-custom" ~/.local/opt/nvim-0.13/bin/nvim'

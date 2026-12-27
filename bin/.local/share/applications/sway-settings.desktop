@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Keywords=brightness;theme;wallpaper;displays;sound;
+Icon=preferences-system
+Exec=sh -c "~/.local/bin/settings-menu"
+OnlyShowIn=sway;

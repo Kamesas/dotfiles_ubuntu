@@ -143,10 +143,12 @@ window#waybar {
     padding: 0 8px;
 }
 
+#custom-settings,
 #custom-power {
     padding: 0 12px;
 }
 
+#custom-settings:hover,
 #custom-power:hover {
     color: @text;
     background: @surface0;
