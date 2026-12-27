@@ -76,7 +76,7 @@ bindsym --to-code Alt+o exec ~/.local/bin/command-menu
 bindsym --no-repeat XF86Tools exec ~/.local/bin/voxtype record start
 bindsym --release XF86Tools exec ~/.local/bin/voxtype record stop
 bindsym Print exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
-bindsym --to-code Ctrl+q exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
+bindsym --to-code $mod+p exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
 
 ### Keybindings — windows
 # Right-hand keys, because the left hand holds Super. Only keys with no hold
