@@ -31,7 +31,7 @@ chosen=$(printf '%s\0icon\x1f%s\n' \
     "Theme" preferences-color \
     "Displays" video-display \
     "Sound output" audio-speakers |
-    rofi -dmenu -i -no-custom -p "Settings" -theme-str "$big_icons" -theme-str 'listview { columns: 6; lines: 2; }')
+    rofi -dmenu -i -no-custom -p "Settings" -theme-str "$big_icons" -theme-str 'panel { width: 1130px; } listview { columns: 6; lines: 2; }')
 
 case $chosen in
     Files) swaymsg -q exec "nautilus --new-window" ;;
