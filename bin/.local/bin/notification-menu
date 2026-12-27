@@ -10,8 +10,36 @@ import time
 
 SEPARATOR = "\x0f"
 FIRST_BUTTON = 10
+CLICKED_OUTSIDE = 18
+# Rofi on Wayland ignores clicks outside its window. So the window fills the
+# screen, and invisible buttons around the list close it.
 THEME = """
-window { location: northeast; anchor: northeast; width: 40%; x-offset: -6px; y-offset: 6px; }
+window { location: south; anchor: south; width: 100%; height: 100%; background-color: transparent; }
+mainbox { orientation: horizontal; spacing: 0; padding: 0; border: 0; children: [button-left, column]; }
+column {
+    orientation: vertical;
+    expand: false;
+    width: 40%;
+    margin: 6px 6px 0 0;
+    background-color: transparent;
+    children: [panel, button-below];
+}
+panel {
+    orientation: vertical;
+    expand: false;
+    spacing: 30px;
+    padding: 30px 0;
+    border: 1px;
+    border-color: @base0D;
+    background-color: @base00;
+    children: [inputbar, listview];
+}
+button-left, button-below {
+    expand: true;
+    content: " ";
+    action: "kb-custom-9";
+    background-color: transparent;
+}
 """
 BUTTON = """
 button-%d {
@@ -79,7 +107,7 @@ def show_list(rows, lines_per_row, visible_rows, buttons):
         ["rofi", "-dmenu", "-i", "-p", "Notifications", "-format", "i", "-no-custom",
          "-sep", SEPARATOR, "-eh", str(lines_per_row), "-l", str(visible_rows), "-theme-str", theme],
         input=SEPARATOR.join(rows), capture_output=True, text=True)
-    if result.returncode < 0:
+    if result.returncode < 0 or result.returncode == CLICKED_OUTSIDE:
         raise SystemExit
     button = buttons[result.returncode - FIRST_BUTTON] if result.returncode >= FIRST_BUTTON else None
     return button, result.stdout.strip() if result.returncode == 0 else ""
