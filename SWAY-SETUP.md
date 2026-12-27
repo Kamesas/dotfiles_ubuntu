@@ -14,9 +14,10 @@ sudo apt install sway swaybg swayidle swaylock waybar mako-notifier rofi wlogout
     grim slurp swappy wl-clipboard cliphist libnotify-bin \
     blueman udiskie mate-polkit brightnessctl wireplumber pulseaudio-utils \
     imagemagick jq kitty stow \
-    qimgv mpv qtwayland5 qt5-image-formats-plugins wf-recorder fzf zoxide
+    qimgv mpv qtwayland5 qt5-image-formats-plugins wf-recorder fzf zoxide kew
 ```
 
+- All programs, also for the terminal: `~/Documents/notes/tech/sway/sway_cheatsheet.md`, the last part.
 - WezTerm is not in Ubuntu's repo. Add its apt repo (`apt.fury.io/wez`, steps on
   wezterm.org), then `sudo apt install wezterm`.
 - `wl-mirror` is left out. Only the projector "mirror" option in the Displays menu needs it.
