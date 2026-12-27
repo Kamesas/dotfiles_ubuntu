@@ -14,10 +14,12 @@
 
 The chip has a known problem with deep power saving. Turn it off:
 
-- [ ] Run this, then restart the laptop:
+- [x] Create the setting file:
   ```bash
   echo 'options rtw88_core disable_lps_deep=Y' | sudo tee /etc/modprobe.d/rtw88.conf
   ```
+  The first try did not work: the copied command was cut, so the file was named `r…`. Linux reads only `.conf` files. Renamed.
+- [ ] Unplug the Corne USB cable and restart the laptop.
 - [ ] After the restart, check that the setting is on. It must show `Y`:
   ```bash
   cat /sys/module/rtw88_core/parameters/disable_lps_deep
