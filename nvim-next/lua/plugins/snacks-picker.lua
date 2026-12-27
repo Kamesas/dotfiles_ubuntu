@@ -34,7 +34,7 @@ return {
         },
         sources = {
           explorer = {
-            hidden = false,
+            hidden = true,
             ignored = true,
             auto_close = true,
             layout = { preset = "default", preview = true },
