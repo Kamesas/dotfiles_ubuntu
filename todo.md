@@ -1,5 +1,7 @@
 ## Sway, tmux, nvim setup
 
+sudo apt install --only-upgrade tmux
+
 ### What I would choose
 
 - Terminal: kitty. It shows images inside markdown files and has the cursor animation, and the WezTerm version here is from February 2024.
@@ -47,6 +49,7 @@
   ln -sfn ~/.local/opt/nvim-0.13/bin/nvim ~/.local/bin/nvim
   ```
 - [ ] need to clean zsh config, also zsh would be good to have in the terminal-drill
+- [ ] I can switch from nvim to claude code in tmux with ctrl+hl but I can't go to claude if I'm in nvim termux, can it be fixed?
 
 ### Done
 
