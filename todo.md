@@ -7,7 +7,7 @@
 
 ### 1. Terminal
 
-- [ ] consider tmux alternative like Rex or Herbr (what I kow it can show a message when you done or ask me something in the window tha I don't see now)
+- [ ] Go through all key combinations: Sway, tmux, nvim. Look for keys that do two things, and keys I never use.
 
 ### 2. Medium
 
@@ -33,7 +33,7 @@
   ln -sfn ~/.local/opt/nvim-0.13/bin/nvim ~/.local/bin/nvim
   ```
 - [ ] look at how btop works in general
-- [ ] need to clean zsh config, also zsh would be good to have in the terminal-drill
+- [ ] add zsh to the terminal-drill (the zsh config is clean now)
 
 ### Done
 

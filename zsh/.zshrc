@@ -1,6 +1,3 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
-
 export ZSH="$HOME/.oh-my-zsh"
 
 ZSH_THEME=""
@@ -32,12 +29,6 @@ if [ -z "$WAYLAND_DISPLAY" ]; then
     unset _wl_runtime _sock
 fi
 
-
-# Display Pokemon-colorscripts
-# Project page: https://gitlab.com/phoneybadger/pokemon-colorscripts#on-other-distros-and-macos
-#pokemon-colorscripts --no-title -s -r #without fastfetch
-#pokemon-colorscripts --no-title -s -r | fastfetch -c $HOME/.config/fastfetch/config-pokemon.jsonc --logo-type file-raw --logo-height 10 --logo-width 5 --logo -
-
 # Set-up icons for files/directories in terminal using lsd
 if command -v lsd &>/dev/null; then
     alias ls='lsd'
@@ -55,7 +46,6 @@ alias lh='nvim .'
 alias db='nvim +DBUI'
 # Minimal/custom Neovim config (for experimentation)
 alias n='NVIM_APPNAME="nvim-custom" ~/.local/opt/nvim-0.13/bin/nvim'
-alias lgn='lazygains'
 
 # Default editor (used by Claude Code Ctrl+G, git, etc.)
 export EDITOR='nvim'
@@ -65,12 +55,6 @@ export LESS='-FRX'
 # ============================================================================
 # UTILITY ALIASES
 # ============================================================================
-# Speed test - simple output
-alias sts="speedtest-cli --simple"
-# Speed test - full output
-alias st="speedtest-cli"
-# Ollama - run small gemma model
-alias g3s="ollama run gemma3:270m"
 # Typing practice
 alias t="ttyper"
 alias quest='python3 ~/Documents/notes/game-dev/terminal-quest/quest.py'
@@ -99,7 +83,7 @@ export NVM_DIR="$HOME/.nvm"
 node_bin=("$NVM_DIR"/versions/node/v$(<"$NVM_DIR/alias/default")*/bin(Nn[-1]))
 [ -n "$node_bin" ] && export PATH="$node_bin:$PATH"
 unset node_bin
-[ -s "$NVM_DIR/nvm_completion" ] && \. "$NVM_DIR/nvm_completion"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 # ============================================================================
 # API KEYS & CLOUD CONFIGURATION
@@ -107,12 +91,10 @@ unset node_bin
 # Load secrets from ~/.secrets.zsh (not tracked in git)
 [ -f ~/.secrets.zsh ] && source ~/.secrets.zsh
 
-
 # ============================================================================
 # PATH MODIFICATIONS
 # ============================================================================
-export PATH="$PATH:$HOME/.local/bin"
-export PATH="/home/alex/.opencode/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
 
 # ============================================================================
 # SHELL ENHANCEMENTS
@@ -135,10 +117,6 @@ bindkey '^H' backward-kill-word
 # Ctrl+Delete to delete whole word forward
 bindkey '^[[3;5~' kill-word
 
-
-# Added by Antigravity CLI installer
-export PATH="/home/alex/.local/bin:$PATH"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Android builds (Shoty mobile). adb itself runs on Windows: adb.exe
 export JAVA_HOME="$HOME/.jdks/jdk-17.0.20.1+1"
