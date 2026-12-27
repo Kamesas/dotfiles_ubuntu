@@ -206,9 +206,7 @@
   (f g)    @fat       ;; f+g → =>
   (h j)    =          ;; h+j → equal
   (j k)    esc        ;; j+k → escape
-  (k l)    bspc       ;; k+l → backspace
   (l semi) @apo       ;; l+; → single quote
-  (j l)    ret        ;; j+l → enter
 )
 
 ;; Top row right chords: y, u, i, o, p
@@ -219,8 +217,7 @@
   (o)     o          ;; o alone
   (p)     p          ;; p alone
   (y u)   S-=        ;; y+u → +
-  (u i)   @rbr       ;; u+i → ]
-  (i o)   S-0        ;; i+o → )
+  (i o)   -          ;; i+o → minus
   (o p)   @dqt       ;; o+p → "
 )
 
