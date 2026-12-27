@@ -7,6 +7,17 @@ current="$HOME/.local/state/wallpaper"
 thumb_dir="$HOME/.cache/wallpaper-menu/thumbs"
 mkdir -p "$thumb_dir"
 
+set_wallpaper() {
+    # Link the pick so the sway config shows it again after a restart.
+    ln -sf "$1" "$current"
+    swaymsg -q output '*' bg "$current" fill
+}
+
+if [ -n "$1" ]; then
+    set_wallpaper "$dir/$1"
+    exit 0
+fi
+
 mapfile -t files < <(find "$dir" -maxdepth 1 -type f \
     \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' -o -iname '*.webp' \) \
     -printf '%f\n' | sort)
@@ -32,15 +43,19 @@ build_menu() {
 
 # Grid of large tiles (thumbnail above filename) instead of rofi's default
 # small inline app-icon style, which is too tiny for judging a wallpaper.
-chosen=$(build_menu | rofi -dmenu -show-icons -p "wallpaper" -theme-str '
-    window { width: 75%; }
-    listview { columns: 4; lines: 2; spacing: 8px; padding: 8px; }
+old_picture=$(readlink "$current")
+row=$(printf '%s\n' "${files[@]}" | grep -nxF "${old_picture##*/}" | cut -d: -f1)
+chosen=$(build_menu | rofi -dmenu -show-icons -p "wallpaper" -selected-row "$((${row:-1} - 1))" \
+    -on-selection-changed "$0 \"{entry}\"" -theme-str '
+    window { width: 100%; location: south; anchor: south; }
+    listview { columns: 6; lines: 1; spacing: 8px; padding: 8px; }
     element { orientation: vertical; padding: 2px; }
-    element-icon { size: 280px; }
+    element-icon { size: 200px; }
     element-text { horizontal-align: 0.5; padding: 2px 0px 0px; }
 ')
-[ -z "$chosen" ] && exit 0
+if [ -z "$chosen" ]; then
+    [ -n "$old_picture" ] && set_wallpaper "$old_picture"
+    exit 0
+fi
 
-# Link the pick so the sway config shows it again after a restart.
-ln -sf "$dir/$chosen" "$current"
-swaymsg output '*' bg "$current" fill
+set_wallpaper "$dir/$chosen"
