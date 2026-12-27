@@ -1,5 +1,5 @@
 #!/bin/bash
-# Waybar bell: red for new notifications, crossed out for do-not-disturb. Click opens notification-menu.
+# Waybar bell: red for new notifications, crossed out when popups are hidden. Click opens notification-menu.
 
 BELL=$(printf '\xef\x83\xb3')
 BELL_SLASH=$(printf '\xef\x87\xb6')
@@ -19,9 +19,9 @@ newest=$({ list_ids ListNotifications; list_ids ListHistory; } | sort -n | tail 
 seen=$(cat "$XDG_RUNTIME_DIR/notification-seen" 2>/dev/null)
 
 if [ "$dnd" = 1 ]; then
-    printf '{"text":"%s","tooltip":"Do not disturb is ON\\nRight-click: do not disturb","class":"dnd"}\n' "$BELL_SLASH"
+    printf '{"text":"%s","tooltip":"Popups are hidden\\nRight-click: show popups","class":"dnd"}\n' "$BELL_SLASH"
 elif [ -n "$newest" ] && [ "$newest" != "$seen" ]; then
-    printf '{"text":"%s","tooltip":"New notifications\\nRight-click: do not disturb","class":"has-notifications"}\n' "$BELL"
+    printf '{"text":"%s","tooltip":"New notifications\\nRight-click: hide popups","class":"has-notifications"}\n' "$BELL"
 else
-    printf '{"text":"%s","tooltip":"No new notifications\\nRight-click: do not disturb","class":"no-notifications"}\n' "$BELL"
+    printf '{"text":"%s","tooltip":"No new notifications\\nRight-click: hide popups","class":"no-notifications"}\n' "$BELL"
 fi

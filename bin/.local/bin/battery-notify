@@ -4,7 +4,7 @@
 # battery (UPower's DisplayDevice, which sums all batteries) every
 # minute and, while discharging:
 #   - 20%  normal notification
-#   - 10%  urgent, sticky notification
+#   - 10%  urgent notification
 #   -  5%  urgent notification, then suspend so a hard power cut can't eat work
 # Each level fires once; plugging in re-arms them.
 

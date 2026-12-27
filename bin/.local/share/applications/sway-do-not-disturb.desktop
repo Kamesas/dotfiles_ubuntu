@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Do not disturb
-Keywords=dnd;notifications;mute;
+Name=Hide or show popups
+Keywords=dnd;do not disturb;notifications;mute;
 Icon=notifications-disabled-symbolic
 Exec=sh -c "makoctl mode -t do-not-disturb && pkill -SIGRTMIN+8 waybar"
 OnlyShowIn=sway;

@@ -1,8 +1,6 @@
 #!/bin/bash
 # Brightness OSD popup. Usage: brightness-osd <brightnessctl-set-arg>
-# Tagged app-name "OSD" so mako's config can give it a short timeout,
-# overriding the global "never auto-dismiss" default used for real
-# notifications (Slack, Telegram, etc).
+# The app name "OSD" makes mako close it fast and keep it out of the list.
 
 brightnessctl set "$1" > /dev/null
 percent=$(brightnessctl -m | cut -d',' -f4 | tr -d '%')

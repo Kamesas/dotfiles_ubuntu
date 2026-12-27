@@ -8,18 +8,20 @@ import sys
 import textwrap
 
 SEPARATOR = "\x0f"
-BUTTON_CLICKED = 10
+FIRST_BUTTON = 10
 THEME = """
-window { location: northeast; anchor: northeast; width: 40%%; x-offset: -6px; y-offset: 6px; }
-inputbar { children: [prompt, textbox-prompt-colon, entry, button-action]; }
-button-action {
+window { location: northeast; anchor: northeast; width: 40%; x-offset: -6px; y-offset: 6px; }
+"""
+BUTTON = """
+button-%d {
     expand: false;
     content: "%s";
-    action: "kb-custom-1";
+    action: "kb-custom-%d";
     cursor: pointer;
     text-color: @base05;
     background-color: @base03;
     padding: 0 10px;
+    margin: 0 0 0 10px;
 }
 """
 
@@ -51,27 +53,35 @@ def refresh_bell():
     subprocess.run(["pkill", "-SIGRTMIN+8", "waybar"])
 
 
-def is_do_not_disturb_on():
+def are_popups_hidden():
     modes = subprocess.run(["makoctl", "mode"], capture_output=True, text=True).stdout
     return "do-not-disturb" in modes.split()
 
 
-def show_list(rows, lines_per_row, visible_rows, button):
+def show_list(rows, lines_per_row, visible_rows, buttons):
+    names = ", ".join(f"button-{number}" for number in range(1, len(buttons) + 1))
+    theme = THEME + f"inputbar {{ children: [prompt, textbox-prompt-colon, entry, {names}]; }}"
+    for number, label in enumerate(buttons, 1):
+        theme += BUTTON % (number, label, number)
+
     result = subprocess.run(
         ["rofi", "-dmenu", "-i", "-p", "Notifications", "-format", "i", "-no-custom",
-         "-sep", SEPARATOR, "-eh", str(lines_per_row), "-l", str(visible_rows),
-         "-theme-str", THEME % button],
+         "-sep", SEPARATOR, "-eh", str(lines_per_row), "-l", str(visible_rows), "-theme-str", theme],
         input=SEPARATOR.join(rows), capture_output=True, text=True)
-    return result.returncode, result.stdout.strip()
+    if result.returncode < 0:
+        raise SystemExit
+    button = buttons[result.returncode - FIRST_BUTTON] if result.returncode >= FIRST_BUTTON else None
+    return button, result.stdout.strip() if result.returncode == 0 else ""
 
 
 def show_notification(item):
     text = [title(item)]
     for line in plain(item["body"]).splitlines():
         text += textwrap.wrap(line, 60) or [" "]
-    code, _ = show_list(text, 1, min(len(text), 20), "Copy")
-    if code == BUTTON_CLICKED:
+    button, _ = show_list(text, 1, min(len(text), 20), ["Back", "Copy"])
+    if button == "Copy":
         copy(item)
+        raise SystemExit
 
 
 def show_history():
@@ -82,22 +92,23 @@ def show_history():
     refresh_bell()
 
     rows = [
-        "\n".join([title(item)] + textwrap.wrap(plain(item["body"]), 60, max_lines=2, placeholder=" …"))
+        title(item) + "\n" + (textwrap.shorten(plain(item["body"]), 60, placeholder=" …") or " ")
         for item in items
     ]
     while True:
-        button = f'Do not disturb: {"ON" if is_do_not_disturb_on() else "off"}'
+        popup_button = "Show popups" if are_popups_hidden() else "Hide popups"
         if items:
-            code, chosen = show_list(rows, 3, min(len(rows), 6), button)
+            button, chosen = show_list(rows, 2, min(len(rows), 8), [popup_button])
         else:
-            code, chosen = show_list(["No notifications"], 1, 1, button)
-        if code != BUTTON_CLICKED:
-            break
-        subprocess.run(["makoctl", "mode", "-t", "do-not-disturb"], stdout=subprocess.DEVNULL)
-        refresh_bell()
+            button, chosen = show_list(["No notifications"], 1, 1, [popup_button])
 
-    if items and code == 0 and chosen:
-        show_notification(items[int(chosen)])
+        if button:
+            subprocess.run(["makoctl", "mode", "-t", "do-not-disturb"], stdout=subprocess.DEVNULL)
+            refresh_bell()
+        elif items and chosen:
+            show_notification(items[int(chosen)])
+        else:
+            break
 
 
 if sys.argv[1:2] == ["--copy"]:
