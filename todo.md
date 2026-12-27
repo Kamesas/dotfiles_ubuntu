@@ -6,12 +6,9 @@
 - Menus: one rule for all. A click outside closes them. (done)
 - Voice: Voxtype. It types into any window and works without internet. It may be slow on this CPU, so test it first.
 
-### 1. Choose the terminal
+### 1. Terminal
 
-- [ ] Need to decide what to use Wezterm, Kitty or something else
-  - Suggestion: kitty. Images work in both, but only kitty shows them inside markdown files. Keep the WezTerm config for Windows.
-- [ ] kitty cursor animation
-  - One line: `cursor_trail`. Only kitty has it.
+- [ ] consider tmux alternative like Rex or Herbr (what I kow it can show a message when you done or ask me something in the window tha I don't see now)
 
 ### 2. Medium
 
@@ -37,6 +34,8 @@
 
 ### 4. New ideas
 
+- [ ] Audio player in the terminal that looks cool. Look at `kew` (picture of the album, moving bars) and `rmpc` (needs a music server, `mpd`).
+- [ ] A convenient viewer for photos and videos. yazi stays for the quick preview.
 - [ ] A key that copies text from a part of the screen. Good for errors that can't be selected.
 - [ ] Warmer screen colors in the evening.
 
@@ -47,3 +46,5 @@
 - [x] popus from waybar wold be good to close when I click somewhere outside them
 - [x] I want to have only new wallpapers that were added today for themes. Then I want to add 3 walpaper for each of my Theme. I want them to name like for instance TokioNight-1 that will allow me to understan which one supposed to be used with which theme
 - [x] Check image preview in nvim and yazi, it stopped working on wsl and I hope it will work in ubuntu sway
+- [x] Need to decide what to use Wezterm, Kitty or something else (kitty, on Alt+w)
+- [x] kitty cursor animation

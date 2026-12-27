@@ -5,7 +5,7 @@
     "spacing": 4,
     "ipc": true,
 
-    "modules-left": ["custom/launcher", "sway/workspaces", "custom/wezterm-dropdown", "custom/kitty-dropdown", "sway/mode", "sway/window"],
+    "modules-left": ["custom/launcher", "sway/workspaces", "custom/kitty-dropdown", "custom/wezterm-dropdown", "sway/mode", "sway/window"],
     "modules-center": ["clock"],
     "modules-right": ["cpu", "custom/memory", "custom/mic", "pulseaudio", "network", "sway/language", "battery", "custom/notifications", "tray", "custom/power"],
 
@@ -93,14 +93,14 @@
     "custom/kitty-dropdown": {
         "format": "",
         "tooltip": true,
-        "tooltip-format": "Kitty dropdown terminal (Alt+e)",
+        "tooltip-format": "Kitty dropdown terminal (Alt+w)",
         "on-click": "~/.local/bin/kitty-dropdown"
     },
 
     "custom/wezterm-dropdown": {
         "format": "",
         "tooltip": true,
-        "tooltip-format": "WezTerm dropdown terminal (Alt+w)",
+        "tooltip-format": "WezTerm dropdown terminal (Alt+e)",
         "on-click": "~/.local/bin/wezterm-dropdown"
     },
 
