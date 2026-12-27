@@ -7,3 +7,8 @@ vim.api.nvim_create_autocmd("FocusGained", {
     if ts_api then ts_api.request_diagnostics() end
   end,
 })
+
+vim.api.nvim_create_autocmd("User", {
+  pattern = "PersistenceSavePre",
+  command = "silent! %argdel",
+})
