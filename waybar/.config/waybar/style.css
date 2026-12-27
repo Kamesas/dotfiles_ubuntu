@@ -59,6 +59,18 @@ window#waybar {
     padding: 0 10px;
 }
 
+#custom-voice {
+    margin: 4px 2px;
+    padding: 0 9px;
+    border-radius: 10px;
+    background: @yellow;
+    color: @base;
+}
+
+#custom-voice.recording {
+    background: @red;
+}
+
 #mode {
     background: @yellow;
     color: @base;

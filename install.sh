@@ -21,7 +21,7 @@ NC='\033[0m'
 
 # Available packages (managed by Stow)
 CORE_PACKAGES=("bash" "git")
-OPTIONAL_PACKAGES=("zsh" "tmux" "wezterm" "kitty" "bin" "misc" "btop" "flameshot" "kanata" "keyb" "rofi" "fastfetch" "claude" "yazi" "lazygit" "lazydocker" "clangd" "sway" "swaylock" "swappy" "waybar" "mako" "wlogout")
+OPTIONAL_PACKAGES=("zsh" "tmux" "wezterm" "kitty" "bin" "misc" "btop" "flameshot" "kanata" "keyb" "rofi" "fastfetch" "claude" "yazi" "lazygit" "lazydocker" "clangd" "sway" "swaylock" "swappy" "waybar" "mako" "wlogout" "voxtype")
 
 # Manual links — configs Stow can't manage:
 #  - nvim: a whole-folder link (the package is not laid out for Stow)

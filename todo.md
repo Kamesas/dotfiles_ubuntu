@@ -4,8 +4,6 @@
 
 - Terminal: kitty. It shows images inside markdown files and has the cursor animation, and the WezTerm version here is from February 2024.
 - Menus: one rule for all. A click outside closes them. (done)
-- Voice: Voxtype. It types into any window and works without internet. It may be slow on this CPU, so test it first.
-- for the voice maybe it is worth trying to make the caps lock button as a dedicated button. Fast press turn on/off the mode, if hold then it is speak while hold mode. Don't want to use any cobination for it even in claude code, If am ready to press any combination I just continue typing it
 
 ### 1. Terminal
 
@@ -18,8 +16,7 @@
 
 ### 3. Try, then decide
 
-- [ ] add some key that will work like kyebinding for claude code voice. Need to consider if it is better to use that web version of the voice that can fill in any input on my laptop
-  - Alt+k already works in Claude Code. For all other windows try Voxtype: it works without internet. Check the speed on this CPU first.
+- [ ] Voice typing works on the laptop keyboard: hold Caps Lock (Voxtype). Still to do: a key on the Corne that sends F13 while held, and the same setup on the HP (steps in SWAY-SETUP.md).
 - [ ] something that will allow to me use use nvim kyebinding for Telegram and WhatUp
   - Telegram Web and WhatsApp Web in Chrome with the Vimium extension. No terminal app for WhatsApp: WhatsApp can block the account.
 

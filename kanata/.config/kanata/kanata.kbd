@@ -80,8 +80,8 @@
 
 ;; Aliases
 (defalias
-  ;; Caps Lock: tap=Escape, hold=Ctrl (matching Corne mt LCTRL ESC)
-  cec (tap-hold 200 200 esc lctl)
+  ;; Caps Lock: tap=Escape, hold=F13 (voice typing, see the Sway config)
+  cec (tap-hold 200 200 esc f13)
 
   ;; Space: tap=Space, hold=Layer 1
   sp1 (tap-hold 200 200 spc (layer-toggle layer1))

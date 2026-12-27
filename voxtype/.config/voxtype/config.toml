@@ -1,0 +1,29 @@
+engine = "parakeet"
+state_file = "auto"
+
+[parakeet]
+model = "parakeet-tdt-0.6b-v3-Q8_0.gguf"
+on_demand_loading = true
+
+[hotkey]
+enabled = false
+
+[audio]
+max_duration_secs = 120
+
+[vad]
+enabled = true
+backend = "energy"
+
+[output]
+mode = "type"
+pre_type_delay_ms = 200
+
+[output.notification]
+on_transcription = false
+
+[tray]
+enabled = false
+
+[osd]
+enabled = false

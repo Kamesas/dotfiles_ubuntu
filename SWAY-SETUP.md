@@ -53,6 +53,21 @@ these GitHub repos: `zhichaoh/catppuccin-wallpapers`, `Apeiros-46B/everforest-wa
 `AngelJumbo/gruvbox-wallpapers`, `linuxdotexe/nordic-wallpapers`, `rose-pine/wallpapers`,
 `tokyo-night/wallpapers`, `orangci/walls`.
 
+Voice typing: Voxtype, hold Caps Lock and speak. The key comes from `kanata`. Set the
+microphone volume first (gear menu, Mic): too loud makes bad text.
+
+```bash
+v=1.4.3; f=voxtype-$v-linux-x86_64-onnx-avx2
+mkdir -p ~/.local/opt/voxtype && cd ~/.local/opt/voxtype
+for file in $f $f.gguf-worker SHA256SUMS.txt; do
+    curl -fLO https://github.com/peteonrails/voxtype/releases/download/v$v/$file
+done
+sha256sum -c --ignore-missing SHA256SUMS.txt
+chmod +x $f $f.gguf-worker && ln -sfn $PWD/$f ~/.local/bin/voxtype
+cd ~/dotfiles && stow --no-folding voxtype kanata
+voxtype setup --download --model parakeet-tdt-0.6b-v3-Q8_0.gguf
+```
+
 Themes: open Rofi (Alt+u) and type `theme`. The colors are in `theme-menu`. Each theme has
 3 wallpapers (`gruvbox-1`, `gruvbox-2`, `gruvbox-3`). Number 1 is set together with the theme.
 

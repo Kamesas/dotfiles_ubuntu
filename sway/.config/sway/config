@@ -58,6 +58,7 @@ exec udiskie
 exec swayidle -w timeout 1200 ~/.local/bin/idle-suspend-on-battery
 exec ~/.local/bin/display-guard
 exec ~/.local/bin/battery-notify
+exec ~/.local/bin/voxtype daemon
 # Renumber workspaces to close gaps when one empties (1,3 -> 1,2).
 exec ~/.local/bin/ws-compact
 
@@ -70,6 +71,9 @@ bindsym --to-code Alt+u exec rofi -show drun
 bindsym --to-code Alt+f exec ~/.local/bin/window-switch
 bindsym --to-code Alt+p exec ~/.local/bin/clipboard-menu
 bindsym --to-code Alt+o exec ~/.local/bin/command-menu
+# Voice typing. XF86Tools is F13: kanata sends it while Caps Lock is held.
+bindsym --no-repeat XF86Tools exec ~/.local/bin/voxtype record start
+bindsym --release XF86Tools exec ~/.local/bin/voxtype record stop
 bindsym Print exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
 bindsym --to-code Ctrl+q exec grim -g "$(slurp)" /tmp/screenshot.png && swappy -f /tmp/screenshot.png
 
