@@ -15,6 +15,9 @@ volume_percent() {
     wpctl get-volume "$1" | awk '{ printf "%.0f%%", $2 * 100 }'
 }
 
+night_light=off
+pgrep -x wlsunset >/dev/null && night_light=on
+
 chosen=$(printf '%s\0icon\x1f%s\n' \
     "Files" org.gnome.Nautilus \
     "Chrome" google-chrome \
@@ -22,6 +25,7 @@ chosen=$(printf '%s\0icon\x1f%s\n' \
     "Volume $(volume_percent @DEFAULT_AUDIO_SINK@)" "<span>🔊</span>" \
     "Mic $(volume_percent @DEFAULT_AUDIO_SOURCE@)" "<span>🎤</span>" \
     "Brightness $brightness" "<span color='#e0af68'>☀</span>" \
+    "Night light $night_light" "<span>🌙</span>" \
     "Wi-Fi" nm-device-wireless \
     "Wallpaper" preferences-desktop-wallpaper \
     "Theme" preferences-color \
@@ -49,6 +53,7 @@ case $chosen in
         level=$(choose_percent "$chosen")
         [ -n "$level" ] && ~/.local/bin/brightness-osd "$level"
         ;;
+    "Night light"*) swaymsg -q exec ~/.local/bin/night-light ;;
     Wi-Fi) ~/.local/bin/wifi-menu ;;
     Wallpaper) ~/.local/bin/wallpaper-menu ;;
     Theme) ~/.local/bin/theme-menu ;;

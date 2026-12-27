@@ -1,0 +1,2 @@
+#!/bin/bash
+pkill -x wlsunset || exec wlsunset -t 4500 -s 19:00 -S 07:00 -d 1800

@@ -22,8 +22,8 @@
 
 ### 4. New ideas
 
-- [ ] A key that copies text from a part of the screen. Good for errors that can't be selected.
-- [ ] Warmer screen colors in the evening.
+- [ ] Later: a key that copies text from a part of the screen, like a screenshot but you get text. Good for errors and pictures. Needs `tesseract-ocr tesseract-ocr-ukr`; idea for the key: `Super+Shift+t`.
+- [x] Warmer screen colors in the evening (gear menu, Night light: 19:00 to 7:00).
 - [ ] Consider to use Pi harness with Haiku for simple task
 - [ ] Consider to add one more layer for Kanata that will shift the left bottom raw as I did before (still can't decide waht is better)
 - [ ] need to check all Kanata setup according to the new Corne layers
