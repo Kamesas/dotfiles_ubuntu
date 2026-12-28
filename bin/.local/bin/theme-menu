@@ -168,7 +168,7 @@ set -g window-status-separator "#[fg=#$surface1]│"
 set -g window-status-style "fg=#$subtext,bg=#$mantle"
 set -g window-status-format "#[fg=#$subtext] #I #W "
 set -g window-status-current-style "fg=#$base,bg=#$text"
-set -g window-status-current-format "#[fg=#$text,bg=#$surface0,bold] #I #W#{?window_zoomed_flag,(),} "
+set -g window-status-current-format "#[fg=#$text,bg=#$surface0,bold] #I #W#{?window_zoomed_flag, ,} "
 set -g window-status-activity-style "fg=#$text,bg=#$surface0"
 set -g window-status-bell-style "fg=#$base,bg=#$red"
 
