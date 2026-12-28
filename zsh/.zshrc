@@ -59,10 +59,17 @@ export LESS='-FRX'
 alias t="ttyper"
 alias quest='python3 ~/Documents/notes/game-dev/terminal-quest/quest.py'
 
-alias y="yazi"
 alias o="opencode"
 alias c="claude"
 alias cl="clear"
+
+function y {
+    local cwd_file="$(mktemp -t yazi-cwd.XXXXXX)" cwd
+    command yazi "$@" --cwd-file="$cwd_file"
+    cwd="$(<"$cwd_file")"
+    rm -f -- "$cwd_file"
+    [ -d "$cwd" ] && cd -- "$cwd"
+}
 
 # Inside tmux, kew can take kitty for WezTerm, and then the album picture is broken.
 kew() {
