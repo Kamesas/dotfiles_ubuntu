@@ -14,3 +14,8 @@ prepend_rules = [
 	{ mime = "image/*", use = "media" },
 	{ mime = "video/*", use = "media" },
 ]
+
+[plugin]
+prepend_previewers = [
+	{ mime = "image/*", run = "kitty-image" },
+]

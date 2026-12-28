@@ -68,6 +68,7 @@ gvfs-onedrive
 gvfs-smb
 gvfs-wsdd
 htop
+imagemagick
 imv
 intel-media-driver
 intel-ucode

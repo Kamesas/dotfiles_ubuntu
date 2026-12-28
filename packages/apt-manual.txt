@@ -20,6 +20,7 @@ google-cloud-cli
 grep
 gzip
 hostname
+imagemagick
 init
 jq
 lazygit
