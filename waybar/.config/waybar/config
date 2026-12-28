@@ -101,7 +101,9 @@
         "format-muted": "󰝟 muted",
         "format-icons": { "default": ["", "", ""] },
         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-        "on-click-right": "pkill -x rofi || ~/.local/bin/sink-menu"
+        "on-click-right": "pkill -x rofi || ~/.local/bin/sink-menu",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
     },
 
     "custom/mic": {

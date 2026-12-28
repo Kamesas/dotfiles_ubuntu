@@ -17,143 +17,159 @@
 
 * {
     font-family: "FiraCode Nerd Font", monospace;
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 600;
     border: none;
     border-radius: 0;
     min-height: 0;
+    padding: 0;
+    margin: 0;
 }
 
 window#waybar {
-    background-color: alpha(@mantle, 0.9);
+    background: @mantle;
     color: @text;
+}
+
+#workspaces {
+    padding: 0 4px;
 }
 
 #workspaces button {
-    padding: 0 10px;
+    padding: 0 6px;
+    margin: 3px 1.5px;
+    border-radius: 5px;
+    background: @surface0;
     color: @subtext0;
-    background: transparent;
-}
-
-#workspaces button.focused {
-    color: @blue;
-    font-weight: bold;
+    transition: 0.20s;
 }
 
 #workspaces button:hover {
-    background: @surface0;
+    background: @surface1;
     color: @text;
 }
 
+#workspaces button.focused,
+#workspaces button.active {
+    background: @text;
+    color: @base;
+    padding: 0 17px;
+}
+
+#workspaces button.urgent {
+    color: @red;
+}
+
+#custom-launcher,
+#custom-kitty-dropdown,
+#custom-wezterm-dropdown,
+#mode,
+#custom-recording,
+#custom-voice,
+#clock,
+#cpu,
+#custom-memory,
+#custom-mic,
+#pulseaudio,
+#network,
+#custom-language,
+#battery,
+#custom-notifications,
+#custom-settings,
+#custom-power {
+    padding: 0 10px;
+    margin: 3px;
+    border-radius: 5px;
+    background: @surface0;
+    color: @subtext0;
+}
+
+#taskbar,
+#tray {
+    padding: 0 6px;
+    margin: 3px;
+    border-radius: 5px;
+    background: @surface0;
+    color: @subtext0;
+}
+
 #taskbar button {
-    padding: 0 8px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: transparent;
+    color: @subtext0;
+}
+
+#custom-launcher:hover,
+#custom-kitty-dropdown:hover,
+#custom-wezterm-dropdown:hover,
+#clock:hover,
+#cpu:hover,
+#custom-memory:hover,
+#custom-mic:hover,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover,
+#custom-notifications:hover,
+#custom-settings:hover,
+#custom-power:hover,
+#taskbar button:hover {
+    background: @surface1;
+    color: @text;
 }
 
 #taskbar button.active,
-#taskbar button:hover {
-    background: @surface0;
-}
-
-#custom-recording {
-    color: @red;
-    font-weight: bold;
-    padding: 0 10px;
-}
-
-#custom-voice {
-    margin: 4px 2px;
-    padding: 0 9px;
-    border-radius: 10px;
-    background: @yellow;
+#custom-kitty-dropdown.open,
+#custom-wezterm-dropdown.open {
+    background: @text;
     color: @base;
 }
 
-#custom-voice.recording {
-    background: @red;
+#clock {
+    color: @text;
 }
 
 #mode {
     background: @yellow;
     color: @base;
-    font-weight: bold;
-    padding: 0 10px;
 }
 
-#clock {
-    font-weight: bold;
-    padding: 0 12px;
-}
-
-#battery {
-    padding: 0 10px;
-}
-
-#battery.warning { color: @yellow; }
-#battery.critical { color: @red; }
-
-#cpu {
-    padding: 0 10px;
-}
-
-#custom-memory {
-    padding: 0 10px;
-}
-
-#network {
-    padding: 0 10px;
-}
-
-#network.disconnected {
+#custom-recording {
     color: @red;
 }
 
-#custom-language {
-    padding: 0 10px;
+#custom-voice.recording {
+    background: @red;
+    color: @base;
 }
 
-#pulseaudio {
-    padding: 0 10px;
-}
-
-#pulseaudio.muted {
-    color: @subtext0;
-}
-
-#custom-mic {
-    padding: 0 10px;
+#custom-voice.transcribing {
+    background: @yellow;
+    color: @base;
 }
 
 #custom-mic.muted {
     color: @subtext0;
 }
 
-#custom-launcher,
-#custom-wezterm-dropdown,
-#custom-kitty-dropdown {
-    padding: 0 10px;
+#pulseaudio.muted {
+    color: @red;
 }
 
-#custom-kitty-dropdown,
-#custom-wezterm-dropdown {
-    margin: 4px 2px;
-    padding: 0 9px;
-    border-radius: 10px;
+#network.disconnected {
+    color: @red;
 }
 
-#custom-launcher:hover,
-#custom-wezterm-dropdown:hover,
-#custom-kitty-dropdown:hover {
-    color: @text;
-    background: @surface0;
+#battery.warning {
+    color: @yellow;
 }
 
-#custom-wezterm-dropdown.open,
-#custom-kitty-dropdown.open {
-    background: @green;
-    color: @base;
+#battery.critical {
+    color: @red;
 }
 
-#custom-notifications {
-    padding: 0 10px;
+#battery.charging {
+    color: @green;
 }
 
 #custom-notifications.has-notifications {
@@ -164,17 +180,14 @@ window#waybar {
     color: @subtext0;
 }
 
-#tray {
-    padding: 0 8px;
+tooltip {
+    background: @mantle;
+    border: 1px solid @blue;
+    border-radius: 8px;
 }
 
-#custom-settings,
-#custom-power {
-    padding: 0 12px;
-}
-
-#custom-settings:hover,
-#custom-power:hover {
+tooltip label {
     color: @text;
-    background: @surface0;
+    font-size: 12px;
+    padding: 5px;
 }
