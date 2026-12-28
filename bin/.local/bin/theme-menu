@@ -137,18 +137,18 @@ return {
 END
 
 cat > "$state/tmux.tmuxtheme" <<END
-thm_bg="#$base"
+thm_bg="#$mantle"
 thm_fg="#$text"
-thm_cyan="#$teal"
+thm_cyan="#$text"
 thm_black="#$mantle"
 thm_gray="#$surface0"
-thm_magenta="#$mauve"
-thm_pink="#$mauve"
+thm_magenta="#$surface1"
+thm_pink="#$subtext"
 thm_red="#$red"
-thm_green="#$green"
+thm_green="#$text"
 thm_yellow="#$yellow"
-thm_blue="#$blue"
-thm_orange="#$peach"
+thm_blue="#$subtext"
+thm_orange="#$text"
 thm_black4="#$surface1"
 END
 
@@ -172,8 +172,16 @@ if [ -n "$picture" ]; then
 fi
 
 if tmux has-session 2>/dev/null; then
+    plugin="$HOME/.config/tmux/plugins/catppuccin-tmux"
+    ln -sfn "$state/tmux.tmuxtheme" "$plugin/catppuccin-sway.tmuxtheme"
+    tmux set -g @catppuccin_flavour sway
+    bash "$plugin/catppuccin.tmux" 2>/dev/null
+
     # The tmux theme replaces status-right. Keep the part that saves the windows.
-    autosave=$(tmux show -gv status-right | grep -o '#([^)]*continuum_save.sh)')
-    tmux run-shell ~/.config/tmux/plugins/catppuccin-tmux/catppuccin.tmux
-    tmux set -g status-right "$autosave$(tmux show -gv status-right)"
+    save="#($HOME/.config/tmux/plugins/tmux-continuum/scripts/continuum_save.sh)"
+    right=$(tmux show -gv status-right)
+    case "$right" in
+        *continuum_save.sh*) ;;
+        *) tmux set -g status-right "$save$right" ;;
+    esac
 fi
