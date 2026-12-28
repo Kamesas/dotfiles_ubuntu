@@ -169,22 +169,22 @@ return {
 END
 
 cat > "$state/tmux.conf" <<END
-set -g status-bg "#$mantle"
+set -g status-bg "default"
 set -g status-fg "#$text"
-set -g status-style "bg=#$mantle,fg=#$text"
+set -g status-style "bg=default,fg=#$text"
 set -g status-justify "left"
 set -g status-left-length 100
 set -g status-right-length 100
 
 set -g status-left ""
 
-set -g status-right "#($HOME/.config/tmux/plugins/tmux-continuum/scripts/continuum_save.sh)#[fg=#{?client_prefix,#$base,#$subtext},bg=#{?client_prefix,#$red,#$mantle}]   #S "
+set -g status-right "#($HOME/.config/tmux/plugins/tmux-continuum/scripts/continuum_save.sh)#[fg=#{?client_prefix,#$base,#$subtext},bg=#{?client_prefix,#$red,default}]   #S "
 
 set -g window-status-separator ""
-set -g window-status-style "fg=#$subtext,bg=#$mantle"
+set -g window-status-style "fg=#$subtext,bg=default"
 set -g window-status-format "#[fg=#$subtext] #I #W #[fg=#$surface1]#{?loop_last_flag,,#{?#{==:#{e|+:#{window_index},1},#{active_window_index}},▕,│}}"
-set -g window-status-current-style "fg=#$base,bg=#$text"
-set -g window-status-current-format "#[fg=#$text,bg=#$surface0,bold] #I #W#{?window_zoomed_flag, ,} #[fg=#$surface1,bg=#$mantle,nobold]#{?loop_last_flag,,▏}"
+set -g window-status-current-style "fg=#$text,bg=default"
+set -g window-status-current-format "#[fg=#$text,bg=#$surface0,bold] #I #W#{?window_zoomed_flag, ,} #[fg=#$surface1,bg=default,nobold]#{?loop_last_flag,,▏}"
 set -g window-status-activity-style "fg=#$text,bg=#$surface0"
 set -g window-status-bell-style "fg=#$base,bg=#$red"
 

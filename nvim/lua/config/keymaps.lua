@@ -7,8 +7,8 @@ vim.keymap.set("i", "jk", "<Esc>", { desc = "Escape insert mode" })
 vim.keymap.set({ "n", "x", "o" }, "gh", "^", { desc = "Go to beginning of line" })
 vim.keymap.set({ "n", "x", "o" }, "gl", "$", { desc = "Go to end of line" })
 
-vim.keymap.set("n", "<leader>bh", "<cmd>BufferLineMovePrev<CR>", { desc = "Move Buffer Left" })
-vim.keymap.set("n", "<leader>bl", "<cmd>BufferLineMoveNext<CR>", { desc = "Move Buffer Right" })
+-- vim.keymap.set("n", "<leader>bh", "<cmd>BufferLineMovePrev<CR>", { desc = "Move Buffer Left" })
+-- vim.keymap.set("n", "<leader>bl", "<cmd>BufferLineMoveNext<CR>", { desc = "Move Buffer Right" })
 
 vim.keymap.set("n", "<C-Enter>", "o<Esc>", { desc = "Add line below" })
 

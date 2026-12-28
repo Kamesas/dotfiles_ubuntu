@@ -1,5 +1,6 @@
 return {
   "akinsho/bufferline.nvim",
+  enabled = false,
   opts = {
     options = {
       name_formatter = function(buf)
