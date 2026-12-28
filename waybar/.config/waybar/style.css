@@ -36,7 +36,7 @@ window#waybar {
 }
 
 #workspaces button {
-    padding: 0 6px;
+    padding: 0 10px;
     margin: 3px 1.5px;
     border-radius: 5px;
     background: @surface0;
@@ -53,7 +53,6 @@ window#waybar {
 #workspaces button.active {
     background: @text;
     color: @base;
-    padding: 0 17px;
 }
 
 #workspaces button.urgent {
