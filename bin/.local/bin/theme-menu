@@ -99,6 +99,38 @@ border-color=#$blue
 progress-color=over #$surface1
 END
 
+cat > "$state/swaylock" <<END
+font=FiraCode Nerd Font
+font-size=24
+
+color=$base
+show-keyboard-layout
+indicator-idle-visible
+indicator-radius=120
+indicator-thickness=10
+
+inside-color=$base
+inside-clear-color=$base
+inside-ver-color=$base
+inside-wrong-color=$base
+
+ring-color=$surface1
+ring-clear-color=$blue
+ring-ver-color=$blue
+ring-wrong-color=$red
+
+line-uses-inside
+
+text-color=$text
+text-clear-color=$text
+text-ver-color=$text
+text-wrong-color=$red
+
+key-hl-color=$green
+bs-hl-color=$peach
+separator-color=$surface1
+END
+
 cat > "$state/kitty.conf" <<END
 foreground #$text
 background #$base
