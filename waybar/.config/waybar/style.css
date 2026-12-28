@@ -149,7 +149,7 @@ window#waybar {
 }
 
 #custom-mic.muted {
-    color: @subtext0;
+    color: @red;
 }
 
 #pulseaudio.muted {

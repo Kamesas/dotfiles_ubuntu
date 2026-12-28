@@ -38,21 +38,21 @@ desc=$(pactl list sources | awk -v RS="" -v FS="\n" -v target="$name" '
 ')
 
 case "$desc" in
-    "Internal Microphone") short="Int Mic" ;;
-    "Microphone")          short="Ext Mic" ;;
-    *)
-        short=$desc
-        if [ ${#short} -gt 18 ]; then
-            short="${short:0:17}…"
-        fi
-        ;;
+    "Internal Microphone")    short="Int" ;;
+    "Microphone")             short="Ext" ;;
+    *"Digital Microphone"*)   short="Dig" ;;
+    *)                        short="" ;;
 esac
 
 muted=0
 [[ "$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null)" == *MUTED* ]] && muted=1
 
 if [ "$muted" -eq 1 ]; then
-    printf '{"text":" %s muted","tooltip":"Microphone (muted): %s","class":"muted"}\n' "$short" "$desc"
+    text=""
+    [ -n "$short" ] && text="$text $short"
+    printf '{"text":" %s","tooltip":"Microphone (muted): %s","class":"muted"}\n' "$text" "$desc"
 else
-    printf '{"text":" %s","tooltip":"Microphone: %s"}\n' "$short" "$desc"
+    text=""
+    [ -n "$short" ] && text="$text $short"
+    printf '{"text":" %s","tooltip":"Microphone: %s"}\n' "$text" "$desc"
 fi
