@@ -5,6 +5,8 @@
 #   ## name                     heading
 
 open config :: l ~/.config/rofi/commands.txt
+reload Kitty :: pkill -SIGUSR1 -x kitty
+ 
 
 ## Git
 open all files from the last commit :: git diff-tree --no-commit-id --name-only -r HEAD | xargs nvim                             
