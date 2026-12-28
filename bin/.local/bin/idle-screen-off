@@ -1,0 +1,9 @@
+#!/bin/bash
+# Turn the screen off on idle. Called by swayidle, which turns it on again.
+
+# Gamepad input does not reset sway's idle timer. Same check as in idle-suspend-on-battery.
+if pgrep -x 'duckstation-qt|PPSSPPSDL|pcsx2(-qt)?' >/dev/null; then
+    exit 0
+fi
+
+swaymsg 'output * power off'
