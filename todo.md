@@ -16,7 +16,7 @@
 
 ### 3. Try, then decide
 
-- [ ] Voice typing works on the laptop keyboard: hold Caps Lock (Voxtype). Still to do: flash the Corne (left bottom key = voice, already in `zmk-corne`, branch `main`), and the same setup on the HP (steps in SWAY-SETUP.md).
+- [x] Voice typing: hold Caps Lock on the laptop, left bottom key on the Corne (Voxtype).
 
 ### 4. New ideas
 
