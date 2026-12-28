@@ -196,11 +196,11 @@ set -g status-left ""
 
 set -g status-right "#($HOME/.config/tmux/plugins/tmux-continuum/scripts/continuum_save.sh)#[fg=#{?client_prefix,#$base,#$subtext},bg=#{?client_prefix,#$red,#$mantle}]   #S "
 
-set -g window-status-separator "#[fg=#$surface1]│"
+set -g window-status-separator ""
 set -g window-status-style "fg=#$subtext,bg=#$mantle"
-set -g window-status-format "#[fg=#$subtext] #I #W "
+set -g window-status-format "#[fg=#$subtext] #I #W #[fg=#$surface1]#{?loop_last_flag,,#{?#{==:#{e|+:#{window_index},1},#{active_window_index}},▕,│}}"
 set -g window-status-current-style "fg=#$base,bg=#$text"
-set -g window-status-current-format "#[fg=#$text,bg=#$surface0,bold] #I #W#{?window_zoomed_flag, ,} "
+set -g window-status-current-format "#[fg=#$text,bg=#$surface0,bold] #I #W#{?window_zoomed_flag, ,} #[fg=#$surface1,bg=#$mantle,nobold]#{?loop_last_flag,,▏}"
 set -g window-status-activity-style "fg=#$text,bg=#$surface0"
 set -g window-status-bell-style "fg=#$base,bg=#$red"
 
