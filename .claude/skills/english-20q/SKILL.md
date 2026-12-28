@@ -34,11 +34,10 @@ A correct guess, or 0 left: say what the thing was, and how many questions it to
 
 1. Show the corrected questions from this game as a short list: his question → correct one.
    Only if there were mistakes. Then one line: the mistake he made most this game.
-2. Add each mistake to `~/Documents/notes/english/chat-mistakes.md`, in its usual format.
-3. Ask: "Another one?"
+2. Ask: "Another one?"
 
 ## Rules
 
 - Plain, simple English. Short replies.
-- Never write anything else to files. No Anki changes in this game.
+- Never write anything to files. No Anki changes in this game.
 - When Alex wants to stop, stop. No summary beyond the end-of-game step.

@@ -6,6 +6,9 @@
 
 open config :: l ~/.config/rofi/commands.txt
 
+## Git
+open all files from the last commit :: git diff-tree --no-commit-id --name-only -r HEAD | xargs nvim                             
+
 ## Sway
 record the screen, again to stop => ~/.local/bin/record-screen
 record the screen with my voice => ~/.local/bin/record-screen voice

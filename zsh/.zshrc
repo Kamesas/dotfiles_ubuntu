@@ -60,6 +60,9 @@ alias t="ttyper"
 alias quest='python3 ~/Documents/notes/game-dev/terminal-quest/quest.py'
 
 alias y="yazi"
+alias o="opencode"
+alias c="claude"
+alias cl="clear"
 
 # Inside tmux, kew can take kitty for WezTerm, and then the album picture is broken.
 kew() {

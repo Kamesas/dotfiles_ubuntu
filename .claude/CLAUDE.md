@@ -16,20 +16,6 @@ The `notes/` folder has the same structure in every project:
 - `docs/` — everything else: setup guides, design notes, test users, lessons.
 If a project's notes do not follow this, suggest moving them. Ask first.
 
-## Track Alex's English mistakes
-Alex writes to me in English all day. Log his mistakes quietly, so he can study them later.
-- When his message has a clear grammar or word-choice mistake, add one line to
-  `~/Documents/notes/english/chat-mistakes.md`: date · what he wrote → correct form · pattern.
-  For the pattern, use a card name from `english/REVIEW.md` when one fits.
-- Do it in one shell command: pull, check for a repeat, add the line, commit, push. It saves tokens.
-- Skip typos and spelling. He types fast.
-- When the same mistake is already in `chat-mistakes.md` (he made it before), add one line at
-  the end of my answer: `English: X → Y`. Seeing it right away builds the habit. Max two lines.
-- Other mistakes: don't correct him in chat. Add the line only if the mistake made his message
-  hard to understand.
-- When he asks to review his mistakes, group the log by pattern, most frequent first. Offer
-  Anki cards for the top ones (see `english/anki/README.md`).
-
 ## Communication style (applies to everything)
 Write in plain, simple English — in chat replies, explanations, code comments, AND anything I
 write to a file: notes, TODO items, commit messages, PR text. There is no kind of writing where
