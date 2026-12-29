@@ -20,8 +20,11 @@ case $(window_state) in
         ;;
     closed)
         # zsh -i loads .zshrc: the editor and the keys are set there.
-        kitty --class kitty-claude --directory ~/notes -o confirm_os_window_close=0 \
-            zsh -ic 'exec claude --model sonnet --effort medium --add-dir ~/dotfiles' &
+        kitty --class kitty-claude --directory ~/Documents/notes -o confirm_os_window_close=0 \
+            zsh -i &
+        # Claude window: use this line instead of the one above.
+        # kitty --class kitty-claude --directory ~/notes -o confirm_os_window_close=0 \
+        #     zsh -ic 'exec claude --model sonnet --effort medium --add-dir ~/dotfiles' &
         for _ in {1..50}; do
             [ "$(window_state)" != closed ] && break
             sleep 0.1
