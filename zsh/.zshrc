@@ -58,6 +58,7 @@ export LESS='-FRX'
 # Typing practice
 alias t="ttyper"
 alias quest='python3 ~/Documents/notes/game-dev/terminal-quest/quest.py'
+alias place='python3 ~/Documents/notes/game-dev/terminal-place/place.py'
 
 alias o="opencode"
 alias c="claude"
