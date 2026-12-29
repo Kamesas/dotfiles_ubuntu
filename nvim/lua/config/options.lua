@@ -5,6 +5,8 @@
 -- freezes the cursor. eslint_d runs the fixes instead (see plugins/conform.lua).
 vim.g.lazyvim_eslint_auto_format = false
 
+vim.g.trouble_lualine = false
+
 vim.o.relativenumber = false
 vim.opt.spelllang = { "en_us" }
 vim.o.breakindent = true
