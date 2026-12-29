@@ -2,11 +2,10 @@
 # Toggle the wallpaper inside the terminal background.
 file="$HOME/.local/state/theme/opacity.conf"
 
-if grep -q "background_tint 0.94" "$file" 2>/dev/null; then
-    tint=1.0
+if grep -q "background_tint" "$file" 2>/dev/null; then
+    printf 'background_opacity 1.0\n' > "$file"
 else
-    tint=0.94
+    printf 'background_opacity 1.0\nbackground_tint 1.0\n' > "$file"
 fi
 
-printf 'background_opacity 1.0\nbackground_tint %s\n' "$tint" > "$file"
 pkill -SIGUSR1 -x kitty
