@@ -5,7 +5,7 @@
     ],
     "defaultMode": "default"
   },
-  "model": "sonnet",
+  "model": "opus",
   "disableClaudeAiConnectors": true,
   "hooks": {
     "UserPromptSubmit": [
@@ -60,6 +60,9 @@
       "effortLevel": "high"
     },
     "claude-opus-5-6": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-6": {
       "effortLevel": "high"
     }
   },
