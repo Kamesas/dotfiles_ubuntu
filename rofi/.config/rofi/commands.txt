@@ -70,6 +70,20 @@ install a program :: sudo apt install name
 remove a program :: sudo apt remove name
 search for a program to install :: apt search --names-only name
 
+## Database
+db: open psql in the terminal :: psql -h localhost -U alex -d sql_lab
+db: backup to a file :: pg_dump -h localhost -U alex -d shoty > shoty.sql
+db: new empty database :: createdb -h localhost -U alex name
+db: load a backup, empty database only :: psql -h localhost -U alex -d name -f shoty.sql
+db: save a query to CSV :: psql -h localhost -U alex -d shoty --csv -c "select * from users" > users.csv
+
+## Database, inside dadbod or psql
+db: one table, columns, indexes, links -> \d users
+db: all tables with sizes -> \dt+
+db: all databases with sizes -> \l+
+db: long rows, one column per line -> \x  then the query on the next line
+db: repeat a query, only in psql -> select count(*) from users \watch 2
+
 ## Other computers
 connect to another computer :: ssh user@host
 copy a file to another computer :: scp file user@host:folder/
