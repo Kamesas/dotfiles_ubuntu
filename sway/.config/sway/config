@@ -56,6 +56,7 @@ exec /usr/libexec/polkit-mate-authentication-agent-1
 # Auto-mount USB drives (Kindle etc.) to /run/media/alex/<label>
 exec udiskie
 exec swayidle -w timeout 1200 ~/.local/bin/idle-suspend-on-battery \
+    timeout 300 'grep -q 0 /sys/class/power_supply/A*/online && ~/.local/bin/idle-screen-off' resume 'swaymsg "output * power on"' \
     timeout 1200 ~/.local/bin/idle-screen-off resume 'swaymsg "output * power on"' \
     after-resume 'swaymsg "output * power on"'
 exec ~/.local/bin/display-guard
