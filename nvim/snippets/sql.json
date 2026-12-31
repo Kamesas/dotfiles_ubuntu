@@ -1,4 +1,9 @@
 {
+  "Select rows": {
+    "prefix": "qqsel",
+    "body": ["SELECT *", "FROM ${1:table}", "LIMIT ${2:100};"],
+    "description": "All columns of a table"
+  },
   "Update row": {
     "prefix": "qqupd",
     "body": ["UPDATE ${1:table}", "SET ${2:column} = ${3:value}", "WHERE ${4:id} = ${5:1}", "RETURNING *;"],
