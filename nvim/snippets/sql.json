@@ -48,5 +48,41 @@
     "prefix": "qqcount",
     "body": ["SELECT count(*)", "FROM ${1:table};"],
     "description": "How many rows"
+  },
+  "Table structure": {
+    "prefix": "qqd",
+    "body": ["\\\\d ${1:table}"],
+    "description": "Columns, indexes and foreign keys"
+  },
+  "Find text": {
+    "prefix": "qqfind",
+    "body": ["SELECT *", "FROM ${1:table}", "WHERE ${2:column} ILIKE '%${3:text}%'", "LIMIT ${4:100};"],
+    "description": "Search text, big or small letters"
+  },
+  "Find duplicates": {
+    "prefix": "qqdup",
+    "body": [
+      "SELECT ${2:column}, count(*)",
+      "FROM ${1:table}",
+      "GROUP BY ${2:column}",
+      "HAVING count(*) > 1",
+      "ORDER BY count(*) DESC;"
+    ],
+    "description": "Values that repeat"
+  },
+  "Find rows with no match": {
+    "prefix": "qqmiss",
+    "body": [
+      "SELECT a.*",
+      "FROM ${1:table} a",
+      "LEFT JOIN ${2:other_table} b ON b.${3:table_id} = a.${4:id}",
+      "WHERE b.${3:table_id} IS NULL;"
+    ],
+    "description": "Rows with no match in the other table"
+  },
+  "Try a change": {
+    "prefix": "qqtry",
+    "body": ["BEGIN;", "", "$0", "", "ROLLBACK;"],
+    "description": "Run a change, then cancel it"
   }
 }
