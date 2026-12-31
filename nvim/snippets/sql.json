@@ -1,0 +1,47 @@
+{
+  "Update row": {
+    "prefix": "upd",
+    "body": ["UPDATE ${1:table}", "SET ${2:column} = ${3:value}", "WHERE ${4:id} = ${5:1}", "RETURNING *;"],
+    "description": "Change a row and show it"
+  },
+  "Delete row": {
+    "prefix": "del",
+    "body": ["DELETE FROM ${1:table}", "WHERE ${2:id} = ${3:1}", "RETURNING *;"],
+    "description": "Delete a row and show it"
+  },
+  "Insert row": {
+    "prefix": "ins",
+    "body": ["INSERT INTO ${1:table} (${2:columns})", "VALUES (${3:values})", "RETURNING *;"],
+    "description": "Add a row and show it"
+  },
+  "Join tables": {
+    "prefix": "join",
+    "body": [
+      "SELECT ${5:*}",
+      "FROM ${1:table} a",
+      "JOIN ${2:other_table} b ON b.${3:id} = a.${4:other_id}",
+      "LIMIT ${6:100};"
+    ],
+    "description": "Rows from two tables"
+  },
+  "Group rows": {
+    "prefix": "group",
+    "body": [
+      "SELECT ${2:column}, count(*)",
+      "FROM ${1:table}",
+      "GROUP BY ${2:column}",
+      "ORDER BY count(*) DESC;"
+    ],
+    "description": "Count rows for each value"
+  },
+  "Order rows": {
+    "prefix": "order",
+    "body": ["SELECT *", "FROM ${1:table}", "ORDER BY ${2:id} ${3:DESC}", "LIMIT ${4:100};"],
+    "description": "Sorted rows"
+  },
+  "Count rows": {
+    "prefix": "count",
+    "body": ["SELECT count(*)", "FROM ${1:table};"],
+    "description": "How many rows"
+  }
+}

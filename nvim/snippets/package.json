@@ -8,7 +8,8 @@
       { "language": "css", "path": "./css.json" },
       { "language": "scss", "path": "./css.json" },
       { "language": "javascript", "path": "./javascript.json" },
-      { "language": "javascriptreact", "path": "./javascript.json" }
+      { "language": "javascriptreact", "path": "./javascript.json" },
+      { "language": "sql", "path": "./sql.json" }
     ]
   }
 }

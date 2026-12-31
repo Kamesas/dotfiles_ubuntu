@@ -22,9 +22,9 @@ return {
 
       sources = {
         per_filetype = {
-          sql = { "dadbod" },
-          mysql = { "dadbod" },
-          plsql = { "dadbod" },
+          sql = { "dadbod", "snippets", "buffer" },
+          mysql = { "dadbod", "snippets", "buffer" },
+          plsql = { "dadbod", "snippets", "buffer" },
         },
         providers = {
           dadbod = {
