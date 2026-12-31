@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Ferox
+Comment=PostgreSQL client
+Keywords=database;postgres;sql;
+Icon=ferox
+Exec=sh -c "~/.local/bin/ferox"

@@ -78,6 +78,7 @@ bin/.local/share/*
 !bin/.local/share/applications/
 bin/.local/share/applications/*
 !bin/.local/share/applications/sway-*.desktop
+!bin/.local/share/applications/ferox.desktop
 bin/.local/state/
 bin/.local/opt/
 bin/.local/bin/claude
