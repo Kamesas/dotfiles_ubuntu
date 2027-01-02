@@ -1,3 +1,18 @@
+local exclude = {
+  "node_modules",
+  "dist",
+  "build",
+  ".next",
+  ".expo",
+  "android",
+  "ios",
+  "target",
+  ".gradle",
+  ".godot",
+  "storybook-static",
+  "*.tsbuildinfo",
+}
+
 return {
   { "nvim-telescope/telescope.nvim", enabled = false },
   {
@@ -36,11 +51,13 @@ return {
           explorer = {
             hidden = true,
             ignored = true,
+            exclude = exclude,
             auto_close = true,
             layout = { preset = "default", preview = true },
           },
-          grep = { hidden = true, ignored = true },
+          grep = { hidden = true, ignored = true, exclude = exclude },
           files = {
+            exclude = exclude,
             config = function(opts)
               local root = opts.cwd or vim.uv.cwd()
               local notes_dir = vim.fs.joinpath(root, "notes")
