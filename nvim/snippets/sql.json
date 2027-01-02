@@ -84,5 +84,73 @@
     "prefix": "qqtry",
     "body": ["BEGIN;", "", "$0", "", "ROLLBACK;"],
     "description": "Run a change, then cancel it"
+  },
+  "Mock table": {
+    "prefix": "qqmock",
+    "body": [
+      "CREATE TABLE tmp_${1:a} (",
+      "  id         integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,",
+      "  user_id    bigint NOT NULL,",
+      "  created_at timestamptz NOT NULL,",
+      "  is_active  boolean NOT NULL,",
+      "  provider   text NOT NULL,",
+      "  email      text NOT NULL",
+      ");",
+      "",
+      "INSERT INTO tmp_${1:a} (user_id, created_at, is_active, provider, email)",
+      "SELECT",
+      "  random(1, 50000),",
+      "  now() - random() * interval '365 days',",
+      "  random() < 0.9,",
+      "  (ARRAY['google', 'facebook', 'apple'])[random(1, 3)],",
+      "  'user' || g || '@test.com'",
+      "FROM generate_series(1, ${2:1000000}) g;",
+      "",
+      "VACUUM ANALYZE tmp_${1:a};"
+    ],
+    "description": "New table with a million rows"
+  },
+  "Copy table, other column order": {
+    "prefix": "qqcopy",
+    "body": [
+      "CREATE TABLE tmp_${1:b} AS",
+      "SELECT ${2:columns}",
+      "FROM ${3:tmp_a};",
+      "",
+      "SELECT relname, pg_size_pretty(pg_relation_size(relid)) AS data",
+      "FROM pg_stat_user_tables",
+      "WHERE starts_with(relname, 'tmp_');"
+    ],
+    "description": "Copy with another column order, compare sizes"
+  },
+  "Drop mock table": {
+    "prefix": "qqdrop",
+    "body": ["DROP TABLE IF EXISTS tmp_${1:a};"],
+    "description": "Delete a tmp_ table"
+  },
+  "Explain query": {
+    "prefix": "qqexp",
+    "body": ["EXPLAIN ANALYZE", "$0"],
+    "description": "How Postgres runs a query, and the time"
+  },
+  "Create index": {
+    "prefix": "qqindex",
+    "body": ["CREATE INDEX ON ${1:table} (${2:column});"],
+    "description": "Make a search by this column faster"
+  },
+  "Running queries": {
+    "prefix": "qqrun",
+    "body": [
+      "SELECT pid, now() - query_start AS duration, state, query",
+      "FROM pg_stat_activity",
+      "WHERE datname = current_database() AND pid <> pg_backend_pid()",
+      "ORDER BY query_start;"
+    ],
+    "description": "What runs in this database now"
+  },
+  "Stop query": {
+    "prefix": "qqstop",
+    "body": ["SELECT pg_cancel_backend(${1:pid});"],
+    "description": "Stop a running query, pid from qqrun"
   }
 }

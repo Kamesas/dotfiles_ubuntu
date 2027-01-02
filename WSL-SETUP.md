@@ -41,6 +41,7 @@ restores them for you. Copy them by hand, or accept losing them.
 | File | What it is |
 |------|------------|
 | `~/.local/share/nvim/db_connections.lua` | `vim.g.dbs` for dadbod-ui. Loaded by `nvim/init.lua` |
+| `~/.pgpass` | Postgres password for `psql` in the terminal. Format: `localhost:5432:*:alex:PASSWORD`, then `chmod 600 ~/.pgpass` |
 | `~/.ssh/id_ed25519` | git auth |
 | `~/code/**/.env*` | ~37 files, all gitignored |
 | `~/.secrets.zsh` | optional, sourced by `.zshrc` if present |

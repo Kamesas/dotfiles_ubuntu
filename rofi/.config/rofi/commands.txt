@@ -76,6 +76,7 @@ db: backup to a file :: pg_dump -h localhost -U alex -d shoty > shoty.sql
 db: new empty database :: createdb -h localhost -U alex name
 db: load a backup, empty database only :: psql -h localhost -U alex -d name -f shoty.sql
 db: save a query to CSV :: psql -h localhost -U alex -d shoty --csv -c "select * from users" > users.csv
+db: speed of a query, 10 connections, 10 s :: echo "select * from users where id = 1" | docker exec -i dev-postgres pgbench -U alex -n -c 10 -T 10 -f - sql_lab
 
 ## Database, inside dadbod or psql
 db: one table, columns, indexes, links -> \d users
@@ -83,6 +84,12 @@ db: all tables with sizes -> \dt+
 db: all databases with sizes -> \l+
 db: long rows, one column per line -> \x  then the query on the next line
 db: repeat a query, only in psql -> select count(*) from users \watch 2
+db: all my SQL snippets -> type qq in a query
+db: new table with a million rows -> qqmock
+db: why is a query slow -> qqexp before the query
+db: size, column order, mock insert -> open a table in DBUI
+db: run only the selected lines -> Space, d, c
+db: open the row that an id points to -> Ctrl+] on the id in the result
 
 ## Other computers
 connect to another computer :: ssh user@host
